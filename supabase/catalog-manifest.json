@@ -1,0 +1,1025 @@
+{
+  "generated_for": "AnderAudio Studio Sprint 2B starter catalog",
+  "researched_at": "2026-11-27",
+  "policy": {
+    "units": "Published units are kept in src/catalog/source.ts; this manifest and the CSV use mm / L / kg.",
+    "manufacturer_spec": "Spec read on the manufacturer's own page on the research date.",
+    "retailer_listed": "Spec from a retailer page or a search excerpt only. Re-verify before fabrication or purchasing.",
+    "price_verified_at": "Set only when the price was read on an opened page; search-excerpt prices are observations and stay unverified.",
+    "estimates": "None. Unpublished values are null and listed under missing_fields.",
+    "readiness": "Identity, specs, price and CAD are verified separately. recommendable=false keeps a part out of automated recommendations; it can still be chosen manually, with its badges shown."
+  },
+  "totals": {
+    "accepted": 20,
+    "rejected": 0,
+    "manufacturer_spec": 12,
+    "retailer_listed": 8,
+    "priced": 17,
+    "price_verified_on_page": 9,
+    "with_dimensional_proxy": 13,
+    "with_conflicts": 14,
+    "with_unresolved_conflicts": 9,
+    "identity_verified": 9,
+    "cad_ready": 13,
+    "recommendable": 3
+  },
+  "rejected": [],
+  "components": [
+    {
+      "id": "sundown-sa12-v3-d2",
+      "product": "Sundown Audio SA-12 v.3 D2",
+      "sku": "SAV312D2",
+      "category": "subwoofer",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": true,
+        "blockers": []
+      },
+      "spec_source": {
+        "url": "https://sundownaudio.com/products/sa-series-v-3-12-subwoofer",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 359.99,
+        "per": "each",
+        "retailer": "Sundown Audio (sale; regular $449.99)",
+        "url": "https://sundownaudio.com/products/sa-series-v-3-12-subwoofer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "bolt_pattern"
+      ],
+      "conflicts": [],
+      "notes": "SKU \"SAV312D2\" as listed by Sonic Electronix (authorized dealer); not shown on the manufacturer page."
+    },
+    {
+      "id": "sundown-u12-v2-d2",
+      "product": "Sundown Audio U-12 v.2 D2",
+      "sku": "SW-UV212D2",
+      "category": "subwoofer",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)"
+        ]
+      },
+      "spec_source": {
+        "url": "https://sundownaudio.com/products/sundown-audio-u-series-v2-12-1750w-car-audio-subwoofer-sub-u10-v-2",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 463.99,
+        "per": "each",
+        "retailer": "Sundown Audio (sale; regular $579.99)",
+        "url": "https://sundownaudio.com/products/sundown-audio-u-series-v2-12-1750w-car-audio-subwoofer-sub-u10-v-2",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "bolt_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Manufacturer page title/meta say 1750 W; its spec table says 2000 W RMS. Table value used.",
+          "status": "unresolved"
+        },
+        {
+          "text": "Retailers list displacement 0.21 ft³; manufacturer table says 0.19 ft³.",
+          "status": "resolved"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "sundown-x12-v3-d2",
+      "product": "Sundown Audio X-12 v.3 D2",
+      "sku": "SW-XV312D2",
+      "category": "subwoofer",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)"
+        ]
+      },
+      "spec_source": {
+        "url": "https://sundownaudio.com/products/sundown-audio-x-series-12-2000w-x-12-car-audio-subwoofer-sub-x12",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 591.99,
+        "per": "each",
+        "retailer": "Sundown Audio (sale; regular $739.99)",
+        "url": "https://sundownaudio.com/products/sundown-audio-x-series-12-2000w-x-12-car-audio-subwoofer-sub-x12",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "bolt_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Manufacturer page title says 2000 W; its spec table says 2500 W RMS. Table value used.",
+          "status": "unresolved"
+        },
+        {
+          "text": "Down4Sound listing: displacement 0.2 ft³, depth 10.4\", T/S Re 3.2 / Fs 37.2. Manufacturer table values used.",
+          "status": "resolved"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "sundown-sia-2500d",
+      "product": "Sundown Audio SIA-2500D",
+      "sku": "A-SIA2500",
+      "category": "amp_mono",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": true,
+        "blockers": []
+      },
+      "spec_source": {
+        "url": "https://sundownaudio.com/products/sundown-audio-sia-2500d-smart-2500w-wide-range-car-audio-class-d-amplifier-amp",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 343.99,
+        "per": "each",
+        "retailer": "Sundown Audio (sale; regular $429.99)",
+        "url": "https://sundownaudio.com/products/sundown-audio-sia-2500d-smart-2500w-wide-range-car-audio-class-d-amplifier-amp",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "max_current",
+        "efficiency",
+        "mounting_hole_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Retailers list 7.25\" × 7.25\" × 2.45\"; manufacturer page 7.28\" × 7.28\" × 2.44\".",
+          "status": "resolved"
+        },
+        {
+          "text": "Minimum impedance not stated; 1 Ω is the lowest rated load.",
+          "status": "info"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "d4s-jp33-black",
+      "product": "Down4Sound JP33 (Black)",
+      "sku": null,
+      "category": "amp_mono",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "model_only",
+        "specs": "manufacturer",
+        "price": "observed",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "no SKU to order against"
+        ]
+      },
+      "spec_source": {
+        "url": "https://www.down4soundshop.com/down4sound-jp33-black-3300w-rms-amplifier/",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 599.99,
+        "per": "each",
+        "retailer": "LibertyBass (authorized)",
+        "url": "https://libertybassshop.com/products/down4sound-jp33-3300w-rms-amplifier",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "sku",
+        "price_verified_on_page",
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "max_current",
+        "efficiency",
+        "mounting_hole_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Manufacturer page: \"operable down to half an ohm\", but ratings stop at 1 Ω; engine uses 1 Ω as the minimum.",
+          "status": "resolved"
+        },
+        {
+          "text": "Some retailers list length 13.38\"; manufacturer page 13.8\".",
+          "status": "resolved"
+        }
+      ],
+      "notes": "350 A total = 175 A per positive input (2 × 1/0 inputs). Price not shown on the fetched manufacturer page."
+    },
+    {
+      "id": "taramps-smart-3",
+      "product": "Taramps SMART 3",
+      "sku": "SMART3",
+      "category": "amp_mono",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "observed",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)",
+          "missing electrical data: fuse_rating"
+        ]
+      },
+      "spec_source": {
+        "url": "https://taramps.com.br/en/?p=8257",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 354.99,
+        "per": "each",
+        "retailer": "Zoro",
+        "url": "https://www.zoro.com/taramps-taramps-smart3-3000w-1-2-4-ohm-smart-rms-mono-amplifier-smart3/i/G404028652/",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "image",
+        "model_3d",
+        "fuse_rating",
+        "input_gauge",
+        "mounting_hole_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Ratings are at 12.6 V (most US brands rate at 14.4 V).",
+          "status": "info"
+        },
+        {
+          "text": "Zoro lists 228 × 70 × 419 mm; manufacturer says 228 × 70 × 238 mm.",
+          "status": "resolved"
+        },
+        {
+          "text": "Manufacturer states output impedance \"1 ~ 2 ohms\" yet also lists \"4 Ohms: 2000W RMS\"; 4 Ω operation is not explicitly supported (re-checked 2026-11-27).",
+          "status": "unresolved"
+        }
+      ],
+      "notes": "Manufacturer: max music consumption 150 A; max sine 300 A; output impedance 1–2 Ω."
+    },
+    {
+      "id": "d4s-jp454-black",
+      "product": "Down4Sound JP454 (Black)",
+      "sku": "JP454-BK",
+      "category": "amp_multi",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "missing",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)",
+          "missing electrical data: fuse_rating",
+          "no published price"
+        ]
+      },
+      "spec_source": {
+        "url": "https://www.down4soundshop.com/down4sound-jp454-black-4000w-rms-4-channel-amplifier/",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": null,
+        "per": "each",
+        "retailer": "Down4Sound",
+        "url": "https://www.down4soundshop.com/down4sound-jp454-black-4000w-rms-4-channel-amplifier/",
+        "evidence": "page_fetched",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price",
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "fuse_rating",
+        "max_current",
+        "input_gauge",
+        "efficiency",
+        "mounting_hole_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Title says 4000 W RMS; listed ratings total 3552 W (888 × 4 @ 2 Ω).",
+          "status": "resolved"
+        },
+        {
+          "text": "Inputs listed as \"4 - 0 gauge\" without saying power or ground; left unset.",
+          "status": "unresolved"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "sundown-salt-200-4",
+      "product": "Sundown Audio SALT-200.4",
+      "sku": "SALT-200.4",
+      "category": "amp_multi",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)"
+        ]
+      },
+      "spec_source": {
+        "url": "https://sundownaudio.com/products/sundown-audio-salt-200-4-car-audio-4-channel-4x200-amplifier-amp",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 671.99,
+        "per": "each",
+        "retailer": "Sundown Audio (sale; regular $839.99)",
+        "url": "https://sundownaudio.com/products/sundown-audio-salt-200-4-car-audio-4-channel-4x200-amplifier-amp",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "max_current",
+        "efficiency",
+        "mounting_hole_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Manufacturer lists \"Fuse Rating 120A\" without calling it a recommendation.",
+          "status": "info"
+        },
+        {
+          "text": "Feature bullets say \"200 x 4 @ 4 ohms RMS bridged\" / \"700 x 2 @ 4 ohms\"; spec table says 200 W × 4 per channel and 700 W × 2 bridged. Table used (re-checked 2026-11-27).",
+          "status": "unresolved"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "xspower-d3400",
+      "product": "XS Power D3400",
+      "sku": "D3400",
+      "category": "battery",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "missing electrical data: charge_voltage"
+        ]
+      },
+      "spec_source": {
+        "url": "https://4xspower.com/products/d3400",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 349.99,
+        "per": "each",
+        "retailer": "XS Power (sale; regular $419.99)",
+        "url": "https://4xspower.com/products/d3400",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "image",
+        "model_3d",
+        "charge_voltage"
+      ],
+      "conflicts": [
+        {
+          "text": "Some retailers list 65 Ah or 67 Ah; manufacturer page says 80 Ah. \"Max Amps 3,300\" is a burst figure, not continuous discharge capacity.",
+          "status": "resolved"
+        },
+        {
+          "text": "Sonic Electronix marks D3400 as replaced by A3400; manufacturer page does not.",
+          "status": "info"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "limitless-retro-pro-56",
+      "product": "Limitless Lithium Retro Pro 56",
+      "sku": "RP24-56AH",
+      "category": "battery",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "retailer",
+        "price": "observed",
+        "cad": "not_ready",
+        "cadMissing": [
+          "dimensions"
+        ],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "missing CAD dimensions: dimensions"
+        ]
+      },
+      "spec_source": {
+        "url": "https://www.soundoftristate.com/limitless-lithium-retro-pro-56ah-battery",
+        "type": "authorized_retailer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 1339,
+        "per": "each",
+        "retailer": "Sound of Tristate",
+        "url": "https://www.soundoftristate.com/limitless-lithium-retro-pro-56ah-battery",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "dimensions",
+        "cca"
+      ],
+      "conflicts": [
+        {
+          "text": "Sonic Electronix lists 2100 CCA; not confirmed from the manufacturer.",
+          "status": "resolved"
+        }
+      ],
+      "notes": "Charge window 13.6–14.8 V, float 14.2 V. Weight 21 lb per Woofers Etc. Dimensions were not in any source read."
+    },
+    {
+      "id": "mechman-e-320-ford-35",
+      "product": "Mechman E-Series 320 A (Ford 3.5L V6)",
+      "sku": "11630320",
+      "category": "alternator",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "retailer",
+        "price": "missing",
+        "cad": "not_applicable",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "1 unresolved source conflict(s)",
+          "missing electrical data: fitment_2018_expedition_confirmed",
+          "no published price"
+        ]
+      },
+      "spec_source": {
+        "url": "https://www.walmart.com/ip/5283224372",
+        "type": "retailer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": null,
+        "per": "each",
+        "retailer": "Walmart",
+        "url": "https://www.walmart.com/ip/5283224372",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price",
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "fitment_2018_expedition_confirmed",
+        "output_curve",
+        "pulley_ratio"
+      ],
+      "conflicts": [
+        {
+          "text": "Listing says \"200+ amps at engine idle, 320+ at cruising, hot-rated\". Not read from mechman.com.",
+          "status": "unresolved"
+        }
+      ],
+      "notes": "Confirm fitment for a 2018 Expedition MAX 3.5L with Mechman by VIN before ordering."
+    },
+    {
+      "id": "brandx-ford-370",
+      "product": "Brand X 370 A Plug and Play (2010–2020 Ford/Lincoln, 6-rib)",
+      "sku": null,
+      "category": "alternator",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "model_only",
+        "specs": "retailer",
+        "price": "verified",
+        "cad": "not_applicable",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "missing electrical data: idle_output, fitment_2018_expedition_confirmed",
+          "no SKU to order against"
+        ]
+      },
+      "spec_source": {
+        "url": "https://audiosellerz.com/products/2010-2020-ford-lincoln-2-7l-3-5l-3-7l-5-0l-6-7l-brand-x-high-output-alternator",
+        "type": "retailer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 369,
+        "per": "each",
+        "retailer": "Audio Sellerz (one price shown for all options; sold out)",
+        "url": "https://audiosellerz.com/products/2010-2020-ford-lincoln-2-7l-3-5l-3-7l-5-0l-6-7l-brand-x-high-output-alternator",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "sku",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "idle_output",
+        "fitment_2018_expedition_confirmed",
+        "output_curve",
+        "pulley_ratio"
+      ],
+      "conflicts": [],
+      "notes": "Seller states a Big 3 upgrade is required. Idle output not published."
+    },
+    {
+      "id": "skyhigh-ofc-4",
+      "product": "Sky High Car Audio 4 Gauge OFC (by the foot)",
+      "sku": "SHCA-OFC4-BTF",
+      "category": "wiring",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "retailer",
+        "price": "observed",
+        "cad": "not_applicable",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "missing electrical data: insulation_temperature_rating"
+        ]
+      },
+      "spec_source": {
+        "url": "https://customspeakerpods.com/store/install-accessories/kits/power-wire-kits/sky-high-car-audio-ofc-4-gauge-power-wire/",
+        "type": "retailer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 2.74,
+        "per": "foot",
+        "retailer": "Sky High Car Audio eBay store",
+        "url": "https://ebay.com/usr/skyhighcaraudiocable",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "outside_diameter",
+        "insulation_temperature_rating",
+        "strand_count"
+      ],
+      "conflicts": [],
+      "notes": null
+    },
+    {
+      "id": "skyhigh-ofc-1-0",
+      "product": "Sky High Car Audio 1/0 Gauge OFC (by the foot)",
+      "sku": "SHCA-OFC0-BTF",
+      "category": "wiring",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "verified",
+        "cad": "not_applicable",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "missing electrical data: insulation_temperature_rating"
+        ]
+      },
+      "spec_source": {
+        "url": "https://skyhighcaraudio.com/shca-1-0-g-ofc-wire",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 7.88,
+        "per": "foot",
+        "retailer": "Sky High Car Audio (was $8.29)",
+        "url": "https://skyhighcaraudio.com/shca-1-0-g-ofc-wire",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "image",
+        "model_3d",
+        "insulation_temperature_rating",
+        "strand_count"
+      ],
+      "conflicts": [],
+      "notes": "Oversized true AWG 1/0, full OFC, PVC/PU jacket. Jacket temperature rating not published."
+    },
+    {
+      "id": "skyhigh-ofc-2-0-xl",
+      "product": "Sky High Car Audio OFC 2/0 XL Gauge (by the foot)",
+      "sku": "SHCA-OFC00-BTF",
+      "category": "wiring",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "verified",
+        "specs": "retailer",
+        "price": "verified",
+        "cad": "not_applicable",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "missing electrical data: insulation_temperature_rating"
+        ]
+      },
+      "spec_source": {
+        "url": "https://skyhighcaraudio.com/sky-high-car-audio-ofc-2-0-xl-gauge-by-the-foot/",
+        "type": "manufacturer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 11.4,
+        "per": "foot",
+        "retailer": "Sky High Car Audio (was $12.00)",
+        "url": "https://skyhighcaraudio.com/shca-1-0-g-ofc-wire",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "missing_fields": [
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "outside_diameter",
+        "insulation_temperature_rating",
+        "strand_count"
+      ],
+      "conflicts": [],
+      "notes": "Name and price read from the related-products list on the 1/0 page; product page not opened."
+    },
+    {
+      "id": "ds18-pro-x6-4bm",
+      "product": "DS18 PRO-X6.4BM",
+      "sku": "PRO-X6.4BM",
+      "category": "speaker",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "missing",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "1 unresolved source conflict(s)",
+          "no published price"
+        ]
+      },
+      "spec_source": {
+        "url": "https://ds18.com/products/pro-x6-4bm-2pk-oemadapt6-5",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": null,
+        "per": "each",
+        "retailer": "DS18 (only a $118.95 bundle with OEM adapters is priced)",
+        "url": "https://ds18.com/products/pro-x6-4bm-2pk-oemadapt6-5",
+        "evidence": "page_fetched",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price",
+        "availability",
+        "image",
+        "model_3d",
+        "weight",
+        "ts_re",
+        "ts_fs",
+        "ts_vasL",
+        "ts_qts",
+        "ts_xmaxMm",
+        "bolt_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Sensitivity: spec table 95 dB, overview 96 dB, Sonic Electronix 94 dB.",
+          "status": "unresolved"
+        },
+        {
+          "text": "5.14 lb weight not stated as per speaker or per package; left unset.",
+          "status": "info"
+        }
+      ],
+      "notes": "Pro-audio midrange with bullet tweeter; sold individually."
+    },
+    {
+      "id": "hertz-mpk-165-3-pro",
+      "product": "Hertz Mille Pro MPK 165.3 PRO",
+      "sku": "MPK165.3",
+      "category": "speaker",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "retailer",
+        "price": "observed",
+        "cad": "not_ready",
+        "cadMissing": [
+          "outside_diameter"
+        ],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "2 unresolved source conflict(s)",
+          "missing CAD dimensions: outside_diameter"
+        ]
+      },
+      "spec_source": {
+        "url": "https://au.hertz-audio.com/product/car-audio-speakers-system-mille-pro-mpk165-3/",
+        "type": "manufacturer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 599.99,
+        "per": "pair",
+        "retailer": "Abt (pair)",
+        "url": "https://www.abt.com/Hertz-Mille-MPK-165.3-PRO-2-Way-Speaker-System-Pair-MPK165.3/p/96917.html",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "outside_diameter",
+        "weight",
+        "ts_xmaxMm",
+        "bolt_pattern"
+      ],
+      "conflicts": [
+        {
+          "text": "Mounting depth: 2.48\" (Woofers Etc / Hertz drawing \"D\" 63 mm) vs 2-1/2\" top-mount (retailers).",
+          "status": "unresolved"
+        },
+        {
+          "text": "Cutout 5-1/2\" (retailers) vs Hertz drawing \"B\" 141 mm (5.55\").",
+          "status": "unresolved"
+        },
+        {
+          "text": "Manufacturer page redirected to hertz-audio.com home during verification.",
+          "status": "info"
+        }
+      ],
+      "notes": "2-way component set (pair): 2 woofers, 2 tweeters, 2 crossovers."
+    },
+    {
+      "id": "kenwood-dmx958xr",
+      "product": "Kenwood Excelon DMX958XR",
+      "sku": "DMX958XR",
+      "category": "head_unit",
+      "verification": "manufacturer_spec",
+      "readiness": {
+        "identity": "verified",
+        "specs": "manufacturer",
+        "price": "observed",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": true,
+        "blockers": []
+      },
+      "spec_source": {
+        "url": "https://www.kenwood.com/usa/car/excelon/dmx958xr/",
+        "type": "manufacturer",
+        "evidence": "page_fetched",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 999,
+        "per": "each",
+        "retailer": "World Wide Stereo",
+        "url": "https://www.worldwidestereo.com/products/kenwood-dmx958xr-excelon-6-8-digital-multimedia-bluetooth-touchscreen-receiver-with-android-auto-apple-car-play-hd-radio",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "image",
+        "model_3d",
+        "current_draw",
+        "fuse_rating"
+      ],
+      "conflicts": [
+        {
+          "text": "Sonic Electronix showed it out of stock.",
+          "status": "info"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "audiocontrol-dm-810",
+      "product": "AudioControl DM-810",
+      "sku": "DM-810",
+      "category": "dsp",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "verified",
+        "specs": "retailer",
+        "price": "observed",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page",
+          "1 unresolved source conflict(s)"
+        ]
+      },
+      "spec_source": {
+        "url": "https://www.audiocontrol.com/car-audio/digital-signal-processors/DM-810",
+        "type": "manufacturer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 829,
+        "per": "each",
+        "retailer": "AudioControl",
+        "url": "https://www.audiocontrol.com/car-audio/digital-signal-processors/DM-810",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d"
+      ],
+      "conflicts": [
+        {
+          "text": "Recommended fuse 3 A (manufacturer excerpt) vs 2 A (Sonic Electronix, Sound of Tristate).",
+          "status": "unresolved"
+        },
+        {
+          "text": "Manufacturer page fetch returned a collection listing; values are from the search excerpt.",
+          "status": "info"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "smd-double-xl2-alm",
+      "product": "SMD (Steve Meade Designs) Double XL2 ANL Fuse Block (aluminum)",
+      "sku": "DOUBLE-XL2-HSFB-ALM",
+      "category": "distribution",
+      "verification": "retailer_listed",
+      "readiness": {
+        "identity": "retailer_sku",
+        "specs": "retailer",
+        "price": "observed",
+        "cad": "ready",
+        "cadMissing": [],
+        "recommendable": false,
+        "blockers": [
+          "specs not read on a manufacturer page"
+        ]
+      },
+      "spec_source": {
+        "url": "https://sparkedinnovations.com/products/smd-double-xl2-2-spot-anl-fuse-block-steve-meade-designs",
+        "type": "authorized_retailer",
+        "evidence": "search_snippet",
+        "verifiedAt": "2026-11-27"
+      },
+      "price": {
+        "usd": 109.99,
+        "per": "each",
+        "retailer": "eBay listing",
+        "url": "https://www.ebay.com/itm/Steve-Meade-SMD-XL2-2-Slot-ANL-Fuse-Holder-Heavy-Duty-Power-Distribution-Block-/265087392414",
+        "evidence": "search_snippet",
+        "verifiedAt": null
+      },
+      "missing_fields": [
+        "price_verified_on_page",
+        "availability",
+        "manufacturer_spec_page",
+        "image",
+        "model_3d",
+        "weight",
+        "current_draw",
+        "fuse_rating"
+      ],
+      "conflicts": [],
+      "notes": null
+    }
+  ]
+}
