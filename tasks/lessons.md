@@ -21,3 +21,6 @@
 - **A security test must be able to fail.** The RLS script was run once with RLS disabled to prove it catches a leak, then re-enabled.
 - **Run destructive-looking tests on live databases inside a forced rollback.** End with a sentinel `raise exception` so nothing can commit, even by mistake.
 - **Next 16 renamed middleware to `proxy.ts`.** Check the bundled docs in `node_modules/next/dist/docs` before writing framework glue.
+- **Magic-link `token_hash` without PKCE is login CSRF.** Anyone can mail a victim a link to the attacker's account; anything the victim then saves goes to the attacker. Redeem only the browser-bound PKCE `code`.
+- **Validate redirects after canonicalisation.** URL parsers strip tabs/newlines, so `/\t/evil` becomes `//evil`. Resolve against a fixed origin and compare origins.
+- **Async saves must be keyed to the document they save.** A global in-flight promise let build A's save be reported as build B's.

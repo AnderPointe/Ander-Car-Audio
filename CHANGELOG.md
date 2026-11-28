@@ -4,7 +4,8 @@
 - Email-link (magic link) sign-in via Supabase (`/login`, `/auth/confirm`, POST `/auth/signout`), session refresh in `src/proxy.ts`, protected `/builds` and `/studio/<uuid>` routes. Guest `/studio/local` is unchanged and needs no account.
 - Cloud builds: autosave through `save_build` with revision checks. On conflict the user chooses to load the cloud copy, overwrite it, or save a copy. Local→cloud copy (`origin = local_migration`) keeps the browser build intact. Local storage is written only for the guest build.
 - Year/Make/Model/Trim selector backed by the `vehicles` table (migration 0007 lookup functions), on the Vehicle tab and in the 3D Garage. Selecting a record updates the store, HUD, engine and garage shell; `vehicle.vehicleId` added to the schema (older saves load unchanged).
-- Tests: 154 unit (+16), `supabase/tests/cloud_rls_test.sql` (RLS, revision conflicts, cross-account isolation; passed locally and on anderaudio-dev, rolled back), 15 signed-out auth browser checks; the 74 existing browser checks still pass.
+- Security: magic links accept only the PKCE `code` bound to the requesting browser (no unbound `token_hash` login, which allowed login CSRF), post-login redirects are canonicalised and must stay same-origin (tab/backslash bypass closed), and copying a browser build to the cloud names the target account and asks first. Pending cloud edits are flushed before leaving a build or signing out, and in-flight saves are keyed per build. These close the Vercel review findings on PR #4.
+- Tests: 155 unit (+17), `supabase/tests/cloud_rls_test.sql` (RLS, revision conflicts, cross-account isolation; passed locally and on anderaudio-dev, rolled back), 15 signed-out auth browser checks; the 74 existing browser checks still pass.
 
 ## Unreleased — Sprint 3A: 3D Garage
 - `/studio/[buildId]/garage` is live (was a scheduled placeholder); 3D Garage unlocked in navigation.

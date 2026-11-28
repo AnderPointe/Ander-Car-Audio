@@ -7,7 +7,7 @@ import { supabaseBrowser } from '@/lib/supabase/client';
 import { LOCAL_BUILD_ID } from '@/store/sections';
 import { useBuildStore } from '@/store/useBuildStore';
 import { useSyncStore } from '@/cloud/state';
-import { overwriteCloud, reloadFromCloud, saveAsNewBuild, saveNow } from '@/cloud/useCloudSync';
+import { flushBeforeLeave, overwriteCloud, reloadFromCloud, saveAsNewBuild, saveNow } from '@/cloud/useCloudSync';
 
 const MIGRATED_KEY = 'anderaudio:migrated:v1';
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '');
@@ -59,8 +59,30 @@ export function AccountPanel({ buildId, userId: serverUserId }: { buildId: strin
     }
   };
 
+  /** Save pending cloud edits before navigating away; stay put if the user must resolve something. */
+  const leaveVia = (href: string) => (e: React.MouseEvent) => {
+    if (isLocal) return;
+    e.preventDefault();
+    void run(async () => {
+      if (await flushBeforeLeave()) router.push(href);
+      else setErr('Resolve the save issue above before leaving this build.');
+    });
+  };
+
   const signOut = (
-    <form action="/auth/signout" method="post">
+    <form
+      action="/auth/signout"
+      method="post"
+      onSubmit={(e) => {
+        if (isLocal) return;
+        e.preventDefault();
+        const form = e.currentTarget;
+        void run(async () => {
+          if (await flushBeforeLeave()) form.submit();
+          else setErr('Resolve the save issue above before signing out.');
+        });
+      }}
+    >
       <button type="submit" className="text-[11px] text-neutral-400 underline-offset-2 hover:text-white hover:underline">Sign out</button>
     </form>
   );
@@ -76,6 +98,7 @@ export function AccountPanel({ buildId, userId: serverUserId }: { buildId: strin
           <Link href="/login?next=/builds" className="block text-aqua hover:underline">Sign in to save builds to the cloud</Link>
         ) : (
           <>
+            <p>Signed in as <strong className="text-neutral-300">{user.email ?? 'your account'}</strong></p>
             {migrated && (
               <p>
                 Copied to your account · <Link className="text-aqua hover:underline" href={`/studio/${migrated}/vehicle`}>open</Link>
@@ -87,6 +110,7 @@ export function AccountPanel({ buildId, userId: serverUserId }: { buildId: strin
               className="btn w-full"
               onClick={() =>
                 run(async () => {
+                  if (!window.confirm(`Copy this browser build into the account ${user.email ?? user.id}?`)) return;
                   const id = await saveAsNewBuild(user.id, 'local_migration');
                   if (!id) throw new Error('Cloud is unavailable.');
                   writeMigrated(user.id, id);
@@ -141,8 +165,8 @@ export function AccountPanel({ buildId, userId: serverUserId }: { buildId: strin
         </div>
       )}
       <div className="flex items-center justify-between text-neutral-500">
-        <Link href="/builds" className="text-aqua hover:underline">My builds</Link>
-        <Link href="/studio/local/vehicle" className="hover:text-white">Browser build</Link>
+        <Link href="/builds" className="text-aqua hover:underline" onClick={leaveVia('/builds')}>My builds</Link>
+        <Link href="/studio/local/vehicle" className="hover:text-white" onClick={leaveVia('/studio/local/vehicle')}>Browser build</Link>
         {signOut}
       </div>
       {err && <p role="alert" className="text-orange">{err}</p>}

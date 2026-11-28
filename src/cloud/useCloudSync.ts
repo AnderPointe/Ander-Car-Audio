@@ -6,25 +6,44 @@ import { createBuild, loadBuild, saveBuild, type CloudBuild } from './api';
 import { shouldAutosave, useSyncStore } from './state';
 
 const AUTOSAVE_MS = 1200;
-let inflight: Promise<void> | null = null;
+/** In-flight saves keyed by build id, so a save for one build can never be reused for another. */
+const inflight = new Map<string, Promise<void>>();
 
 /** Save the open cloud build once, based on the last revision the server confirmed. */
 export async function saveNow(): Promise<void> {
-  if (inflight) return inflight;
   const sb = supabaseBrowser();
   const sync = useSyncStore.getState();
   const st = useBuildStore.getState();
-  if (!sb || !sync.id || st.buildId !== sync.id || sync.status === 'conflict') return;
+  const id = sync.id;
+  if (!sb || !id || st.buildId !== id || sync.status === 'conflict') return;
+  const running = inflight.get(id);
+  if (running) return running;
   const covered = st.revision;
   sync.dispatch({ type: 'save_started' });
-  inflight = (async () => {
-    const r = await saveBuild(sb, sync.id!, st.project, sync.serverRevision);
+  const p = (async () => {
+    const r = await saveBuild(sb, id, st.project, sync.serverRevision);
+    // The user may have opened another build meanwhile: results only apply to the build they belong to.
+    if (useSyncStore.getState().id !== id || useBuildStore.getState().buildId !== id) return;
     const d = useSyncStore.getState().dispatch;
     if (r.ok) d({ type: 'save_ok', revision: r.revision, savedAt: r.updatedAt, coveredLocalRev: covered, currentLocalRev: useBuildStore.getState().revision });
     else if (r.conflict) d({ type: 'save_conflict' });
     else d({ type: 'save_error', error: r.error });
-  })().finally(() => (inflight = null));
-  return inflight;
+  })().finally(() => inflight.delete(id));
+  inflight.set(id, p);
+  return p;
+}
+
+/**
+ * Before leaving a cloud build: wait for any save, then save pending edits.
+ * Returns false when the user must decide first (conflict or failed save).
+ */
+export async function flushBeforeLeave(): Promise<boolean> {
+  const id = useSyncStore.getState().id;
+  if (!id) return true;
+  await inflight.get(id);
+  if (useSyncStore.getState().status === 'dirty') await saveNow();
+  const status = useSyncStore.getState().status;
+  return status === 'saved';
 }
 
 /** Conflict resolution 1: discard local edits and load the newer cloud copy. */
@@ -78,6 +97,14 @@ export function useCloudSync(buildId: string, cloud: CloudBuild | undefined) {
     return () => {
       unsub();
       window.removeEventListener('beforeunload', warn);
+      // Leaving by any route (back button, sidebar link): send pending edits for THIS build from a
+      // snapshot taken now, before the store switches to the next build. A conflict is not forced.
+      const sync = useSyncStore.getState();
+      const st = useBuildStore.getState();
+      const sb = supabaseBrowser();
+      if (sb && st.buildId === cloud.id && sync.id === cloud.id && st.revision > sync.savedLocalRev && sync.status !== 'conflict' && !inflight.has(cloud.id)) {
+        void saveBuild(sb, cloud.id, st.project, sync.serverRevision);
+      }
       useSyncStore.getState().clear();
     };
     // cloud is fixed for a given buildId (the layout re-renders per id)

@@ -25,7 +25,10 @@ describe('routing and redirects', () => {
   });
   it('post-login redirect is same-origin only', () => {
     expect(safeNext('/studio/local/garage')).toBe('/studio/local/garage');
-    for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)', '/ok\r\nSet-Cookie: x', null, '']) expect(safeNext(bad)).toBe('/builds');
+    for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)', '/ok\r\nSet-Cookie: x', '/\t/evil.example', '/\u0009/evil.example', '/%09/evil.example'.replace('%09', '\t'), '/a\\b', null, ''])
+      expect(safeNext(bad)).toBe('/builds');
+    expect(safeNext('/studio/local/garage?x=1#top')).toBe('/studio/local/garage?x=1#top');
+    expect(safeNext('/%2F%2Fevil.example')).toBe('/%2F%2Fevil.example'); // stays a path on our origin
   });
   it('cloud is off (guest-only) without public env', () => {
     expect(typeof cloudConfigured()).toBe('boolean');
