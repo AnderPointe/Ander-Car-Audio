@@ -93,8 +93,8 @@ export const RackSchema = z.object({
   acrylicAccent: z.object({ enabled: z.boolean(), ledHex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
   /** Snap grid: 1–100 mm (the UI minimum, enforced on import too). */
   gridMm: z.number().finite().min(1).max(100),
-  placements: z.array(RackPlacementSchema).max(24),
-  channels: z.array(RackChannelSchema).max(16),
+  placements: z.array(RackPlacementSchema).max(24).refine((a) => new Set(a.map((p) => p.id)).size === a.length, 'Duplicate rack part id'),
+  channels: z.array(RackChannelSchema).max(16).refine((a) => new Set(a.map((c) => c.id)).size === a.length, 'Duplicate channel id'),
 });
 
 export function defaultRack(): z.infer<typeof RackSchema> {

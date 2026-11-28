@@ -286,3 +286,14 @@ describe('rack engineering corrections', async () => {
     expect(codes(analyzeRack(rack({ channels: [pwr([[-400, 285], [400, 285]])] }), ctx()))).toContain('RACK_CHANNEL_EDGE');
   });
 });
+
+describe('rack import integrity', () => {
+  it('duplicate part or channel ids are rejected (they would make edits ambiguous)', () => {
+    const p = defaultProject() as unknown as Record<string, unknown>;
+    p.rack = { ...rack(), placements: [part(), part()] };
+    expect(parseProject(p).ok).toBe(false);
+    const ch = { id: 'c', points: [{ x: 0, y: 0 }, { x: 1, y: 0 }], widthMm: 10, depthMm: 5, cornerRadiusMm: 0, carries: 'signal' };
+    p.rack = { ...rack(), channels: [ch, ch] };
+    expect(parseProject(p).ok).toBe(false);
+  });
+});
