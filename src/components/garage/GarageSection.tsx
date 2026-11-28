@@ -121,7 +121,7 @@ export function GarageSection() {
             <div className="rounded bg-ink/80 px-2 py-1.5 text-neutral-400">{proxies.length} PROXY box{proxies.length > 1 ? 'es' : ''} from published dimensions — not manufacturer 3D models.</div>
           )}
           {enclosure.busy && <div className="rounded bg-ink/80 px-2 py-1 text-aqua">Solving enclosure…</div>}
-          <div id="garage-perf" role="status" aria-label="Performance readout" className={`rounded bg-black/80 px-2 py-1 text-[11px] num text-teal ${perf ? '' : 'sr-only'}`}>
+          <div id="garage-perf" {...(perf ? { role: 'status', 'aria-label': 'Performance readout' } : { 'aria-hidden': true })} className={`rounded bg-black/80 px-2 py-1 text-[11px] num text-teal ${perf ? '' : 'hidden'}`}>
             Measuring…
           </div>
           {demo && (
