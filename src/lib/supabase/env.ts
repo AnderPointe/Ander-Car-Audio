@@ -20,7 +20,11 @@ export function safeNext(raw: string | null | undefined, fallback = '/builds'): 
     const base = 'https://app.invalid';
     const u = new URL(raw, base);
     if (u.origin !== base) return fallback;
-    return `${u.pathname}${u.search}${u.hash}`;
+    const out = `${u.pathname}${u.search}${u.hash}`;
+    // Canonicalisation (e.g. "/a/..//evil") can produce a protocol-relative path: re-check the
+    // value we actually return, exactly as a browser or redirect() would interpret it.
+    if (!out.startsWith('/') || out.startsWith('//') || new URL(out, base).origin !== base) return fallback;
+    return out;
   } catch {
     return fallback;
   }

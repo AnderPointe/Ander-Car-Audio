@@ -25,10 +25,16 @@ describe('routing and redirects', () => {
   });
   it('post-login redirect is same-origin only', () => {
     expect(safeNext('/studio/local/garage')).toBe('/studio/local/garage');
-    for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)', '/ok\r\nSet-Cookie: x', '/\t/evil.example', '/\u0009/evil.example', '/%09/evil.example'.replace('%09', '\t'), '/a\\b', null, ''])
+    for (const bad of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)', '/ok\r\nSet-Cookie: x', '/\t/evil.example', '/\u0009/evil.example', '/%09/evil.example'.replace('%09', '\t'), '/a\\b', '/a/..//evil.example', '/./..//evil.example/x', '/a/b/../..//evil.example?q=1', null, ''])
       expect(safeNext(bad)).toBe('/builds');
     expect(safeNext('/studio/local/garage?x=1#top')).toBe('/studio/local/garage?x=1#top');
     expect(safeNext('/%2F%2Fevil.example')).toBe('/%2F%2Fevil.example'); // stays a path on our origin
+    // Whatever safeNext returns must resolve to our own origin.
+    for (const probe of ['/a/..//x', '/%2e%2e//x', '/.//x', '//x', '/x/../../y']) {
+      const out = safeNext(probe);
+      expect(new URL(out, 'https://ours.example').origin).toBe('https://ours.example');
+      expect(out.startsWith('//')).toBe(false);
+    }
   });
   it('cloud is off (guest-only) without public env', () => {
     expect(typeof cloudConfigured()).toBe('boolean');
