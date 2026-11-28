@@ -48,6 +48,7 @@ export function GarageSection() {
   const vehicle = useBuildStore((s) => s.project.vehicle);
   const routing = useBuildStore((s) => s.project.electrical.negativeRouting);
   const demo = useGarageStore((s) => s.demoMode);
+  const perf = useGarageStore((s) => s.perfOverlay);
   const requestFocus = useUiStore((s) => s.requestFocus);
   const router = useRouter();
   const webgl = useWebGL();
@@ -120,6 +121,9 @@ export function GarageSection() {
             <div className="rounded bg-ink/80 px-2 py-1.5 text-neutral-400">{proxies.length} PROXY box{proxies.length > 1 ? 'es' : ''} from published dimensions — not manufacturer 3D models.</div>
           )}
           {enclosure.busy && <div className="rounded bg-ink/80 px-2 py-1 text-aqua">Solving enclosure…</div>}
+          <div id="garage-perf" role="status" aria-label="Performance readout" className={`rounded bg-black/80 px-2 py-1 text-[11px] num text-teal ${perf ? '' : 'sr-only'}`}>
+            Measuring…
+          </div>
           {demo && (
             <div role="status" aria-label="Demo readout" className="rounded border border-teal/60 bg-ink/90 px-2 py-1.5 num">
               <div className="text-[10px] uppercase tracking-wider text-teal">Demo · engine estimate</div>

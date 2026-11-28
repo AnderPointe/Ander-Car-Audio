@@ -104,6 +104,10 @@ with sync_playwright() as p:
     rev_after = pg.evaluate("JSON.parse(localStorage.getItem('anderaudio:project:v1')).state.revision")
     ok('visual toggles do not bump build revision', rev_before == rev_after, f'{rev_before}→{rev_after}')
     pg.uncheck('#ctl-garage-demo')
+    pg.check('#ctl-garage-perf'); pg.wait_for_timeout(2500)
+    perf = json.loads(vp().get_attribute('data-perf') or '{}')
+    ok('performance readout publishes FPS / p95 / quality', perf.get('fps', 0) > 0 and 'p95ms' in perf and pg.locator('#garage-perf').is_visible() and 'FPS' in pg.locator('#garage-perf').inner_text(), str(perf))
+    pg.uncheck('#ctl-garage-perf')
 
     # --- Confirmed switch clears measurements ---
     pg.locator('[data-preset-card="class-crew-cab-truck"]').click()

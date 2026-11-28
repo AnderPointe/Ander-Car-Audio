@@ -27,6 +27,19 @@
 - [ ] Authenticated persistence (blocked: Supabase project approval)
 - [ ] Protected staging deploy (blocked: repo + Vercel approval)
 
+## Release close-out (2026-11-27)
+- [x] Vercel: production builds skipped; protected staging alias
+- [x] Incident write-up for PR #3 production promotion
+- [x] vPIC snapshot import pinned by SHA-256 with row re-validation
+- [x] Garage FPS / p95 readout for hardware acceptance
+- [ ] Owner: branch protection on main + staging (verify required, PRs, no bypass)
+- [ ] Owner: v0.2.2 tag at c6cbb59 (agent cannot create tags here)
+- [ ] Owner: Supabase Auth URL configuration (staging alias + localhost, /auth/confirm only)
+- [ ] Owner: authenticated staging acceptance (16-item checklist) incl. second-account isolation
+- [ ] Owner: FPS on desktop + mobile reference hardware via the garage readout
+- [ ] Owner: vPIC dry run → review → hash-pinned import
+- [ ] Sprint 3B (amp rack designer) starts after the gates above
+
 ## Vehicle reference data (NHTSA vPIC)
 - [x] Seed script + migration 0006 + mapping tests (branch feat/vehicle-seed-vpic)
 - [ ] Apply 0006 (after 0005) and run the dry run, then `--write`, from the owner's machine with the service-role key

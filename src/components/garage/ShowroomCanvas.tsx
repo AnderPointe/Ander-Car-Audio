@@ -164,6 +164,34 @@ function CameraRig({ preset }: { preset: VehiclePreset }) {
   return <CameraControls ref={ref} makeDefault smoothTime={0.55} minDistance={1.2} maxDistance={16} maxPolarAngle={Math.PI / 2 - 0.04} />;
 }
 
+/**
+ * Frame-time probe for hardware acceptance (targets: 60 FPS desktop, ≥30 FPS mobile).
+ * Publishes once a second to the viewport's data-perf attribute and #garage-perf
+ * without React re-renders, so measuring does not change what is measured.
+ */
+function PerfProbe({ low }: { low: boolean }) {
+  const { gl } = useThree();
+  const frames = useRef<number[]>([]);
+  const last = useRef(0);
+  useFrame((_, dt) => {
+    frames.current.push(dt * 1000);
+    const now = performance.now();
+    if (now - last.current < 1000) return;
+    last.current = now;
+    const f = frames.current;
+    frames.current = [];
+    if (f.length < 2) return;
+    const total = f.reduce((a, b) => a + b, 0);
+    const p95 = [...f].sort((a, b) => a - b)[Math.floor(f.length * 0.95)] ?? 0;
+    const data = { fps: Math.round((f.length * 1000) / total), p95ms: Math.round(p95 * 10) / 10, quality: low ? 'reduced' : 'full', dpr: Math.round(gl.getPixelRatio() * 100) / 100 };
+    const host = gl.domElement.closest('[data-garage-viewport]');
+    host?.setAttribute('data-perf', JSON.stringify(data));
+    const el = host?.querySelector('#garage-perf');
+    if (el) el.textContent = `${data.fps} FPS · p95 ${data.p95ms} ms · ${data.quality} quality · DPR ${data.dpr}`;
+  });
+  return null;
+}
+
 export default function ShowroomCanvas(props: ShowroomProps) {
   const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost } = props;
   const lighting = useGarageStore((s) => s.lightingPreset);
@@ -221,6 +249,7 @@ export default function ShowroomCanvas(props: ShowroomProps) {
       </VehicleRig>
 
       <CameraRig preset={preset} />
+      <PerfProbe low={low} />
       {!low && (
         <EffectComposer multisampling={4}>
           <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.85} />
