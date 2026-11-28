@@ -12,3 +12,8 @@
 - **A list that can drop items will.** The Big 3 line disappeared exactly in the case (doubled runs) where it mattered most.
 - **One canonical workspace.** A second agent without the source produced a parallel catalog under the same filename. Keep one source of truth, adopt good requirements, and don't merge parallel data blindly.
 - **Not every discrepancy blocks.** Classify conflicts (resolved / unresolved / info). Treating "out of stock" as a spec conflict made the gate meaningless.
+- **A preset is not a measurement.** Class-shell dimensions draw the vehicle; they never enter `cargoMm` or `checkFit`. Switching vehicles resets measurements instead of inheriting another vehicle's numbers.
+- **Green means measured.** Clearance colour is green only for a pass on user-measured cargo; estimates are amber/dashed even when they "fit". A clip is red either way.
+- **Releasing a module changes old assertions — move them, don't drop them.** The 2A "scheduled module" check now targets Parts & Exports, which keeps the same coverage.
+- **three r187 removed PCFSoftShadowMap.** R3F `shadows` (true) still requests it and logs a warning per frame; use `shadows="percentage"`.
+- **Software GL is slow; wait on state, not time.** Browser checks wait for the published camera pose instead of fixed sleeps.
