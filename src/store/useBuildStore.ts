@@ -22,16 +22,26 @@ export interface BuildStore {
   revision: number;
   /** ISO time of the last local autosave. */
   lastSavedAt: string | null;
-  /** Cloud sync is not available until authenticated save ships. */
-  cloudSynced: false;
   hydrated: boolean;
   importError: string | null;
   update: (fn: Updater<Project>) => void;
   replace: (data: unknown) => boolean;
   reset: () => void;
+  /** Open a cloud build in memory. The browser-local build in storage is not touched. */
+  loadExternal: (buildId: string, project: Project) => void;
+  /** Return to the browser-local build, restoring it from storage (never from the cloud copy in memory). */
+  enterLocal: () => void;
 }
 
-const safeStorage = createJSONStorage(() => {
+export const LOCAL_STORAGE_KEY = 'anderaudio:project:v1';
+
+let rawCache: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null = null;
+function rawStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
+  if (rawCache) return rawCache;
+  rawCache = probeStorage();
+  return rawCache;
+}
+function probeStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> {
   try {
     const k = '__aa_probe__';
     window.localStorage.setItem(k, '1');
@@ -45,7 +55,34 @@ const safeStorage = createJSONStorage(() => {
       removeItem: (k: string) => void mem.delete(k),
     };
   }
+}
+
+/**
+ * Only the browser-local build is written to localStorage. While a cloud
+ * build is open, writes are dropped so the local build can never be
+ * overwritten by cloud data (and cloud data never lingers in the browser).
+ */
+const safeStorage = createJSONStorage(() => {
+  const raw = rawStorage();
+  return {
+    getItem: (k: string) => raw.getItem(k),
+    setItem: (k: string, v: string) => {
+      if (useBuildStore.getState().buildId === LOCAL_BUILD_ID) raw.setItem(k, v);
+    },
+    removeItem: (k: string) => raw.removeItem(k),
+  };
 });
+
+function readLocal(): { project: Project; revision: number; lastSavedAt: string | null } {
+  try {
+    const parsed = JSON.parse(rawStorage().getItem(LOCAL_STORAGE_KEY) ?? 'null') as { state?: { project?: unknown; revision?: number; lastSavedAt?: string | null } } | null;
+    const r = parseProject(parsed?.state?.project);
+    if (r.ok) return { project: r.project, revision: typeof parsed?.state?.revision === 'number' ? parsed.state.revision : 0, lastSavedAt: parsed?.state?.lastSavedAt ?? null };
+  } catch {
+    /* fall through to a fresh build */
+  }
+  return { project: defaultProject(), revision: 0, lastSavedAt: null };
+}
 
 const now = () => new Date().toISOString();
 
@@ -56,7 +93,6 @@ export const useBuildStore = create<BuildStore>()(
       project: defaultProject(),
       revision: 0,
       lastSavedAt: null,
-      cloudSynced: false,
       hydrated: false,
       importError: null,
       update: (fn) =>
@@ -77,9 +113,17 @@ export const useBuildStore = create<BuildStore>()(
         return true;
       },
       reset: () => set((s) => ({ project: defaultProject(), importError: null, revision: s.revision + 1, lastSavedAt: now() })),
+      loadExternal: (buildId, project) => {
+        const r = parseProject(project);
+        if (!r.ok) return;
+        // Switch id first (no write happens for a cloud id), then the project.
+        set({ buildId });
+        set({ project: r.project, revision: 0, lastSavedAt: null, importError: null, hydrated: true });
+      },
+      enterLocal: () => set({ buildId: LOCAL_BUILD_ID, ...readLocal(), importError: null, hydrated: true }),
     }),
     {
-      name: 'anderaudio:project:v1', // unchanged so existing local builds survive
+      name: LOCAL_STORAGE_KEY, // unchanged so existing local builds survive
       storage: safeStorage,
       // Hydrate after mount so server and client render the same first frame.
       skipHydration: true,
