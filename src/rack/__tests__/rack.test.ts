@@ -208,3 +208,20 @@ describe('rack parts', async () => {
     expect(Math.abs(second.x) + 150).toBeLessThanOrEqual(500);
   });
 });
+
+describe('rack grid safety', async () => {
+  const { gridPositions } = await import('../analyze');
+  it('grid lines are bounded for any step, including hostile tiny ones', () => {
+    expect(gridPositions(1000, 100)).toHaveLength(9);
+    expect(gridPositions(1000, 100)[0]).toBe(-400);
+    expect(gridPositions(1000, 1e-9).length).toBe(200);
+    expect(gridPositions(1000, 0)).toEqual([]);
+    expect(gridPositions(1000, Number.NaN)).toEqual([]);
+    expect(gridPositions(1000, 5000)).toEqual([]);
+  });
+  it('imported racks with a sub-millimetre grid are rejected', () => {
+    const p = defaultProject() as unknown as Record<string, unknown>;
+    p.rack = { ...rack(), gridMm: 1e-9 };
+    expect(parseProject(p).ok).toBe(false);
+  });
+});

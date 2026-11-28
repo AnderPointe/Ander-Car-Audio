@@ -7,7 +7,7 @@
  */
 import { useRef, useState } from 'react';
 import type { Rack, RackPlacement } from '@/store/schema';
-import { footprint, overlaps, snap, type RackAnalysis } from '@/rack/analyze';
+import { footprint, gridPositions, overlaps, snap, type RackAnalysis } from '@/rack/analyze';
 
 interface Props {
   rack: Rack;
@@ -57,10 +57,11 @@ export function RackCanvas({ rack, analysis, selected, onSelect, onMove, onRotat
     } else if (e.key === 'Escape') onSelect(null);
   };
 
-  const gridLines: React.ReactNode[] = [];
   const g = rack.gridMm * 10;
-  for (let x = -W / 2 + g; x < W / 2; x += g) gridLines.push(<line key={`x${x}`} x1={x} y1={-D / 2} x2={x} y2={D / 2} />);
-  for (let y = -D / 2 + g; y < D / 2; y += g) gridLines.push(<line key={`y${y}`} x1={-W / 2} y1={y} x2={W / 2} y2={y} />);
+  const gridLines = [
+    ...gridPositions(W, g).map((x, i) => <line key={`x${i}`} x1={x} y1={-D / 2} x2={x} y2={D / 2} />),
+    ...gridPositions(D, g).map((y, i) => <line key={`y${i}`} x1={-W / 2} y1={y} x2={W / 2} y2={y} />),
+  ];
 
   return (
     <svg

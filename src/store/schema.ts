@@ -91,7 +91,8 @@ export const RackSchema = z.object({
   material: z.enum(['mdf', 'baltic_birch', 'acrylic', 'aluminum']),
   raisedPanel: z.object({ enabled: z.boolean(), heightMm: nonneg.max(200) }),
   acrylicAccent: z.object({ enabled: z.boolean(), ledHex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
-  gridMm: pos.max(100),
+  /** Snap grid: 1–100 mm (the UI minimum, enforced on import too). */
+  gridMm: z.number().finite().min(1).max(100),
   placements: z.array(RackPlacementSchema).max(24),
   channels: z.array(RackChannelSchema).max(16),
 });

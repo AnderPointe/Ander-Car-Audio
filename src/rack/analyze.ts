@@ -97,6 +97,18 @@ export function footprint(p: RackPlacement): PlacedFootprint {
 
 export const snap = (v: number, grid: number) => (grid > 0 ? Math.round(v / grid) * grid : v);
 
+/**
+ * Grid-line positions across a span, stepped by integer index (no float
+ * accumulation) and capped, so no grid value can stall the renderer.
+ */
+export function gridPositions(span: number, step: number, maxLines = 200): number[] {
+  if (!(span > 0) || !(step > 0)) return [];
+  const n = Math.min(maxLines, Math.floor(span / step) - (span % step === 0 ? 1 : 0));
+  if (n <= 0) return [];
+  const eff = n === maxLines ? span / (maxLines + 1) : step;
+  return Array.from({ length: n }, (_, i) => -span / 2 + eff * (i + 1));
+}
+
 /** Segment–rectangle intersection with a half-width (channel as a thick line). */
 function segmentHitsRect(ax: number, ay: number, bx: number, by: number, half: number, r: Rect): boolean {
   const R = grow(r, half);
