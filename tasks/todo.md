@@ -27,6 +27,11 @@
 - [ ] Authenticated persistence (blocked: Supabase project approval)
 - [ ] Protected staging deploy (blocked: repo + Vercel approval)
 
+## Vehicle reference data (NHTSA vPIC)
+- [x] Seed script + migration 0006 + mapping tests (branch feat/vehicle-seed-vpic)
+- [ ] Apply 0006 (after 0005) and run the dry run, then `--write`, from the owner's machine with the service-role key
+- [ ] Wire DB vehicles into the 3D Garage selector (currently reads static presets)
+
 ## Sprint 3 — Visualization & Fabrication (not started — waits on 2B gates)
 - [ ] Expedition MAX vehicle model · 3D garage & camera zones · rack placement · collisions
 - [ ] PBR materials & lighting · BOM · PDF packet · DXF + STEP · read-only sharing · perf verification
