@@ -176,6 +176,13 @@ export const ProjectSchema = z.object({
   components: z.array(SelectedComponentSchema).max(40).default([]),
   /** Sprint 3B amplifier rack. Older builds load with a disabled default rack. */
   rack: RackSchema.default(defaultRack),
+  /** Sprint 3C purchasing: budget and per-line status keyed by BOM line key. */
+  purchasing: z
+    .object({
+      budgetUsd: z.number().finite().nonnegative().max(1_000_000).nullable(),
+      status: z.record(z.string().max(96), z.enum(['needed', 'ordered', 'have'])).refine((r) => Object.keys(r).length <= 300, 'Too many purchase entries'),
+    })
+    .default({ budgetUsd: null, status: {} }),
   display: z.object({ unit: z.enum(['in', 'mm']) }),
 });
 

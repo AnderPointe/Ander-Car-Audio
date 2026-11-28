@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Sprint 3C slice 1: Parts & Export Center (stacked on 3B; integration gated)
+- Parts & Exports section released:
+  - Master BOM extends the existing BOM. It adds engine-derived consumables: main and branch fuses with holders, a distribution block when none is selected, ring terminals and heat-shrink per conductor end by gauge, loom, a firewall grommet, and speaker wire (length TBD). Enclosure sheet goods come from the cut-list area plus labelled 15% waste, with glue, screws, sealant and a terminal cup. Rack lines come from 3B.
+  - Grouped into Components, Wiring & Electrical, Fabrication Materials, and Hardware & Accessories.
+  - Shopping list: manufacturer, model, SKU, quantity, verified price and retailer link (shown only with a price). Missing prices are flagged and never counted as $0.
+  - Budget: target, priced total, missing-price count, committed spend from purchase status, and remaining shown as an upper bound. Budget and status are saved with the build (`purchasing`, backward-compatible default).
+  - CSV purchasing, inventory and materials exports (RFC 4180, formula-injection guarded, unknown prices blank).
+  - Export availability per format, following the enclosure and rack gates. STEP/STL refused until validated solid geometry exists; PDF build packet planned for the next slice.
+- Tests: 197 unit (+11), new sprint3c browser suite (22). 2A shell checks updated for the released section (scheduled-page check moved to the Sprint 4 pairer).
+
 ## Unreleased — Sprint 3B: amplifier rack designer (feature branch; integration gated)
 - 3D Garage → Amp Rack tab:
   - Parametric panel: false floor or side wall; width, depth, standoff and grid. MDF, Baltic Birch, acrylic or aluminum in nominal stock thicknesses. Raised trim and an illuminated acrylic accent.
