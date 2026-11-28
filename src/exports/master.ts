@@ -126,6 +126,17 @@ export function enclosureMaterials(p: Project, enc: EnclosureResult | null): (Bo
   ];
 }
 
+/** Only absolute https links leave the app (no javascript:, data:, http:). */
+export function safeHttpsUrl(u: string | null | undefined): string | null {
+  if (!u) return null;
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' && !x.username && !x.password ? x.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 function enrich(l: BomLine & { basis?: MasterLine['basis'] }, status: Record<string, PurchaseStatus>): MasterLine {
   const c: CatalogComponent | undefined = l.componentId ? componentById(l.componentId) : undefined;
   const priceStatus: PriceStatus = l.unitPrice === null ? 'missing' : l.priceVerified ? 'verified' : 'unverified';
@@ -136,7 +147,7 @@ function enrich(l: BomLine & { basis?: MasterLine['basis'] }, status: Record<str
     model: c?.model ?? null,
     sku: c?.sku ?? null,
     retailer: c && l.unitPrice !== null ? c.price.retailer : null,
-    url: c?.price.url ?? null,
+    url: safeHttpsUrl(c?.price.url),
     priceVerifiedAt: c?.price.verifiedAt ?? null,
     priceStatus,
     status: status[l.key] ?? 'needed',

@@ -27,6 +27,14 @@
 - [ ] Authenticated persistence (blocked: Supabase project approval)
 - [ ] Protected staging deploy (blocked: repo + Vercel approval)
 
+## Release stabilization (2026-11-28) — Option A
+- [x] PR #7/#8 review: no open comments; fixes for duplicate ids + https-only links
+- [x] CI on stacked PRs + audit gate; vitest 5; npm audit 0
+- [x] Rack findings register; acceptance checklist + integration sequence (docs/release)
+- [ ] Owner gates A1–A7 (docs/release/acceptance-checklist.md)
+- [ ] Integration C1–C5 after the gates
+- [ ] Optional perf: load supabase-js lazily (it ships on every route even when cloud is off)
+
 ## Release close-out (2026-11-27)
 - [x] Vercel: production builds skipped; protected staging alias
 - [x] Incident write-up for PR #3 production promotion

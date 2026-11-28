@@ -4,7 +4,7 @@ import { parseProject } from '@/store/schema';
 import { derive } from '@/store/derive';
 import { designEnclosure } from '@/engine';
 import { buildBom } from '@/catalog/bom';
-import { buildMasterBom, electricalConsumables, enclosureMaterials, ENCLOSURE_WASTE } from '../master';
+import { buildMasterBom, electricalConsumables, enclosureMaterials, ENCLOSURE_WASTE, safeHttpsUrl } from '../master';
 import { csvCell, inventoryCsv, materialsCsv, purchasingCsv } from '../csv';
 import { exportAvailability } from '../availability';
 
@@ -137,5 +137,12 @@ describe('purchasing persistence', () => {
     expect(parseProject(bad).ok).toBe(false);
     bad.purchasing = { budgetUsd: 10, status: { sub: 'stolen' } };
     expect(parseProject(bad).ok).toBe(false);
+  });
+});
+
+describe('links', () => {
+  it('only https links without credentials are emitted', () => {
+    expect(safeHttpsUrl('https://example.com/p?a=1')).toBe('https://example.com/p?a=1');
+    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'http://example.com', 'https://user:pw@example.com', '//example.com', 'not a url', null]) expect(safeHttpsUrl(bad)).toBeNull();
   });
 });

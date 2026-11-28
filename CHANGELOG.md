@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — release stabilization (on PR #7 / #8 branches; no new feature work)
+- CI runs on every pull request (stacked PRs included) and fails on high/critical `npm audit` findings.
+- vitest 2.1.9 → 5.1.2 (with vite 8): clears 6 dev-toolchain advisories (2 critical). `npm audit`: 0. Production dependencies were already clean.
+- Review fixes: duplicate rack part/channel ids rejected on import; retailer links limited to credential-free `https:` URLs.
+- Docs: `docs/release/acceptance-checklist.md` (gates, authenticated acceptance, integration sequence, rollback) and `docs/engineering/rack-findings.md` (every rack finding enforced or documented).
+- Bundle check: three.js loads only on 3D Garage and Enclosure & CAD; the wiring-diagram library only on Electrical.
+
 ## Unreleased — Sprint 3C slice 1: Parts & Export Center (stacked on 3B; integration gated)
 - Parts & Exports section released:
   - Master BOM extends the existing BOM. It adds engine-derived consumables: main and branch fuses with holders, a distribution block when none is selected, ring terminals and heat-shrink per conductor end by gauge, loom, a firewall grommet, and speaker wire (length TBD). Enclosure sheet goods come from the cut-list area plus labelled 15% waste, with glue, screws, sealant and a terminal cup. Rack lines come from 3B.
