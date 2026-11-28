@@ -11,6 +11,7 @@ export function defaultProject(): Project {
     name: 'Build 001',
     vehicle: {
       label: '2018 Ford Expedition MAX Platinum',
+      presetId: 'ford-expedition-max-2018',
       cargoMm: { width: null, height: null, depth: null },
       verification: 'estimated',
       hasBatteryMonitorSensor: true,

@@ -17,7 +17,7 @@ export interface Section {
 export const SECTIONS: Section[] = [
   { id: 'vehicle', label: 'Vehicle & Fitment', short: 'VEH', sprint: 2, released: true, summary: 'Cargo envelope, measurement status and fit checks.' },
   { id: 'pairer', label: 'AI System Pairer', short: 'AI', sprint: 4, released: false, summary: 'Budget- and goal-based pairing, filtered by the engineering engine before any AI explanation.' },
-  { id: 'garage', label: '3D Garage', short: '3D', sprint: 3, released: false, summary: 'Expedition MAX vehicle model, camera zones, rack placement and component collisions.' },
+  { id: 'garage', label: '3D Garage', short: '3D', sprint: 3, released: true, summary: 'Showroom vehicle selector, camera zones, live enclosure and component proxies.' },
   { id: 'enclosure', label: 'Enclosure & CAD', short: 'CAD', sprint: 2, released: true, summary: 'Parametric box, port tuning, 3D preview, cut list and planning exports.' },
   { id: 'electrical', label: 'Electrical & Big 3', short: 'ELEC', sprint: 2, released: true, summary: 'Load, alternator, battery bank, wire and fuse sizing, Big 3 and schematic.' },
   { id: 'knowledge', label: 'Knowledge & Guides', short: 'KB', sprint: 4, released: false, summary: 'Installation guides linked to simulator warnings, with semantic search.' },
