@@ -53,6 +53,8 @@ function ShowroomPanel({ defaultPaint }: { defaultPaint: string }) {
   const setLighting = useGarageStore((s) => s.setLighting);
   const setFinish = useGarageStore((s) => s.setFinish);
   const setDemoMode = useGarageStore((s) => s.setDemoMode);
+  const perf = useGarageStore((s) => s.perfOverlay);
+  const setPerf = useGarageStore((s) => s.setPerfOverlay);
   const sel = 'w-full rounded border border-line bg-ink px-2 py-1 text-xs';
 
   return (
@@ -89,6 +91,10 @@ function ShowroomPanel({ defaultPaint }: { defaultPaint: string }) {
           <label className="flex items-center gap-2">
             <input id="ctl-garage-demo" type="checkbox" className="accent-teal-500" checked={demo} onChange={(e) => setDemoMode(e.target.checked)} />
             <span>Demo Mode (32 Hz visual, slowed)</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input id="ctl-garage-perf" type="checkbox" className="accent-teal-500" checked={perf} onChange={(e) => setPerf(e.target.checked)} />
+            <span>Performance readout (FPS)</span>
           </label>
           <p className="text-[10px] text-neutral-500">Visual settings only — not saved with the build.</p>
         </div>

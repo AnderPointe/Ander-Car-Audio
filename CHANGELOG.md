@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — release close-out
+- Production frozen: Vercel Ignored Build Step skips production builds. Incident write-up for the unplanned PR #3 promotion.
+- Stable protected staging URL documented (`ander-car-audio-git-staging-…vercel.app`).
+- vPIC import: `--from-file <snapshot> --expect-sha256 <hash> --write` imports exactly the reviewed dry-run file; each row re-validated (no specs, no measurements, `estimated` only).
+- 3D Garage: performance readout (FPS, p95 frame time, quality tier, DPR) for real-hardware acceptance.
+
 ## Unreleased — Accounts, cloud saving, database vehicle selector
 - Email-link (magic link) sign-in via Supabase (`/login`, `/auth/confirm`, POST `/auth/signout`), session refresh in `src/proxy.ts`, protected `/builds` and `/studio/<uuid>` routes. Guest `/studio/local` is unchanged and needs no account.
 - Cloud builds: autosave through `save_build` with revision checks. On conflict the user chooses to load the cloud copy, overwrite it, or save a copy. Local→cloud copy (`origin = local_migration`) keeps the browser build intact. Local storage is written only for the guest build.

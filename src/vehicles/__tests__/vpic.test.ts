@@ -56,3 +56,21 @@ describe('insert planning', () => {
     expect(plan.skippedDuplicate).toBe(1);
   });
 });
+
+describe('snapshot validation', () => {
+  const good = () => JSON.parse(JSON.stringify((mapVpicModel(2020, 'truck', { Make_Name: 'FORD', Model_Name: 'F-150' }) as { row: VehicleSeedRow }).row));
+  it('accepts rows exactly as the dry run produced them', async () => {
+    const { validateSeedRow } = await import('../vpic');
+    expect(validateSeedRow(good())).toBe(true);
+  });
+  it('rejects edited rows: specs, measurements, status upgrades, extra fields, bad years', async () => {
+    const { validateSeedRow } = await import('../vpic');
+    const edits: Record<string, unknown>[] = [
+      { frame_type: 'body_on_frame' }, { stock_alt_amps: 200 }, { rvc_system: true }, { glb_model_url: '/x.glb' },
+      { verification_status: 'user_measured' }, { source: 'manual' }, { shell_preset: 'bus' }, { trim: 'Lariat' },
+      { year: 1900 }, { year: 2020.5 }, { make: '' }, { model: ' F-150' }, { cargo_dimensions_json: { width: 1 } },
+    ];
+    for (const e of edits) expect(validateSeedRow({ ...good(), ...e })).toBe(false);
+    expect(validateSeedRow(null)).toBe(false);
+  });
+});

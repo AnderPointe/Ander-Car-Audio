@@ -11,6 +11,12 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 - `main` — release baseline; protected, CI required. No production deploys without owner approval.
 - `staging` — integration branch; deploys to the protected Vercel preview.
 
+## Release control
+- Production is frozen. Vercel's Ignored Build Step skips all `production` builds; previews/staging still build.
+- Staging URL (protected): `ander-car-audio-git-staging-anderpointe-ander-track-2.vercel.app`.
+- A production release is an explicit owner action: tag, CHANGELOG entry, then temporarily lift the build gate or `vercel promote`. Agents never merge into `main`.
+- See `docs/incidents/2026-11-27-unplanned-production-promotion.md`.
+
 ## Hard rules
 - Internal geometry is 1:1 metric (mm, litres); scene units are metres, Y-up, forward −Z.
 - Never fabricate vehicle measurements or manufacturer specifications. Unknown stays unknown.
