@@ -4,7 +4,8 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 
 ## Commands
 - `npm run verify` — typecheck, unit tests (vitest), production build. Must pass before any merge.
-- Browser checks: `python tests/browser/sprint2a_checks.py` and `sprint2b_checks.py` against `next start -p 3123`.
+- Browser checks: `sprint2a_checks.py`, `sprint2b_checks.py`, `sprint3a_checks.py` against `next start -p 3123` built WITHOUT Supabase env (guest mode, as CI builds). `auth_checks.py` against a build WITH the public env.
+- Database security: `psql -f supabase/tests/cloud_rls_test.sql` (always rolls back; success = error `CLOUD_RLS_TESTS_PASSED`). Safe on the dev project.
 
 ## Branches
 - `main` — release baseline; protected, CI required. No production deploys without owner approval.
@@ -17,7 +18,10 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 - Manual component selection never bypasses electrical safety checks.
 - Never weaken tests, the export gate, or the catalog `recommendable` gate. Exports are never labelled CNC-ready.
 - Heavy CAD work runs in Web Workers. Targets: 60 FPS desktop, ≥30 FPS mobile reference.
-- Frontend uses only the Supabase URL + publishable key. Never ship service-role/secret keys.
+- Frontend uses only the Supabase URL + publishable key. Never ship service-role/secret keys. Server code verifies users with `auth.getUser()`, never the cookie alone.
+- Guest builds (`/studio/local`) never require an account. Only the guest build is written to localStorage; cloud builds live in memory + Supabase.
+- Cloud saves go through `save_build` with the base revision. A conflict is never resolved silently: the user picks reload, overwrite or copy.
+- Database vehicles are drawn with procedural class shells and badged "Class Shell (Estimated)" until a licensed model exists. Record data is used only as stored; unknown stays unknown.
 - Add catalog products; do not replace the verified 20-SKU baseline.
 - Do not modify unrelated Anderpointe projects (other Supabase/Vercel projects in the same org/team).
 

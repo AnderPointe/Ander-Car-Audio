@@ -57,6 +57,8 @@ export const ProjectSchema = z.object({
     label: z.string().max(120),
     /** 3D Garage vehicle preset (Sprint 3A). Presets are visual shells; they never supply measurements. */
     presetId: z.string().max(60).default('ford-expedition-max-2018'),
+    /** Database vehicle record (Year/Make/Model/Trim selector), when chosen from the cloud catalog. */
+    vehicleId: z.string().uuid().nullable().default(null),
     cargoMm: z.object({ width: nullableLen, height: nullableLen, depth: nullableLen }),
     // The UI can only assert these two. Verified tiers come from the catalog.
     verification: z.enum(['estimated', 'user_measured']),

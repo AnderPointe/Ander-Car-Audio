@@ -9,6 +9,7 @@ import { BODY_CLASS_LABEL, CLASS_FILTERS, filterPresets, presetById, type ClassF
 import { BADGE_LABEL, selectVehicle, switchNeedsConfirm, vehicleBadge, type VehicleBadge } from '@/garage/rig';
 import { useBuildStore } from '@/store/useBuildStore';
 import { useGarageStore } from '@/store/useGarageStore';
+import { VehicleLookup } from '@/components/vehicle/VehicleLookup';
 
 const BADGE_TONE: Record<VehicleBadge, string> = {
   verified_scan: 'bg-teal text-white',
@@ -60,6 +61,12 @@ export function VehicleSelectorBar() {
           <span>Switching to <strong>{presetById(pending).label}</strong> clears the cargo measurements and ground inspection recorded for the current vehicle.</span>
           <button type="button" className="rounded bg-orange px-2 py-0.5 font-semibold text-black" onClick={() => apply(pending)}>Switch vehicle</button>
           <button type="button" className="rounded border border-line px-2 py-0.5" onClick={() => setPending(null)}>Cancel</button>
+        </div>
+      )}
+
+      {open && (
+        <div className="px-3 pb-2">
+          <VehicleLookup compact />
         </div>
       )}
 

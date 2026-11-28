@@ -4,6 +4,8 @@ import { useBuildStore } from '@/store/useBuildStore';
 import { LengthField, Section, Segmented } from '../ui/fields';
 import { Warnings } from '../ui/Warnings';
 import { useStudio } from '../shell/StudioContext';
+import { VehicleLookup } from './VehicleLookup';
+import { supabaseBrowser } from '@/lib/supabase/client';
 
 export function VehicleSection() {
   const { d } = useStudio();
@@ -17,6 +19,11 @@ export function VehicleSection() {
   return (
     <div className="space-y-4">
     <h1 className="text-lg font-semibold">Vehicle &amp; Fitment</h1>
+    {supabaseBrowser() && (
+      <Section title="Find your vehicle">
+        <VehicleLookup />
+      </Section>
+    )}
     <div className="grid gap-4 lg:grid-cols-2">
       <Section title="Vehicle">
         <label className="block">

@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 import { useStudio } from '@/components/shell/StudioContext';
 import { useBuildStore, useUiStore } from '@/store/useBuildStore';
 import { useGarageStore } from '@/store/useGarageStore';
-import { presetById } from '@/garage/presets';
+import { BODY_CLASS_LABEL, presetById } from '@/garage/presets';
 import { BADGE_LABEL, buildRig, clearanceState, demoExcursionMm, vehicleBadge, type ClearanceState } from '@/garage/rig';
 import { VehicleSelectorBar } from './VehicleSelectorBar';
 import { CameraZoneHud } from './CameraZoneHud';
@@ -67,7 +67,7 @@ export function GarageSection() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-lg font-semibold">3D Garage</h1>
-        <span className="text-sm text-neutral-400">{preset.label}</span>
+        <span className="text-sm text-neutral-400">{vehicle.label}{vehicle.vehicleId || vehicle.label !== preset.label ? ` · drawn with the ${BODY_CLASS_LABEL[preset.bodyClass]} class shell` : ''}</span>
         <span className="rounded border border-orange/60 px-1.5 text-[10px] font-semibold uppercase tracking-wider text-orange">{BADGE_LABEL[badge]}</span>
       </div>
 

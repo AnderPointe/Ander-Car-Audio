@@ -6,8 +6,9 @@ import { SECTIONS } from '@/store/sections';
 import { useBuildStore, useUiStore } from '@/store/useBuildStore';
 import { download } from '../ui/download';
 import { Segmented } from '../ui/fields';
+import { AccountPanel } from './AccountPanel';
 
-export function Sidebar({ buildId }: { buildId: string }) {
+export function Sidebar({ buildId, userId }: { buildId: string; userId?: string }) {
   const pathname = usePathname();
   const collapsed = useUiStore((s) => s.navCollapsed);
   const toggle = useUiStore((s) => s.toggleNav);
@@ -16,8 +17,6 @@ export function Sidebar({ buildId }: { buildId: string }) {
   const replace = useBuildStore((s) => s.replace);
   const reset = useBuildStore((s) => s.reset);
   const importError = useBuildStore((s) => s.importError);
-  const lastSavedAt = useBuildStore((s) => s.lastSavedAt);
-  const revision = useBuildStore((s) => s.revision);
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -108,10 +107,7 @@ export function Sidebar({ buildId }: { buildId: string }) {
           }}
         />
         {importError && <p className="text-xs text-orange" role="alert">Import rejected — {importError}</p>}
-        <p className="text-[11px] text-neutral-500">
-          Rev {revision} · {lastSavedAt ? `saved in this browser ${new Date(lastSavedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'not yet saved'}
-          <br />Cloud save arrives with sign-in.
-        </p>
+        <AccountPanel buildId={buildId} userId={userId} />
       </div>
     </aside>
   );
