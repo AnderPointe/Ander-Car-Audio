@@ -4,7 +4,7 @@
  * unverified geometry. Pure string builders: run them in the rack worker.
  */
 import type { Rack } from '@/store/schema';
-import type { RackAnalysis } from './analyze';
+import { holePositions, type RackAnalysis } from './analyze';
 import { MATERIALS } from './materials';
 
 export const RACK_STAMP = 'PLANNING ONLY — NOT CNC-READY. Verify every dimension against the actual parts before cutting.';
@@ -37,16 +37,12 @@ export function rackSvg(rack: Rack, a: RackAnalysis): string {
     out.push(`<rect x="${f(X(b.x0))}" y="${f(Y(b.y1))}" width="${f(b.x1 - b.x0)}" height="${f(b.y1 - b.y0)}" fill="none" stroke="${fp.verifiedGeometry ? '#000' : '#d97706'}" stroke-width="0.6" ${p.recessMm ? 'stroke-dasharray="6 3"' : ''}/>`);
     out.push(`<text x="${f(X((b.x0 + b.x1) / 2))}" y="${f(Y((b.y0 + b.y1) / 2))}" font-size="9" text-anchor="middle">${esc(p.label)}${fp.verifiedGeometry ? '' : ' (EST.)'}${p.recessMm ? ` · recess ${f(p.recessMm)}` : ''}</text>`);
     out.push(`<text x="${f(X((b.x0 + b.x1) / 2))}" y="${f(Y((b.y0 + b.y1) / 2) + 11)}" font-size="7" text-anchor="middle">${f(fp.w)} × ${f(fp.l)} @ (${f(p.xMm)}, ${f(p.yMm)})</text>`);
-    if (p.holePattern) {
-      const sx = (p.rotation % 180 === 0 ? p.holePattern.spacingXMm : p.holePattern.spacingYMm) / 2;
-      const sy = (p.rotation % 180 === 0 ? p.holePattern.spacingYMm : p.holePattern.spacingXMm) / 2;
-      for (const [dx, dy] of [[-sx, -sy], [sx, -sy], [sx, sy], [-sx, sy]] as const)
-        out.push(`<circle cx="${f(X(p.xMm + dx))}" cy="${f(Y(p.yMm + dy))}" r="${f(p.holePattern.holeDiaMm / 2)}" fill="none" stroke="#000" stroke-width="0.4"/>`);
-    }
+    for (const h of holePositions(p)) out.push(`<circle cx="${f(X(h.x))}" cy="${f(Y(h.y))}" r="${f(p.holePattern!.holeDiaMm / 2)}" fill="none" stroke="#000" stroke-width="0.4"/>`);
   }
+  for (const s of a.standoffs) out.push(`<rect class="standoff" x="${f(X(s.x) - 6)}" y="${f(Y(s.y) - 6)}" width="12" height="12" fill="none" stroke="#6b7280" stroke-width="0.5"/>`);
   const ny = m + D + 30;
   const notes = [
-    `Material: ${MATERIALS[rack.material].label} ${rack.thicknessMm} mm · standoff ${rack.standoffMm} mm · ${rack.orientation === 'false_floor' ? 'false floor' : 'side wall'}`,
+    `Material: ${MATERIALS[rack.material].label} ${rack.thicknessMm} mm · standoff ${rack.standoffMm} mm (${a.standoffs.length} positions, □) · ${rack.orientation === 'false_floor' ? 'false floor' : 'side wall'}`,
     RACK_STAMP,
     a.unverified.length ? 'Unverified geometry (orange / EST.):' : 'All part dimensions are manufacturer or user-measured.',
     ...a.unverified.map((u) => `• ${u}`),
@@ -70,12 +66,9 @@ export function rackDxf(rack: Rack, a: RackAnalysis): string {
     const p = rack.placements.find((x) => x.id === fp.id)!;
     rect(p.recessMm ? 'POCKET' : fp.verifiedGeometry ? 'PARTS' : 'PARTS_ESTIMATED', fp.body.x0, fp.body.y0, fp.body.x1, fp.body.y1);
     text('TEXT', fp.body.x0 + 4, fp.body.y0 + 4, 8, `${p.label}${fp.verifiedGeometry ? '' : ' (EST.)'}`);
-    if (p.holePattern) {
-      const sx = (p.rotation % 180 === 0 ? p.holePattern.spacingXMm : p.holePattern.spacingYMm) / 2;
-      const sy = (p.rotation % 180 === 0 ? p.holePattern.spacingYMm : p.holePattern.spacingXMm) / 2;
-      for (const [dx, dy] of [[-sx, -sy], [sx, -sy], [sx, sy], [-sx, sy]] as const) push(0, 'CIRCLE', 8, 'HOLES', 10, (p.xMm + dx).toFixed(3), 20, (p.yMm + dy).toFixed(3), 30, 0, 40, (p.holePattern.holeDiaMm / 2).toFixed(3));
-    }
+    for (const h of holePositions(p)) push(0, 'CIRCLE', 8, 'HOLES', 10, h.x.toFixed(3), 20, h.y.toFixed(3), 30, 0, 40, (p.holePattern!.holeDiaMm / 2).toFixed(3));
   }
+  for (const s of a.standoffs) push(0, 'POINT', 8, 'STANDOFFS', 10, s.x.toFixed(3), 20, s.y.toFixed(3), 30, 0);
   for (const c of rack.channels) for (let i = 0; i + 1 < c.points.length; i++) line('CHANNEL_CENTERLINE', c.points[i]!.x, c.points[i]!.y, c.points[i + 1]!.x, c.points[i + 1]!.y);
   text('NOTES', -rack.widthMm / 2, -rack.depthMm / 2 - 30, 12, RACK_STAMP);
   if (a.unverified.length) text('NOTES', -rack.widthMm / 2, -rack.depthMm / 2 - 50, 10, `Unverified: ${a.unverified.join('; ')}`.slice(0, 250));

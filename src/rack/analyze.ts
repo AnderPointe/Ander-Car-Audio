@@ -15,7 +15,7 @@
  */
 import type { EngineWarning, FitResult } from '@/engine';
 import type { Rack, RackChannel, RackPlacement } from '@/store/schema';
-import { PLANNING } from './materials';
+import { PLANNING, SPAN_FACTOR } from './materials';
 
 export interface Rect {
   x0: number;
@@ -47,6 +47,8 @@ export interface RackContext {
   /** Main power cable outside diameter: published value when known. */
   mainCableOdMm: number | null;
   mainCableAwgAreaMm2: number | null;
+  /** Published mass per placement id (null = not published). */
+  partMassKg?: Record<string, number | null>;
 }
 
 export interface RackAnalysis {
@@ -56,6 +58,11 @@ export interface RackAnalysis {
   envelopeMm: { w: number; l: number; h: number };
   /** Space the rack needs in the vehicle, in vehicle axes (x width, y height, z depth). */
   vehicleNeedMm: { x: number; y: number; z: number } | null;
+  /** Space the rack alone needs, in vehicle axes. */
+  standaloneNeedMm: { x: number; y: number; z: number };
+  standoffs: { x: number; y: number }[];
+  /** Known part mass, and how many parts have no published mass. */
+  massKg: { known: number; unknownParts: number };
   minBendRadiusMm: number | null;
   bendRadiusSource: 'published_od' | 'estimated_od' | null;
   /** True only when every part's geometry is verified and nothing critical is open. Still never "CNC-ready". */
@@ -125,6 +132,47 @@ function segmentHitsRect(ax: number, ay: number, bx: number, by: number, half: n
   return clip(-dx, ax - R.x0) && clip(dx, R.x1 - ax) && clip(-dy, ay - R.y0) && clip(dy, R.y1 - ay) && t0 < t1;
 }
 
+/** Mounting-hole centres in panel coordinates (rotation applied). */
+export function holePositions(p: RackPlacement): { x: number; y: number }[] {
+  if (!p.holePattern) return [];
+  const q = p.rotation % 180 === 0;
+  const sx = (q ? p.holePattern.spacingXMm : p.holePattern.spacingYMm) / 2;
+  const sy = (q ? p.holePattern.spacingYMm : p.holePattern.spacingXMm) / 2;
+  return [[-sx, -sy], [sx, -sy], [sx, sy], [-sx, sy]].map(([dx, dy]) => ({ x: p.xMm + dx!, y: p.yMm + dy! }));
+}
+
+/** Perimeter standoffs: corners plus one every pitch along each edge, inset from the edge. Shared by checks, BOM and drawings. */
+export function standoffLayout(r: Pick<Rack, 'widthMm' | 'depthMm' | 'standoffMm'>): { x: number; y: number }[] {
+  if (r.standoffMm <= 0) return [];
+  const ins = Math.min(PLANNING.standoffInsetMm, r.widthMm / 4, r.depthMm / 4);
+  const along = (len: number) => {
+    const n = Math.max(1, Math.ceil((len - 2 * ins) / PLANNING.standoffPitchMm));
+    return Array.from({ length: n + 1 }, (_, i) => -len / 2 + ins + ((len - 2 * ins) * i) / n);
+  };
+  const xs = along(r.widthMm), ys = along(r.depthMm);
+  const yE = r.depthMm / 2 - ins, xE = r.widthMm / 2 - ins;
+  const pts = [...xs.flatMap((x) => [{ x, y: -yE }, { x, y: yE }]), ...ys.slice(1, -1).flatMap((y) => [{ x: -xE, y }, { x: xE, y }])];
+  return pts.map((p) => ({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }));
+}
+
+function segDist(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number): { d: number; cross: boolean } {
+  const orient = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+  const cross = orient(ax, ay, bx, by, cx, cy) * orient(ax, ay, bx, by, dx, dy) < 0 && orient(cx, cy, dx, dy, ax, ay) * orient(cx, cy, dx, dy, bx, by) < 0;
+  if (cross) return { d: 0, cross: true };
+  const pd = (px: number, py: number, x1: number, y1: number, x2: number, y2: number) => {
+    const vx = x2 - x1, vy = y2 - y1, len2 = vx * vx + vy * vy;
+    const t = len2 ? Math.max(0, Math.min(1, ((px - x1) * vx + (py - y1) * vy) / len2)) : 0;
+    return Math.hypot(px - x1 - t * vx, py - y1 - t * vy);
+  };
+  return { d: Math.min(pd(ax, ay, cx, cy, dx, dy), pd(bx, by, cx, cy, dx, dy), pd(cx, cy, ax, ay, bx, by), pd(dx, dy, ax, ay, bx, by)), cross: false };
+}
+
+const angleDeg = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) => {
+  const a = Math.atan2(by - ay, bx - ax), b = Math.atan2(dy - cy, dx - cx);
+  const d = Math.abs(((a - b) * 180) / Math.PI) % 180;
+  return d > 90 ? 180 - d : d;
+};
+
 export function cableOdMm(ctx: Pick<RackContext, 'mainCableOdMm' | 'mainCableAwgAreaMm2'>): { od: number; source: 'published_od' | 'estimated_od' } | null {
   if (ctx.mainCableOdMm && ctx.mainCableOdMm > 0) return { od: ctx.mainCableOdMm, source: 'published_od' };
   if (ctx.mainCableAwgAreaMm2 && ctx.mainCableAwgAreaMm2 > 0) {
@@ -189,13 +237,78 @@ export function analyzeRack(rack: Rack, ctx: RackContext): RackAnalysis {
     }
   }
 
+  // Mounting holes: inside the part, clear of the panel edge and of cable channels.
+  for (const p of rack.placements) {
+    if (!p.holePattern) continue;
+    const hp = p.holePattern;
+    if (hp.spacingXMm + hp.holeDiaMm > p.sizeMm.w + 0.01 || hp.spacingYMm + hp.holeDiaMm > p.sizeMm.l + 0.01)
+      warnings.push(w('RACK_HOLE_PATTERN', 'critical', `${p.label}: hole pattern ${hp.spacingXMm} × ${hp.spacingYMm} mm (Ø${hp.holeDiaMm}) does not fit inside its ${p.sizeMm.w} × ${p.sizeMm.l} mm footprint.`));
+    const minEdge = PLANNING.holeEdgeFactor * hp.holeDiaMm;
+    const holes = holePositions(p);
+    if (holes.some((h) => Math.min(h.x - panel.x0, panel.x1 - h.x, h.y - panel.y0, panel.y1 - h.y) < minEdge))
+      warnings.push(w('RACK_HOLE_EDGE', 'warning', `${p.label}: a mounting hole is closer than ${minEdge} mm (${PLANNING.holeEdgeFactor}× Ø) to the panel edge.`));
+    const inChannel = rack.channels.find((c) =>
+      holes.some((h) => c.points.slice(1).some((b, k) => segDist(c.points[k]!.x, c.points[k]!.y, b.x, b.y, h.x, h.y, h.x, h.y).d < c.widthMm / 2 + hp.holeDiaMm / 2)),
+    );
+    if (inChannel) warnings.push(w('RACK_HOLE_IN_CHANNEL', 'warning', `${p.label}: a mounting screw would enter Channel ${rack.channels.indexOf(inChannel) + 1}.`));
+  }
+
+  // Structural support (planning heuristics, labelled as such).
+  const standoffs = standoffLayout(rack);
+  const shortSide = Math.min(rack.widthMm, rack.depthMm);
+  const maxSpan = SPAN_FACTOR[rack.material] * rack.thicknessMm;
+  if (shortSide > maxSpan)
+    warnings.push(w('RACK_SPAN', 'warning', `${Math.round(shortSide)} mm unsupported span exceeds ${Math.round(maxSpan)} mm (${SPAN_FACTOR[rack.material]}× thickness, planning rule for ${rack.material.replace('_', ' ')}): add a centre support or go thicker.`));
+  if (rack.orientation === 'false_floor' && rack.standoffMm === 0 && rack.channels.length)
+    warnings.push(w('RACK_NO_UNDERFLOOR', 'info', 'Panel sits directly on the floor: routed channels are the only cable space.'));
+  const mass = ctx.partMassKg ?? {};
+  const known = rack.placements.reduce((t, p) => t + (mass[p.id] ?? 0), 0);
+  const unknownParts = rack.placements.filter((p) => mass[p.id] == null).length;
+  const heavy = rack.placements.some((p) => p.kind === 'battery' || p.kind === 'amp');
+  if (rack.material === 'acrylic' && heavy)
+    warnings.push(w('RACK_ACRYLIC_LOAD', 'warning', 'Acrylic is decorative here: mount amplifiers and batteries to a wood or aluminum backing panel.'));
+  if (rack.orientation === 'side_wall' && (known > PLANNING.wallLoadKg || rack.placements.some((p) => p.kind === 'battery')))
+    warnings.push(w('RACK_WALL_LOAD', 'warning', `Side-wall rack carries ${known > 0 ? `≥ ${Math.round(known * 10) / 10} kg` : 'a battery'}: fasten into body structure, not trim panels.`));
+  if (rack.placements.some((p) => p.kind === 'battery'))
+    warnings.push(w('RACK_BATTERY_RESTRAINT', 'info', 'Batteries need a hold-down that resists crash loads and a fused positive within the protection distance.'));
+  if (unknownParts && rack.placements.length) warnings.push(w('RACK_MASS_UNKNOWN', 'info', `${unknownParts} part(s) have no published mass; structural checks use size only.`));
+
+  // Cable clearances: signal away from power (or crossing near 90°), channels clear of the panel edge.
+  const power = rack.channels.filter((c) => c.carries !== 'signal');
+  for (const sig of rack.channels.filter((c) => c.carries === 'signal')) {
+    let flagged = false;
+    for (const pw of power) {
+      for (let i = 0; i + 1 < sig.points.length && !flagged; i++)
+        for (let j = 0; j + 1 < pw.points.length && !flagged; j++) {
+          const a = sig.points[i]!, b = sig.points[i + 1]!, c = pw.points[j]!, d2 = pw.points[j + 1]!;
+          const r = segDist(a.x, a.y, b.x, b.y, c.x, c.y, d2.x, d2.y);
+          const gap = r.d - sig.widthMm / 2 - pw.widthMm / 2;
+          if (r.cross ? angleDeg(a.x, a.y, b.x, b.y, c.x, c.y, d2.x, d2.y) < PLANNING.minCrossingAngleDeg : gap < PLANNING.signalPowerSeparationMm) {
+            warnings.push(w('RACK_SIGNAL_NEAR_POWER', 'warning', `Channel ${rack.channels.indexOf(sig) + 1} (signal) runs within ${PLANNING.signalPowerSeparationMm} mm of Channel ${rack.channels.indexOf(pw) + 1} (power) or crosses it below ${PLANNING.minCrossingAngleDeg}° — noise risk.`));
+            flagged = true;
+          }
+        }
+    }
+  }
+  for (const [ci, c] of rack.channels.entries()) {
+    const edge = PLANNING.channelEdgeMm + c.widthMm / 2;
+    if (c.points.some((pt) => pt.x - panel.x0 < edge || panel.x1 - pt.x < edge || pt.y - panel.y0 < edge || panel.y1 - pt.y < edge) && !c.points.some((pt) => pt.x < panel.x0 || pt.x > panel.x1 || pt.y < panel.y0 || pt.y > panel.y1))
+      warnings.push(w('RACK_CHANNEL_EDGE', 'warning', `Channel ${ci + 1} leaves less than ${PLANNING.channelEdgeMm} mm of panel at its edge.`));
+  }
+
   // Overall assembly envelope.
   const maxH = fps.reduce((m, f) => Math.max(m, f.h - (byId.get(f.id)!.recessMm ?? 0)), 0);
   const raised = rack.raisedPanel.enabled ? rack.raisedPanel.heightMm : 0;
   const envelopeMm = { w: rack.widthMm, l: rack.depthMm, h: rack.standoffMm + rack.thicknessMm + Math.max(maxH, raised) };
 
-  // Vehicle clearance against MEASURED cargo only.
+  // Vehicle clearance against MEASURED cargo only: the rack on its own first, then with the enclosure.
   const c = ctx.cargoMm;
+  const standaloneNeedMm =
+    rack.orientation === 'false_floor' ? { x: envelopeMm.w, y: envelopeMm.h, z: envelopeMm.l } : { x: envelopeMm.h, y: envelopeMm.l, z: envelopeMm.w };
+  const cargoKnown = !!(c.width && c.height && c.depth);
+  const standaloneFails = cargoKnown && (standaloneNeedMm.x > c.width! || standaloneNeedMm.y > c.height! || standaloneNeedMm.z > c.depth!);
+  if (standaloneFails)
+    warnings.push(w('RACK_STANDALONE_FIT', 'critical', `The rack alone needs ${Math.round(standaloneNeedMm.x)} × ${Math.round(standaloneNeedMm.y)} × ${Math.round(standaloneNeedMm.z)} mm (W×H×D) but the cargo area is ${c.width} × ${c.height} × ${c.depth} mm.`));
   let vehicleNeedMm: RackAnalysis['vehicleNeedMm'] = null;
   if (ctx.enclosureMm) {
     const [eW, eH, eD] = ctx.enclosureMm;
@@ -207,7 +320,7 @@ export function analyzeRack(rack: Rack, ctx: RackContext): RackAnalysis {
         ? { x: Math.max(encX, envelopeMm.w), y: Math.max(eH, envelopeMm.h), z: encZ + 12.7 + PLANNING.rackGapMm + envelopeMm.l }
         : { x: encX + 2 * envelopeMm.h, y: Math.max(eH, envelopeMm.l), z: Math.max(encZ + 12.7, envelopeMm.w) };
   }
-  if (vehicleNeedMm && c.width && c.height && c.depth) {
+  if (vehicleNeedMm && cargoKnown && !standaloneFails) {
     const over = (['x', 'y', 'z'] as const).filter((k) => vehicleNeedMm![k] > { x: c.width!, y: c.height!, z: c.depth! }[k]);
     if (over.length)
       warnings.push(w('RACK_VEHICLE_CLEARANCE', 'critical', `Rack + enclosure need ${Math.round(vehicleNeedMm.x)} × ${Math.round(vehicleNeedMm.y)} × ${Math.round(vehicleNeedMm.z)} mm (W×H×D) but the cargo area is ${c.width} × ${c.height} × ${c.depth} mm.`));
@@ -231,6 +344,9 @@ export function analyzeRack(rack: Rack, ctx: RackContext): RackAnalysis {
     warnings,
     envelopeMm,
     vehicleNeedMm,
+    standaloneNeedMm,
+    standoffs,
+    massKg: { known: Math.round(known * 10) / 10, unknownParts },
     minBendRadiusMm: minBend,
     bendRadiusSource: cable?.source ?? null,
     fabricationEligible: rack.placements.length > 0 && unverified.length === 0 && !critical && ctx.cargoVerified,

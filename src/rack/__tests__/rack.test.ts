@@ -17,7 +17,7 @@ const part = (over: Partial<RackPlacement> = {}): RackPlacement => ({
 const rack = (over: Partial<Rack> = {}): Rack => ({ ...defaultRack(), enabled: true, ...over });
 const ctx = (over: Partial<RackContext> = {}): RackContext => ({
   cargoMm: { width: 1300, height: 900, depth: 1200 }, cargoVerified: true, enclosureMm: [900, 380, 500], enclosureFit: null,
-  mainCableOdMm: null, mainCableAwgAreaMm2: 53.5, ...over,
+  mainCableOdMm: null, mainCableAwgAreaMm2: 53.5, partMassKg: { p1: 2.6, p2: 1.5 }, ...over,
 });
 const codes = (r: ReturnType<typeof analyzeRack>) => r.warnings.map((w) => w.code);
 
@@ -223,5 +223,66 @@ describe('rack grid safety', async () => {
     const p = defaultProject() as unknown as Record<string, unknown>;
     p.rack = { ...rack(), gridMm: 1e-9 };
     expect(parseProject(p).ok).toBe(false);
+  });
+});
+
+describe('rack engineering corrections', async () => {
+  const { holePositions, standoffLayout } = await import('../analyze');
+  const sig = (pts: [number, number][]) => ({ id: 's', points: pts.map(([x, y]) => ({ x, y })), widthMm: 15, depthMm: 6, cornerRadiusMm: 0, carries: 'signal' as const });
+  const pwr = (pts: [number, number][]) => ({ id: 'p', points: pts.map(([x, y]) => ({ x, y })), widthMm: 25, depthMm: 8, cornerRadiusMm: 0, carries: 'main_power' as const });
+
+  it('standalone fit: the rack alone is checked even when the enclosure is absent, and reported once', () => {
+    const big = rack({ widthMm: 1400 });
+    const alone = analyzeRack(big, ctx({ enclosureMm: null }));
+    expect(codes(alone)).toContain('RACK_STANDALONE_FIT');
+    expect(alone.standaloneNeedMm.x).toBe(1400);
+    expect(codes(analyzeRack(big, ctx()))).not.toContain('RACK_VEHICLE_CLEARANCE'); // not double-reported
+    expect(codes(analyzeRack(rack({ orientation: 'side_wall', depthMm: 1000 }), ctx({ enclosureMm: null })))).toContain('RACK_STANDALONE_FIT'); // 1000 mm tall > 900
+    expect(codes(analyzeRack(big, ctx({ cargoMm: { width: null, height: null, depth: null } })))).not.toContain('RACK_STANDALONE_FIT');
+  });
+
+  it('mounting holes: rotate with the part, must sit inside it, clear of edges and channels', () => {
+    expect(holePositions(part({ xMm: 100, rotation: 90 }))).toEqual([{ x: 10, y: -140 }, { x: 190, y: -140 }, { x: 190, y: 140 }, { x: 10, y: 140 }]);
+    const tooWide = analyzeRack(rack({ placements: [part({ holePattern: { spacingXMm: 300, spacingYMm: 180, holeDiaMm: 5, source: 'user_measured' } })] }), ctx());
+    expect(codes(tooWide)).toContain('RACK_HOLE_PATTERN');
+    expect(tooWide.warnings.find((x) => x.code === 'RACK_HOLE_PATTERN')!.severity).toBe('critical');
+    const edgeHole = { spacingXMm: 280, spacingYMm: 180, holeDiaMm: 8, source: 'user_measured' as const };
+    expect(codes(analyzeRack(rack({ placements: [part({ xMm: 345, holePattern: edgeHole })] }), ctx()))).toContain('RACK_HOLE_EDGE'); // 15 mm < 2 × Ø8
+    expect(codes(analyzeRack(rack({ placements: [part({ xMm: 345 })] }), ctx()))).not.toContain('RACK_HOLE_EDGE'); // 15 mm ≥ 2 × Ø5
+    const ch = { ...pwr([[-450, 90], [450, 90]]), depthMm: 8 };
+    expect(codes(analyzeRack(rack({ placements: [part()], channels: [ch] }), ctx()))).toContain('RACK_HOLE_IN_CHANNEL');
+  });
+
+  it('structural: span heuristic per material, acrylic and side-wall load, battery restraint, unknown mass', () => {
+    expect(codes(analyzeRack(rack({ depthMm: 800 }), ctx()))).toContain('RACK_SPAN'); // 800 > 35 × 19.05
+    expect(codes(analyzeRack(rack({ depthMm: 800, material: 'baltic_birch', thicknessMm: 18 }), ctx()))).not.toContain('RACK_SPAN'); // 45 × 18 = 810
+    expect(codes(analyzeRack(rack({ material: 'acrylic', thicknessMm: 12.7, placements: [part()] }), ctx()))).toContain('RACK_ACRYLIC_LOAD');
+    const bat = part({ id: 'b', kind: 'battery', label: 'Battery' });
+    const wall = analyzeRack(rack({ orientation: 'side_wall', placements: [bat] }), ctx());
+    expect(codes(wall)).toEqual(expect.arrayContaining(['RACK_WALL_LOAD', 'RACK_BATTERY_RESTRAINT', 'RACK_MASS_UNKNOWN']));
+    const mass = analyzeRack(rack({ placements: [part(), part({ id: 'p2', xMm: 320 })] }), ctx());
+    expect(mass.massKg).toEqual({ known: 4.1, unknownParts: 0 });
+  });
+
+  it('standoff layout is shared by the check, the BOM and the drawing', () => {
+    const r = rack({ placements: [part()] });
+    const s = standoffLayout(r);
+    expect(s).toHaveLength(10);
+    expect(s.every((p) => Math.abs(p.x) <= 475 && Math.abs(p.y) <= 275)).toBe(true);
+    expect(rackBom(r).find((l) => l.key === 'rack:standoffs')!.qty).toBe(s.length);
+    expect((rackSvg(r, analyzeRack(r, ctx())).match(/class="standoff"/g) ?? []).length).toBe(s.length);
+    expect(standoffLayout(rack({ standoffMm: 0 }))).toEqual([]);
+  });
+
+  it('cable clearances: signal runs keep away from power unless they cross near 90°; channels keep an edge margin', () => {
+    const parallel = analyzeRack(rack({ channels: [pwr([[-400, 0], [400, 0]]), sig([[-400, 40], [400, 40]])] }), ctx());
+    expect(codes(parallel)).toContain('RACK_SIGNAL_NEAR_POWER');
+    const square = analyzeRack(rack({ channels: [pwr([[-400, 0], [400, 0]]), sig([[0, -250], [0, 250]])] }), ctx());
+    expect(codes(square)).not.toContain('RACK_SIGNAL_NEAR_POWER');
+    const shallow = analyzeRack(rack({ channels: [pwr([[-400, 0], [400, 0]]), sig([[-400, -100], [400, 100]])] }), ctx());
+    expect(codes(shallow)).toContain('RACK_SIGNAL_NEAR_POWER'); // ~14° crossing
+    const far = analyzeRack(rack({ channels: [pwr([[-400, -200], [400, -200]]), sig([[-400, 200], [400, 200]])] }), ctx());
+    expect(codes(far)).not.toContain('RACK_SIGNAL_NEAR_POWER');
+    expect(codes(analyzeRack(rack({ channels: [pwr([[-400, 285], [400, 285]])] }), ctx()))).toContain('RACK_CHANNEL_EDGE');
   });
 });

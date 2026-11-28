@@ -4,7 +4,8 @@
  */
 import type { BomLine } from '@/catalog/bom';
 import type { Rack } from '@/store/schema';
-import { MATERIALS, SHEET_MM } from './materials';
+import { MATERIALS, PLANNING, SHEET_MM } from './materials';
+import { standoffLayout } from './analyze';
 
 const line = (key: string, label: string, qty: number, unit: BomLine['unit'], note?: string): BomLine => ({
   key: `rack:${key}`, label, componentId: null, qty, unit, unitPrice: null, total: null, priceVerified: false, note,
@@ -20,10 +21,9 @@ export function rackBom(rack: Rack): BomLine[] {
   const lines: BomLine[] = [
     line('panel', `${m.label} ${rack.thicknessMm} mm sheet (1220 × 2440 mm)`, sheets, 'each', fitsOneSheet ? undefined : 'Panel is larger than one sheet: needs a joint or a larger sheet'),
   ];
-  // Standoffs: four corners, plus one per 400 mm of edge beyond the first span.
-  const perEdge = (len: number) => Math.max(0, Math.ceil(len / 400) - 1);
-  const standoffs = rack.standoffMm > 0 ? 4 + 2 * perEdge(rack.widthMm) + 2 * perEdge(rack.depthMm) : 0;
-  if (standoffs) lines.push(line('standoffs', `Standoffs, ${rack.standoffMm} mm`, standoffs, 'each', 'Spacing ≤ 400 mm along each edge (planning rule)'));
+  // Same layout the structural check and the drawing use.
+  const standoffs = standoffLayout(rack).length;
+  if (standoffs) lines.push(line('standoffs', `Standoffs, ${rack.standoffMm} mm`, standoffs, 'each', `Perimeter, ≤ ${PLANNING.standoffPitchMm} mm pitch (planning rule); positions on the drawing`));
   const verifiedHoles = rack.placements.filter((p) => p.holePattern).length;
   const unknownHoles = rack.placements.length - verifiedHoles;
   if (verifiedHoles) lines.push(line('fasteners', 'Component fasteners (4 per part with a verified hole pattern)', verifiedHoles * 4, 'each', 'Size to the hole diameter on the drawing'));

@@ -27,3 +27,5 @@
 - **Unmounting a WebGL canvas looks like a context loss.** R3F calls `forceContextLoss()` on dispose; only treat `webglcontextlost` as a failure while the component is still mounted.
 - **One gate per artifact.** Rack warnings share the HUD but get their own export gate; a rack collision must not block an enclosure cut sheet, and vice versa.
 - **Commit drags once.** Pointer moves update local state; the store gets one revision per gesture, so autosave and undo history aren't flooded.
+- **One layout, three consumers.** Standoff positions come from one function used by the structural check, the BOM count and the drawing, so they can't disagree.
+- **Unknown mass is not zero mass.** With 2 of 20 catalog parts publishing weight, load checks report known mass plus a count of unknowns, and warn on the part type (battery, wall mount) instead of a guessed number.

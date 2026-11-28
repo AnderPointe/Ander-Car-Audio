@@ -219,6 +219,7 @@ export function derive(project: Project, enclosure: EnclosureResult | null) {
       enclosureFit: fit,
       mainCableOdMm: catalogWire?.wire?.outsideDiaMm ?? null,
       mainCableAwgAreaMm2: cableAwg ? AWG_AREA_MM2[cableAwg] : null,
+      partMassKg: Object.fromEntries(project.rack.placements.map((pl) => [pl.id, pl.componentId ? (componentById(pl.componentId)?.weightKg ?? null) : null])),
     });
   }
 

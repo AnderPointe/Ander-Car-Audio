@@ -34,4 +34,23 @@ export const PLANNING = {
   minWebMm: 3,
   /** Space between the enclosure and a false-floor rack. */
   rackGapMm: 20,
+  /** Standoff pitch along each edge, and inset from the panel edge. */
+  standoffPitchMm: 400,
+  standoffInsetMm: 25,
+  /** Hole centre to panel edge, as a multiple of hole diameter. */
+  holeEdgeFactor: 2,
+  /** Signal cables kept this far from power runs unless they cross near 90°. */
+  signalPowerSeparationMm: 50,
+  minCrossingAngleDeg: 60,
+  /** Channel edge to panel edge. */
+  channelEdgeMm: 10,
+  /** Side-wall racks above this known mass need fastening into body structure. */
+  wallLoadKg: 15,
 } as const;
+
+/**
+ * Largest perimeter-supported span as a multiple of sheet thickness
+ * (planning heuristic for a stiff, low-deflection panel — not an engineered
+ * load rating). Above it the analysis asks for a centre support.
+ */
+export const SPAN_FACTOR: Record<RackMaterial, number> = { mdf: 35, baltic_birch: 45, acrylic: 25, aluminum: 80 };

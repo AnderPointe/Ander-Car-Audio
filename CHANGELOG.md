@@ -11,8 +11,13 @@
   - 1:1 mm SVG template and DXF, generated in a Web Worker. Stamped PLANNING ONLY, listing every unverified item, behind an acknowledgment when planning-only.
   - The rack renders in the 3D scene and is saved with the build (local and cloud). Older builds load with a disabled default rack.
 - Fix (3A): switching away from the 3D view no longer shows "3D view interrupted". Intentional WebGL disposal on unmount was mistaken for a GPU context loss.
+- Engineering hardening:
+  - **Standalone fit:** the rack alone is checked against measured cargo, with or without an enclosure, and reported once.
+  - **Mounting holes:** patterns rotate with the part. They must fit inside its footprint (critical), keep 2× Ø from the panel edge, and stay out of cable channels.
+  - **Structural support:** perimeter standoff layout, shared by the check, the BOM and the drawings. Span heuristic per material (35/45/25/80 × thickness for MDF, birch, acrylic, aluminum; labelled as a planning rule). Acrylic and side-wall load warnings, battery restraint note, and unknown masses reported as unknown.
+  - **Cable clearances:** signal ≥ 50 mm from power runs unless crossing ≥ 60°; channels keep 10 mm of panel at the edge.
 - Security: rack snap grid is 1–100 mm on import too; grid rendering is integer-stepped and capped (Vercel review finding #5, crafted-file tab hang).
-- Tests: 181 unit (+24), browser 2A 26 + 2B 16 + 3A 33 + 3B 21 + auth 15.
+- Tests: 186 unit (+29), browser 2A 26 + 2B 16 + 3A 33 + 3B 21 + auth 15.
 
 ## Unreleased — release close-out
 - Production frozen: Vercel Ignored Build Step skips production builds. Incident write-up for the unplanned PR #3 promotion.

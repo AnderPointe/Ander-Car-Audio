@@ -92,6 +92,9 @@ export function RackCanvas({ rack, analysis, selected, onSelect, onMove, onRotat
       <g transform="scale(1,-1)">
         <rect x={-W / 2} y={-D / 2} width={W} height={D} fill="#151b23" stroke="#3a4452" strokeWidth={2} />
         <g stroke="#1f2833" strokeWidth={1}>{gridLines}</g>
+        {analysis.standoffs.map((st, i) => (
+          <rect key={`s${i}`} data-standoff x={st.x - 8} y={st.y - 8} width={16} height={16} fill="none" stroke="#6b7280" strokeWidth={2} />
+        ))}
         {rack.channels.map((c) => (
           <polyline key={c.id} data-channel={c.id} points={c.points.map((p) => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#2563eb" strokeOpacity={0.45} strokeWidth={c.widthMm} strokeLinejoin="round" strokeLinecap="round" />
         ))}

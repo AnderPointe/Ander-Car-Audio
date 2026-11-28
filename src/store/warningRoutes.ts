@@ -61,6 +61,18 @@ const ROUTES: Record<string, { tab: SectionId; control: string }> = {
   RACK_HOLES_UNVERIFIED: { tab: 'garage', control: 'ctl-rack-canvas' },
   RACK_VENT_DEFAULT: { tab: 'garage', control: 'ctl-rack-canvas' },
   RACK_CABLE_OD_ESTIMATED: { tab: 'garage', control: 'ctl-rack-channels' },
+  RACK_STANDALONE_FIT: { tab: 'garage', control: 'ctl-rack-width' },
+  RACK_HOLE_PATTERN: { tab: 'garage', control: 'ctl-rack-canvas' },
+  RACK_HOLE_EDGE: { tab: 'garage', control: 'ctl-rack-canvas' },
+  RACK_HOLE_IN_CHANNEL: { tab: 'garage', control: 'ctl-rack-channels' },
+  RACK_SPAN: { tab: 'garage', control: 'ctl-rack-thickness' },
+  RACK_NO_UNDERFLOOR: { tab: 'garage', control: 'ctl-rack-standoff' },
+  RACK_ACRYLIC_LOAD: { tab: 'garage', control: 'ctl-rack-material' },
+  RACK_WALL_LOAD: { tab: 'garage', control: 'ctl-rack-orientation' },
+  RACK_BATTERY_RESTRAINT: { tab: 'garage', control: 'ctl-rack-canvas' },
+  RACK_MASS_UNKNOWN: { tab: 'garage', control: 'ctl-rack-canvas' },
+  RACK_SIGNAL_NEAR_POWER: { tab: 'garage', control: 'ctl-rack-channels' },
+  RACK_CHANNEL_EDGE: { tab: 'garage', control: 'ctl-rack-channels' },
 };
 
 export const isRackWarning = (code: string) => code.startsWith('RACK_');
