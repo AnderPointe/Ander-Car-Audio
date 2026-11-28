@@ -29,9 +29,16 @@ const BATCH_DELAY_MS = 250;
 const INSERT_CHUNK = 200;
 
 const WRITE = process.argv.includes('--write');
+/** A flag that is present must carry a value; never fall back to another mode silently. */
 const arg = (name: string) => {
   const i = process.argv.indexOf(name);
-  return i > 0 ? process.argv[i + 1] : undefined;
+  if (i < 0) return undefined;
+  const v = process.argv[i + 1];
+  if (!v || v.startsWith('--')) {
+    console.error(`${name} needs a value.`);
+    process.exit(1);
+  }
+  return v;
 };
 const FROM_FILE = arg('--from-file');
 const EXPECT_SHA = arg('--expect-sha256');
