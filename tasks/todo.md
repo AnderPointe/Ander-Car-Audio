@@ -38,7 +38,8 @@
 - [ ] Owner: authenticated staging acceptance (16-item checklist) incl. second-account isolation
 - [ ] Owner: FPS on desktop + mobile reference hardware via the garage readout
 - [ ] Owner: vPIC dry run → review → hash-pinned import
-- [ ] Sprint 3B (amp rack designer) starts after the gates above
+- [x] Sprint 3B rack designer implemented on feat/sprint-3b-amp-rack (owner authorised parallel development; merge to staging waits on the gates above)
+- [ ] Sprint 3B follow-ups: drag in the 3D view, per-part 3D terminal markers, rack cut-sheet nesting with the enclosure panels, published hole patterns as catalog fields
 
 ## Vehicle reference data (NHTSA vPIC)
 - [x] Seed script + migration 0006 + mapping tests (branch feat/vehicle-seed-vpic)

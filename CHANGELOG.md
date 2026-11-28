@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — Sprint 3B: amplifier rack designer (feature branch; integration gated)
+- 3D Garage → Amp Rack tab:
+  - Parametric panel: false floor or side wall; width, depth, standoff and grid. MDF, Baltic Birch, acrylic or aluminum in nominal stock thicknesses. Raised trim and an illuminated acrylic accent.
+  - Drag-and-drop with grid snapping. Keyboard move, rotate and delete. Inspector for size and size source, recess, ventilation, terminal side and access, and user-measured hole patterns.
+  - Parts come from the build's catalog items (published sizes, labelled manufacturer or retailer) or as estimated placeholders.
+  - Checks: collisions, parts off the panel, recess and channel depth (3 mm web), blocked ventilation and terminal access. Cable channels blocked by parts, too narrow, or with a tight bend radius (6× cable OD, using the catalog's published OD when available). Vehicle clearance against measured cargo, including the enclosure.
+  - Checks feed the HUD and route to the rack canvas. They never change the enclosure cut-sheet gate.
+  - Rack BOM: sheets, standoffs, fasteners, loom and LED strip, all unpriced.
+  - 1:1 mm SVG template and DXF, generated in a Web Worker. Stamped PLANNING ONLY, listing every unverified item, behind an acknowledgment when planning-only.
+  - The rack renders in the 3D scene and is saved with the build (local and cloud). Older builds load with a disabled default rack.
+- Fix (3A): switching away from the 3D view no longer shows "3D view interrupted". Intentional WebGL disposal on unmount was mistaken for a GPU context loss.
+- Tests: 179 unit (+22), browser 2A 26 + 2B 16 + 3A 33 + 3B 21 + auth 15.
+
 ## Unreleased — release close-out
 - Production frozen: Vercel Ignored Build Step skips production builds. Incident write-up for the unplanned PR #3 promotion.
 - Stable protected staging URL documented (`ander-car-audio-git-staging-…vercel.app`).

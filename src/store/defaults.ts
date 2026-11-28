@@ -1,4 +1,4 @@
-import type { Project } from './schema';
+import { defaultRack, type Project } from './schema';
 
 /**
  * Starter project. These are EXAMPLE INPUTS so the workbench has
@@ -45,6 +45,7 @@ export function defaultProject(): Project {
       groundAwg: 'match',
     },
     components: [],
+    rack: defaultRack(),
     display: { unit: 'in' },
   };
 }

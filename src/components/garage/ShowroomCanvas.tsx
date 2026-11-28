@@ -18,6 +18,7 @@ import type { VehiclePreset } from '@/garage/presets';
 import { zoneCamera, type ClearanceState, type Rig } from '@/garage/rig';
 import { useGarageStore, type LightingPreset } from '@/store/useGarageStore';
 import { VehicleRig } from './VehicleRig';
+import type { Rack } from '@/store/schema';
 import { AudioSlotOverlay } from './AudioSlotOverlay';
 
 export interface ShowroomProps {
@@ -30,6 +31,7 @@ export interface ShowroomProps {
   amplitudeMm: number;
   onGroundBolt: () => void;
   onContextLost: () => void;
+  rack: Rack;
 }
 
 const LOOK: Record<LightingPreset, { bg: string; floor: string; fog: [number, number] }> = {
@@ -193,7 +195,7 @@ function PerfProbe({ low }: { low: boolean }) {
 }
 
 export default function ShowroomCanvas(props: ShowroomProps) {
-  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost } = props;
+  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost, rack } = props;
   const lighting = useGarageStore((s) => s.lightingPreset);
   const panels = useGarageStore((s) => s.openPanels);
   const finish = useGarageStore((s) => s.finishState);
@@ -202,6 +204,15 @@ export default function ShowroomCanvas(props: ShowroomProps) {
   const [low, setLow] = useState(false);
   const [dpr, setDpr] = useState<[number, number] | number>([1, 2]);
   const look = LOOK[lighting];
+  // R3F deliberately drops the WebGL context when the canvas unmounts (e.g. switching to the
+  // rack tab). Only a loss while we are still mounted is a real GPU/driver failure.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     // Coarse-pointer (phone/tablet) devices start in the lighter profile for the 30 FPS mobile target.
@@ -220,7 +231,9 @@ export default function ShowroomCanvas(props: ShowroomProps) {
       onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
-          onContextLost();
+          setTimeout(() => {
+            if (mounted.current) onContextLost();
+          }, 0);
         });
       }}
     >
@@ -245,7 +258,7 @@ export default function ShowroomCanvas(props: ShowroomProps) {
         showHoodLabels={zone === 'under_hood'}
         onGroundBolt={onGroundBolt}
       >
-        <AudioSlotOverlay rig={rig} geometry={geometry} fit={fit} clearance={clearance} proxies={proxies} finish={finish.enclosure} ledHex={finish.ledHex} demo={demo} amplitudeMm={amplitudeMm} />
+        <AudioSlotOverlay rig={rig} geometry={geometry} fit={fit} clearance={clearance} proxies={proxies} finish={finish.enclosure} ledHex={finish.ledHex} demo={demo} amplitudeMm={amplitudeMm} rack={rack} />
       </VehicleRig>
 
       <CameraRig preset={preset} />

@@ -42,6 +42,77 @@ export const SelectedComponentSchema = z.object({
   qty: z.number().int().min(1).max(12),
 });
 
+// --- Sprint 3B: amplifier rack (all lengths mm, panel-plane coordinates, origin at panel centre) ---
+const coord = z.number().finite().min(-3000).max(3000);
+export const RackPlacementSchema = z.object({
+  id: z.string().min(1).max(64),
+  /** Catalog link when the part came from the build; dimensions were copied from published data. */
+  componentId: z.string().max(80).nullable().default(null),
+  label: z.string().max(80),
+  kind: z.enum(['amp', 'dsp', 'battery', 'fuse_holder', 'distribution', 'other']),
+  /** w: along panel X, l: along panel Y (before rotation), h: height above the panel face. */
+  sizeMm: z.object({ w: pos.max(2000), l: pos.max(2000), h: pos.max(1000) }),
+  /** Where the size came from. Only manufacturer or user-measured sizes can qualify for fabrication. */
+  dimsSource: z.enum(['manufacturer', 'retailer', 'user_measured', 'estimated']),
+  xMm: coord,
+  yMm: coord,
+  rotation: z.union([z.literal(0), z.literal(90), z.literal(180), z.literal(270)]),
+  /** Pocket depth when the part is recessed into the panel (0 = surface mount). */
+  recessMm: nonneg.max(60).default(0),
+  ventClearanceMm: nonneg.max(300),
+  ventSource: z.enum(['manufacturer', 'user', 'planning_default']),
+  /** Terminal edge in the part's own frame before rotation: +y = north. */
+  terminalSide: z.enum(['north', 'south', 'east', 'west']),
+  terminalAccessMm: nonneg.max(300),
+  /** Mounting holes only when verified; null = not published / not measured. */
+  holePattern: z
+    .object({ spacingXMm: pos.max(2000), spacingYMm: pos.max(2000), holeDiaMm: pos.max(30), source: z.enum(['manufacturer', 'user_measured']) })
+    .nullable()
+    .default(null),
+});
+
+export const RackChannelSchema = z.object({
+  id: z.string().min(1).max(64),
+  points: z.array(z.object({ x: coord, y: coord })).min(2).max(12),
+  widthMm: pos.max(200),
+  depthMm: pos.max(60),
+  /** Inside radius routed at every corner. */
+  cornerRadiusMm: nonneg.max(500),
+  carries: z.enum(['main_power', 'ground', 'branch', 'signal']),
+});
+
+export const RackSchema = z.object({
+  enabled: z.boolean(),
+  orientation: z.enum(['false_floor', 'side_wall']),
+  widthMm: pos.max(3000),
+  depthMm: pos.max(3000),
+  thicknessMm: pos.max(60),
+  standoffMm: nonneg.max(400),
+  material: z.enum(['mdf', 'baltic_birch', 'acrylic', 'aluminum']),
+  raisedPanel: z.object({ enabled: z.boolean(), heightMm: nonneg.max(200) }),
+  acrylicAccent: z.object({ enabled: z.boolean(), ledHex: z.string().regex(/^#[0-9a-fA-F]{6}$/) }),
+  gridMm: pos.max(100),
+  placements: z.array(RackPlacementSchema).max(24),
+  channels: z.array(RackChannelSchema).max(16),
+});
+
+export function defaultRack(): z.infer<typeof RackSchema> {
+  return {
+    enabled: false,
+    orientation: 'false_floor',
+    widthMm: 1000,
+    depthMm: 600,
+    thicknessMm: 19.05,
+    standoffMm: 50,
+    material: 'mdf',
+    raisedPanel: { enabled: false, heightMm: 25 },
+    acrylicAccent: { enabled: false, ledHex: '#19e0d8' },
+    gridMm: 10,
+    placements: [],
+    channels: [],
+  };
+}
+
 const DimsSchema = z.object({ width: pos.max(5_000), height: pos.max(5_000), depth: pos.max(5_000) });
 
 export const PortSchema = z.discriminatedUnion('type', [
@@ -102,12 +173,17 @@ export const ProjectSchema = z.object({
   }),
   /** Catalog parts in this build (Sprint 2B). Engine inputs are filled from them where verified data exists. */
   components: z.array(SelectedComponentSchema).max(40).default([]),
+  /** Sprint 3B amplifier rack. Older builds load with a disabled default rack. */
+  rack: RackSchema.default(defaultRack),
   display: z.object({ unit: z.enum(['in', 'mm']) }),
 });
 
 export type Project = z.infer<typeof ProjectSchema>;
 export type AmpEntry = z.infer<typeof AmpEntrySchema>;
 export type BatteryEntry = z.infer<typeof BatteryEntrySchema>;
+export type Rack = z.infer<typeof RackSchema>;
+export type RackPlacement = z.infer<typeof RackPlacementSchema>;
+export type RackChannel = z.infer<typeof RackChannelSchema>;
 
 export function parseProject(data: unknown): { ok: true; project: Project } | { ok: false; error: string } {
   const r = ProjectSchema.safeParse(data);
