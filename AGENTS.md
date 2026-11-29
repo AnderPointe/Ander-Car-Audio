@@ -4,7 +4,7 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 
 ## Commands
 - `npm run verify` — typecheck, unit tests (vitest), production build. Must pass before any merge.
-- Browser checks: `sprint2a_checks.py`, `sprint2b_checks.py`, `sprint3a_checks.py` against `next start -p 3123` built WITHOUT Supabase env (guest mode, as CI builds). `auth_checks.py` against a build WITH the public env.
+- Browser checks: `sprint2a_checks.py`, `sprint2b_checks.py`, `sprint3a_checks.py`, `sprint3b_checks.py` against `next start -p 3123` built WITHOUT Supabase env (guest mode, as CI builds). `auth_checks.py` against a build WITH the public env.
 - Database security: `psql -f supabase/tests/cloud_rls_test.sql` (always rolls back; success = error `CLOUD_RLS_TESTS_PASSED`). Safe on the dev project.
 
 ## Branches
@@ -28,6 +28,7 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 - Guest builds (`/studio/local`) never require an account. Only the guest build is written to localStorage; cloud builds live in memory + Supabase.
 - Cloud saves go through `save_build` with the base revision. A conflict is never resolved silently: the user picks reload, overwrite or copy.
 - Database vehicles are drawn with procedural class shells and badged "Class Shell (Estimated)" until a licensed model exists. Record data is used only as stored; unknown stays unknown.
+- Amp rack: part sizes carry their source (manufacturer / retailer / user-measured / estimated); only manufacturer or user-measured sizes with verified hole patterns, measured cargo and no critical issues are "fabrication-eligible", and rack drawings are still stamped PLANNING ONLY. Planning defaults (vent, terminal access, 6× bend radius, 3 mm web) are labelled wherever they appear. Rack warnings never change the enclosure cut-sheet gate.
 - Add catalog products; do not replace the verified 20-SKU baseline.
 - Do not modify unrelated Anderpointe projects (other Supabase/Vercel projects in the same org/team).
 

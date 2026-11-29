@@ -8,7 +8,7 @@ import { createContext, useContext, useMemo } from 'react';
 import { derive, type Derived } from '@/store/derive';
 import { useEnclosure, type EnclosureState } from '@/store/useEnclosure';
 import { useBuildStore } from '@/store/useBuildStore';
-import { exportGate, routeWarnings, type EngineeringWarning, type ExportGate } from '@/store/warningRoutes';
+import { appliesToRackGate, exportGate, isRackWarning, routeWarnings, type EngineeringWarning, type ExportGate } from '@/store/warningRoutes';
 import { buildBom, type Bom } from '@/catalog/bom';
 import { componentById, componentProxy, type ComponentProxy } from '@/catalog/catalog';
 
@@ -17,7 +17,10 @@ export interface StudioEngine {
   d: Derived;
   enclosure: EnclosureState;
   warnings: EngineeringWarning[];
+  /** Enclosure cut-sheet gate (rack warnings never change it). */
   gate: ExportGate;
+  /** Rack drawing gate: rack warnings plus vehicle-fit verification. */
+  rackGate: ExportGate;
   bom: Bom;
   /** Dimensional proxies for selected parts with published dimensions. */
   proxies: ComponentProxy[];
@@ -30,14 +33,20 @@ export function StudioProvider({ buildId, children }: { buildId: string; childre
   const enclosure = useEnclosure(project.enclosure);
   const value = useMemo<StudioEngine>(() => {
     const d = derive(project, enclosure.result);
-    const warnings = routeWarnings(d.warnings);
+    const warnings = routeWarnings([...d.warnings, ...(d.rack?.warnings ?? [])]);
     const ids = [
       ...project.electrical.amps.map((a) => a.componentId),
       ...project.electrical.batteries.map((b) => b.componentId),
       ...project.components.map((c) => c.componentId),
     ].filter((x): x is string => !!x);
     const proxies = ids.map((id) => componentById(id)).flatMap((c) => (c ? [componentProxy(c)] : [])).filter((p): p is ComponentProxy => !!p && p.shape === 'box');
-    return { buildId, d, enclosure, warnings, gate: exportGate(warnings), bom: buildBom(project, d), proxies };
+    return {
+      buildId, d, enclosure, warnings,
+      gate: exportGate(warnings.filter((w) => !isRackWarning(w.code))),
+      rackGate: exportGate(warnings.filter((w) => appliesToRackGate(w.code))),
+      bom: buildBom(project, d),
+      proxies,
+    };
   }, [buildId, project, enclosure]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
