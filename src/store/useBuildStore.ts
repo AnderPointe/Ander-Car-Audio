@@ -143,6 +143,9 @@ export const useBuildStore = create<BuildStore>()(
 /** UI-only state: never persisted with the build. */
 interface UiStore {
   navCollapsed: boolean;
+  /** Dashboard colour scheme; light is the dashboard default. */
+  dashTheme: 'light' | 'dark';
+  setDashTheme: (t: 'light' | 'dark') => void;
   focus: { control: string; nonce: number } | null;
   toggleNav: () => void;
   requestFocus: (control: string) => void;
@@ -153,11 +156,13 @@ export const useUiStore = create<UiStore>()(
   persist(
     (set) => ({
       navCollapsed: false,
+      dashTheme: 'light',
+      setDashTheme: (dashTheme) => set({ dashTheme }),
       focus: null,
       toggleNav: () => set((s) => ({ navCollapsed: !s.navCollapsed })),
       requestFocus: (control) => set({ focus: { control, nonce: Date.now() } }),
       clearFocus: () => set({ focus: null }),
     }),
-    { name: 'anderaudio:ui:v1', storage: safeStorage, skipHydration: true, partialize: (s) => ({ navCollapsed: s.navCollapsed }) },
+    { name: 'anderaudio:ui:v1', storage: safeStorage, skipHydration: true, partialize: (s) => ({ navCollapsed: s.navCollapsed, dashTheme: s.dashTheme }) },
   ),
 );

@@ -66,3 +66,10 @@
 ## Sprint 4 — Intelligent Configuration
 - [ ] Deterministic pairing · AI explanations · budget allocation · brand swapping
 - [ ] Knowledge base · semantic search · warnings → guides · compatibility & security gates
+
+## Dashboard (feat/dashboard — draft PR, awaiting owner review)
+- [x] Dashboard route, cards mapped to canonical state, light/dark themes, showroom vehicle card
+- [x] Unit tests (207 total) and dashboard browser checks (45) with visual baselines
+- [ ] Owner review of the draft PR; merge only after PRs #9 and #10 land on staging
+- [ ] Brand selection (22 manufacturers; exclusive / preferred / unrestricted; never overrides safety) — needs manufacturer verification research first
+- [ ] Measure FPS of the dashboard canvas on real hardware (60 desktop / 30 mobile targets)
