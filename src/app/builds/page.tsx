@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'My builds' };
 export default async function BuildsPage() {
   const { sb, user } = await currentUser();
   if (!sb || !user) redirect('/login?next=/builds');
-  const builds = await listBuilds(sb);
+  const builds = await listBuilds(sb, user.id);
   return (
     <main className="mx-auto max-w-3xl p-6">
       <div className="flex flex-wrap items-center gap-3">
