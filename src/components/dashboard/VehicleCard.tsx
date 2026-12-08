@@ -107,7 +107,8 @@ export function VehicleCard({ theme }: { theme: 'light' | 'dark' }) {
           <ShowroomCanvas
             variant="dashboard"
             onControls={onControls}
-            paintOverride={theme === 'dark' ? undefined : '#e9ebee'}
+            paintOverride={theme === 'dark' ? '#b8bec6' : '#e9ebee'}
+            tone={theme}
             preset={preset}
             rig={rig}
             geometry={enclosure.geometry}

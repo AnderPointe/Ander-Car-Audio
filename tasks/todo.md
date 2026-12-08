@@ -69,7 +69,8 @@
 
 ## Dashboard (feat/dashboard — draft PR, awaiting owner review)
 - [x] Dashboard route, cards mapped to canonical state, light/dark themes, showroom vehicle card
-- [x] Unit tests (207 total) and dashboard browser checks (45) with visual baselines
+- [x] Unit tests (207 total) and dashboard browser checks (58) with visual baselines; review corrections applied; full suite logs retained
 - [ ] Owner review of the draft PR; merge only after PRs #9 and #10 land on staging
 - [ ] Brand selection (22 manufacturers; exclusive / preferred / unrestricted; never overrides safety) — needs manufacturer verification research first
-- [ ] Measure FPS of the dashboard canvas on real hardware (60 desktop / 30 mobile targets)
+- [ ] Owner: run `tests/browser/fps_probe.py` on a desktop GPU and a phone-class device (60 / 30 targets)
+- [ ] Brand selection: owner to re-send the list of 22 manufacturers (lost from context), then verify each before implementing

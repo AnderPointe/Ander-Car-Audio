@@ -38,6 +38,8 @@ export interface ShowroomProps {
   onControls?: (c: CameraControls | null) => void;
   /** Paint override for this view only (cosmetic). */
   paintOverride?: string;
+  /** Dashboard colour scheme (ground ring and light balance). */
+  tone?: 'light' | 'dark';
 }
 
 const LOOK: Record<LightingPreset, { bg: string; floor: string; fog: [number, number] }> = {
@@ -155,14 +157,20 @@ function CameraRig({ preset, variant, onControls }: { preset: VehiclePreset; var
   const nonce = useGarageStore((s) => s.cameraNonce);
   const interacting = useRef(false);
   const frame = useRef(0);
-  const { gl } = useThree();
+  const { gl, size } = useThree();
+  // Narrow cards (portrait phones) pull the camera back so the whole vehicle stays in frame.
+  const aspect = Math.round((size.width / Math.max(1, size.height)) * 10) / 10;
   const pose = useMemo(() => {
     const p = zoneCamera(zone, preset);
     if (variant !== 'dashboard' || zone !== 'exterior') return p;
     // Reference framing: front three-quarter, slightly above, no turntable.
     const L = preset.shell.length / 1000, H = preset.shell.height / 1000;
-    return { position: [-L * 0.92, H * 0.72, -L * 1.12] as [number, number, number], target: [0, H * 0.36, 0] as [number, number, number], turntable: false };
-  }, [zone, preset, variant]);
+    const target: [number, number, number] = [0.4, H * 0.55, -0.3];
+    const k = aspect < 1.25 ? Math.min(1.8, 1.25 / Math.max(0.5, aspect)) : 1;
+    const base = [-L * 0.9, H * 0.5, -L * 1.22];
+    const position = base.map((v, i) => target[i]! + (v - target[i]!) * k) as [number, number, number];
+    return { position, target, turntable: false };
+  }, [zone, preset, variant, aspect]);
 
   useEffect(() => {
     onControls?.(ref.current);
@@ -196,7 +204,7 @@ function CameraRig({ preset, variant, onControls }: { preset: VehiclePreset; var
     }
   });
 
-  return <CameraControls ref={ref} makeDefault smoothTime={0.55} minDistance={1.2} maxDistance={variant === 'dashboard' ? 11 : 16} maxPolarAngle={Math.PI / 2 - 0.04} />;
+  return <CameraControls ref={ref} makeDefault smoothTime={0.55} minDistance={1.2} maxDistance={16} maxPolarAngle={Math.PI / 2 - 0.04} />;
 }
 
 /**
@@ -228,7 +236,7 @@ function PerfProbe({ low }: { low: boolean }) {
 }
 
 export default function ShowroomCanvas(props: ShowroomProps) {
-  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost, rack, variant = 'showroom', onControls, paintOverride } = props;
+  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost, rack, variant = 'showroom', onControls, paintOverride, tone = 'light' } = props;
   const dash = variant === 'dashboard';
   const lighting = useGarageStore((s) => s.lightingPreset);
   const panels = useGarageStore((s) => s.openPanels);
@@ -284,7 +292,7 @@ export default function ShowroomCanvas(props: ShowroomProps) {
       {dash && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.001, 0]}>
           <ringGeometry args={[preset.shell.length * 0.00068, preset.shell.length * 0.0007, 96]} />
-          <meshBasicMaterial color={paintOverride ? "#c9c5bf" : "#3a4048"} transparent opacity={0.55} />
+          <meshBasicMaterial color={tone === 'dark' ? '#3a4048' : '#c9c5bf'} transparent opacity={0.55} />
         </mesh>
       )}
       <ContactShadows position={[0, 0.002, 0]} scale={[preset.shell.width * 0.0016, preset.shell.length * 0.0013]} opacity={dash ? 0.5 : 0.65} blur={dash ? 2.8 : 2.4} far={1.2} resolution={low ? 256 : 512} />
@@ -294,7 +302,7 @@ export default function ShowroomCanvas(props: ShowroomProps) {
         rig={rig}
         panels={panels}
         paintHex={finish.paintHex ?? paintOverride ?? preset.paint}
-        paint={dash && !finish.paintHex && paintOverride ? 'gloss' : finish.paint}
+        paint={dash && !finish.paintHex && paintOverride ? (tone === 'dark' ? 'metallic' : 'gloss') : finish.paint}
         showHoodLabels={zone === 'under_hood'}
         onGroundBolt={onGroundBolt}
       >

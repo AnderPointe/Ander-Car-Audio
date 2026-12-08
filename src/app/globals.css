@@ -39,9 +39,9 @@ input, select { color-scheme: dark; }
    (1em = 1 reference pixel × scale), so the composition keeps the reference proportions
    at any viewport. */
 .dash {
-  --dash-bg: #f6f4f1;
-  --dash-glow-a: rgba(255, 213, 184, 0.38);
-  --dash-glow-b: rgba(255, 229, 205, 0.42);
+  --dash-bg: #f1f1f0;
+  --dash-glow-a: rgba(250, 238, 220, 0.55);
+  --dash-glow-b: rgba(250, 222, 196, 0.75);
   --dash-card: rgba(255, 255, 255, 0.62);
   --dash-card-edge: rgba(255, 255, 255, 0.9);
   --dash-inner: rgba(255, 255, 255, 0.92);
@@ -58,8 +58,8 @@ input, select { color-scheme: dark; }
   font-family: "Outfit Variable", var(--font-sans);
   color: var(--dash-ink);
   background:
-    radial-gradient(60% 45% at 18% 0%, var(--dash-glow-a), transparent 70%),
-    radial-gradient(55% 40% at 45% 100%, var(--dash-glow-b), transparent 72%),
+    radial-gradient(70% 28% at 40% 0%, var(--dash-glow-a), transparent 78%),
+    radial-gradient(62% 20% at 45% 100%, var(--dash-glow-b), transparent 82%),
     var(--dash-bg);
 }
 .dash[data-theme='dark'] {

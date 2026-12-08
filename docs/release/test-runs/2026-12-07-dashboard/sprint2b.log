@@ -1,0 +1,17 @@
+PASS  before catalog parts: only wire is priced, rest flagged unpriced EST. COST $339+4 unpriced
+PASS  catalog sub applies published mount depth 9.669
+PASS  manufacturer-spec badge shown 
+PASS  HUD cost = 2 × $591.99 + wire EST. COST $1,523+4 unpriced
+PASS  editing a catalog value is flagged 
+PASS  mixed AGM + LiFePO4 bank flagged 
+PASS  assumed efficiency labelled 
+PASS  alternator applied (370 A) 
+PASS  BOM lists head unit, battery, amp, wire, unpriced lines 
+PASS  BOM states partial total honestly 
+PASS  Advanced profile active (full-range description shown) 
+PASS  sensor bypass → critical in HUD 
+PASS  sensor bypass blocks cut-sheet export 
+PASS  undersized ground → critical 
+PASS  dimensional proxies rendered and labelled 
+PASS  catalog selections persist across reload 
+CONSOLE ERRORS: []

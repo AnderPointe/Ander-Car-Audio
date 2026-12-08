@@ -46,7 +46,7 @@ function useScale() {
     const on = () => {
       const w = window.innerWidth, h = window.innerHeight;
       const wide = w >= 1100;
-      setS({ wide, scale: wide ? Math.max(0.72, Math.min((w * 0.86) / REF_W, ((h - 40) * 0.74) / REF_H, 1.6)) : Math.min(1.15, w / 430) });
+      setS({ wide, scale: wide ? Math.max(0.72, Math.min((w * 0.86) / REF_W, (h * 0.712) / REF_H, (h - 112) / REF_H, 1.6)) : Math.min(1.15, w / 430) });
     };
     on();
     window.addEventListener('resize', on);
@@ -126,13 +126,13 @@ export function Dashboard() {
   const nav = SECTIONS.filter((s) => s.released);
 
   const grid = wide
-    ? { width: `${REF_W}em`, height: `${REF_H}em`, display: 'grid', gridTemplateColumns: '629fr 657fr', gridTemplateRows: 'minmax(0, 470fr) minmax(0, 325fr)', gap: '8em' }
+    ? { width: `${REF_W}em`, height: `${REF_H}em`, display: 'grid', gridTemplateColumns: 'minmax(0, 629fr) minmax(0, 657fr)', gridTemplateRows: 'minmax(0, 470fr) minmax(0, 325fr)', gap: '8em' }
     : { width: '100%', display: 'flex', flexDirection: 'column' as const, gap: '12em' };
 
   return (
     <div className="dash relative flex min-h-screen flex-col" data-theme={theme} data-layout={wide ? 'wide' : 'stack'} style={{ fontSize: `${scale}px` }}>
       {/* Floating navigation (outside the reference composition). */}
-      <header className="z-20 flex flex-wrap items-center gap-[0.6em] px-[1.5em] pt-[1.25em] text-[13em]" style={{ fontSize: `${Math.max(12, 13 * Math.min(scale, 1.2))}px` }}>
+      <header className={`z-20 flex flex-wrap items-center gap-[0.6em] px-[1.5em] pt-[1.25em] ${wide ? 'absolute inset-x-0 top-0' : ''}`} style={{ fontSize: `${Math.max(12, 13 * Math.min(scale, 1.2))}px` }}>
         <Link href={`/studio/${buildId}/dashboard`} className="mr-2 font-semibold tracking-tight">
           Ander<span style={{ color: 'var(--dash-orange)' }}>Audio</span>
         </Link>
@@ -156,7 +156,7 @@ export function Dashboard() {
 
           {/* Row 1, right */}
           <div style={wide ? { display: 'grid', gridTemplateRows: 'minmax(0, 113fr) minmax(0, 349fr)', gap: '8em', minHeight: 0 } : { display: 'flex', flexDirection: 'column', gap: '12em' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: wide ? '1fr 1fr 1fr' : '1fr', gap: wide ? '8em' : '12em', minHeight: 0 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: wide ? 'repeat(3, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: wide ? '8em' : '12em', minHeight: 0 }}>
               <StatCard id="stat-builds" title="Saved Builds" value={two(saved.count)} pill={<StatusPill tone={saved.tone}>{saved.label}</StatusPill>} bar={<DotBar fill={saved.fill} tone={saved.tone === 'gray' ? 'green' : saved.tone} />} />
               <StatCard
                 id="stat-warnings"
@@ -176,7 +176,7 @@ export function Dashboard() {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: wide ? '318fr 331fr' : '1fr', gap: wide ? '8em' : '12em', minHeight: 0 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: wide ? 'minmax(0, 318fr) minmax(0, 331fr)' : 'minmax(0, 1fr)', gap: wide ? '8em' : '12em', minHeight: 0 }}>
               <section aria-labelledby="card-battery" className="dash-card flex flex-col p-[1em]" style={wide ? undefined : { minHeight: '22em' }} data-testid="card-battery">
                 <CardHead
                   id="card-battery"
@@ -233,7 +233,7 @@ export function Dashboard() {
           </div>
 
           {/* Row 2 */}
-          <div style={wide ? { gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '318fr 416fr 154fr 381fr', gap: '8em', minHeight: 0 } : { display: 'flex', flexDirection: 'column', gap: '12em' }}>
+          <div style={wide ? { gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: 'minmax(0, 318fr) minmax(0, 416fr) minmax(0, 154fr) minmax(0, 381fr)', gap: '8em', minHeight: 0 } : { display: 'flex', flexDirection: 'column', gap: '12em' }}>
             <section aria-labelledby="card-power" className="dash-card flex flex-col p-[1em]" style={wide ? undefined : { minHeight: '22em' }} data-testid="card-power">
               <CardHead id="card-power" title="Total RMS" sub={`Final impedance ${pw.finalOhms} Ω`} right={<span className="dash-pill">Sub load</span>} />
               <div className="relative grid flex-1 place-items-center">
@@ -299,10 +299,10 @@ function StatCard({ id, title, value, pill, bar, href, list }: { id: string; tit
 
 function DateCard({ id, label, value, sub, small = false }: { id: string; label: string; value: string; sub: string; small?: boolean }) {
   return (
-    <section aria-labelledby={id} className="dash-card flex flex-col justify-between p-[0.875em]" data-testid={id}>
-      <h3 id={id} className="dash-sub text-[0.75em]" style={{ color: 'var(--dash-sub)' }}>{label}</h3>
-      <div className="dash-inner px-[1em] py-[0.8em]">
-        <p className={`${small ? 'text-[0.95em]' : 'text-[1.125em]'} truncate font-[400] leading-tight`}>{value}</p>
+    <section aria-labelledby={id} className="dash-card flex flex-col justify-between overflow-hidden p-[0.5625em]" data-testid={id}>
+      <h3 id={id} className="dash-sub px-[0.4em] pt-[0.4em] text-[0.75em]" style={{ color: 'var(--dash-sub)' }}>{label}</h3>
+      <div className="dash-inner min-w-0 px-[0.55em] py-[0.8em]">
+        <p className={`${small ? 'line-clamp-2 text-[0.95em]' : 'truncate text-[1.125em]'} font-[400] leading-tight`}>{value}</p>
         <p className="dash-sub mt-[0.3em] truncate text-[0.625em]">{sub}</p>
       </div>
     </section>

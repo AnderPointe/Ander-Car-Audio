@@ -1,0 +1,16 @@
+PASS  signed-out /builds → login with next http://localhost:3123/login?next=%2Fbuilds
+PASS  signed-out cloud build → login with next http://localhost:3123/login?next=%2Fstudio%2F3f2c4a1e-8b7d-4c6e-9a0b-1c2d3e4f5a6b%2Fgarage
+PASS  non-UUID, non-local build id → 404 404
+PASS  guest build still open without an account 
+PASS  sidebar offers sign-in for cloud save 
+PASS  Year/Make/Model/Trim selector rendered 
+PASS  selector degrades cleanly when the vehicle API is unreachable []
+PASS  no Supabase auth cookies for anonymous visitors 
+PASS  login page renders the email-link form 
+PASS  invalid email rejected client-side 
+PASS  guest escape hatch on login page 
+PASS  confirm without a code → login error, never off-site http://localhost:3123/login?error=link_invalid
+PASS  invalid-link message shown 
+PASS  sign-out refuses GET (POST only) 405
+PASS  no service-role or secret key in the page 
+PAGE ERRORS: 0

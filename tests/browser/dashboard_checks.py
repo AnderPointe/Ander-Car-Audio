@@ -28,7 +28,23 @@ def open_dash(pg):
     pg.wait_for_selector('[data-testid=dash-grid]')
     pg.wait_for_timeout(1500)
 
+SHOWROOM_DIR = os.environ.get('SHOWROOM_DIR', '/tmp/shots')
+
+def showroom(pg, name):
+    """Unmasked capture of the whole page plus the vehicle card, kept for visual review of the 3D showroom."""
+    os.makedirs(SHOWROOM_DIR, exist_ok=True)
+    pg.screenshot(path=os.path.join(SHOWROOM_DIR, f'{name}.png'))
+    vp = pg.locator('[data-garage-viewport]')
+    shot = Image.open(BytesIO(vp.screenshot())).convert('RGB')
+    shot.save(os.path.join(SHOWROOM_DIR, f'{name}-vehicle.png'))
+    # The vehicle must actually render: a real model differs from the card background over a sizeable area.
+    bg = shot.getpixel((4, 4)); px = list(shot.getdata())
+    drawn = sum(1 for c in px if max(abs(c[i] - bg[i]) for i in range(3)) > 40) / len(px)
+    ok(f'{name} showroom renders the vehicle', drawn > 0.05, f'{drawn:.1%} of the viewport drawn')
+
 def visual(pg, name):
+    pg.evaluate('document.activeElement && document.activeElement.blur()'); pg.mouse.move(0, 0); pg.wait_for_timeout(200)
+    showroom(pg, name)
     mask = [pg.locator('[data-garage-viewport]')]
     png = pg.screenshot(mask=mask, mask_color='#ff00ff', animations='disabled')
     Image.open(BytesIO(png)).save(f'/tmp/shots/dash-{name}.png')
@@ -60,6 +76,15 @@ with sync_playwright() as p:
     ok('wide layout at 1408×1056', pg.locator('.dash').get_attribute('data-layout') == 'wide')
     for t in ['Saved Builds', 'Engineering Warnings', 'Outstanding Requirements', 'Battery Reserve', 'Total RMS', 'Component & Install Cost', 'Last Saved', 'Next Milestone', 'Placement & Wiring']:
         ok(f'card {t}', pg.get_by_role('heading', name=t, exact=False).first.is_visible())
+    grid = pg.locator('[data-testid=dash-grid]').bounding_box()
+    ok('composition top matches the reference (±4 px)', abs(grid['y'] - (1056 - grid['height']) / 2) <= 4 and abs(grid['height'] / 1056 - 751 / 1056) < 0.01, f"top {grid['y']:.0f}, height {grid['height']:.0f}")
+    bw = pg.locator('[data-testid=card-battery]').bounding_box()['width']; mw = pg.locator('[data-testid=card-milestones]').bounding_box()['width']
+    ok('battery : milestones width matches the reference 318 : 331', abs(bw / mw - 318 / 331) < 0.02, f'{bw:.0f} : {mw:.0f}')
+    vw = pg.locator('[data-garage-viewport]').locator('xpath=ancestor::section[1]').bounding_box()['width']
+    ok('vehicle card width matches the reference 629 / 1293', abs(vw / grid['width'] - 629 / 1293) < 0.01, f"{vw:.0f} / {grid['width']:.0f}")
+    for cid in ['card-last-saved', 'card-next']:
+        el = pg.locator(f'[data-testid={cid}]')
+        ok(f'{cid} content fits its card', el.evaluate('e => e.scrollWidth <= e.clientWidth + 1 && [...e.querySelectorAll("p")].every(p => p.getBoundingClientRect().right <= e.getBoundingClientRect().right)'))
     ok('milestones card lists four items', pg.locator('[data-milestone]').count() == 4)
     ok('vehicle card shows the class-shell badge (estimated)', 'Estimated' in pg.locator('[data-garage-viewport]').locator('xpath=ancestor::section[1]').inner_text())
 
@@ -121,6 +146,7 @@ with sync_playwright() as p:
             box = v.locator('[data-testid=dash-grid]').bounding_box()
             ok(f'{name} composition keeps reference proportions', abs(box['width'] / box['height'] - 1293 / 803) < 0.02, f"{box['width']:.0f}×{box['height']:.0f}")
             ok(f'{name} composition fits the viewport', box['y'] + box['height'] <= h and box['x'] >= 0)
+            ok(f'{name} composition vertically centred', abs(box['y'] - (h - box['height']) / 2) <= 4 or box['y'] >= 56, f"top {box['y']:.0f}")
         visual(v, name)
         c.close()
 

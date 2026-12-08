@@ -5,6 +5,7 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 ## Commands
 - `npm run verify` — typecheck, unit tests (vitest), production build. Must pass before any merge.
 - Browser checks: `sprint2a_checks.py`, `sprint2b_checks.py`, `sprint3a_checks.py`, `sprint3b_checks.py`, `sprint3c_checks.py`, `dashboard_checks.py` against `next start -p 3123` built WITHOUT Supabase env (guest mode, as CI builds). `auth_checks.py` against a build WITH the public env.
+- FPS acceptance: `tests/browser/fps_probe.py` on real GPU hardware (software renderers are reported, not accepted).
 - Database security: `psql -f supabase/tests/cloud_rls_test.sql` (always rolls back; success = error `CLOUD_RLS_TESTS_PASSED`). Safe on the dev project.
 
 ## Branches

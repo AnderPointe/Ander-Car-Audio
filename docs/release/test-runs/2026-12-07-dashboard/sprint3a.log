@@ -1,0 +1,44 @@
+PASS  garage canvas mounts from nav 
+PASS  camera pose published {'zone': 'exterior', 'p': [7.68, 2.24, 4.55], 't': [0, 0.55, 0]}
+PASS  hero vehicle selected by default 
+PASS  hero card badged Class Shell (Estimated) 
+PASS  unmeasured cargo → amber/estimated clearance 
+PASS  estimated-geometry disclaimer visible 
+PASS  zone cargo: state + panels {"hood":false,"liftgate":true,"doors":false}
+PASS  zone cargo: camera moved {'zone': 'cargo', 'p': [0.7, 1.8, 5.2], 't': [0, 1, 2.2]}
+PASS  zone cabin: state + panels {"hood":false,"liftgate":false,"doors":true}
+PASS  zone cabin: camera moved {'zone': 'cabin', 'p': [-4.2, 2.63, -2.5], 't': [0, 1.1, -0.8]}
+PASS  zone under_hood: state + panels {"hood":true,"liftgate":false,"doors":false}
+PASS  zone under_hood: camera moved {'zone': 'under_hood', 'p': [1.1, 3.05, -4.7], 't': [0, 0.85, -2.15]}
+PASS  zone exterior: state + panels {"hood":false,"liftgate":false,"doors":false}
+PASS  zone exterior: camera moved {'zone': 'exterior', 'p': [6.12, 2.24, -6.51], 't': [0, 0.55, 0]}
+PASS  manual panel toggle keeps zone 
+PASS  reset camera → exterior, all closed 
+PASS  class filter narrows cards 
+PASS  switch → rig preset updated 
+PASS  switch → HUD vehicle updated Sedan (class shell)
+ESTIMATED
+TOTAL RMS
+3,400 W
+FINAL LOAD
+2 Ω
+ELECTRICAL
+−271 A
+PASS  switch back to hero 
+PASS  measured + fits → green/clear clear
+PASS  hero card badged User-Measured 
+PASS  switch with measurements asks first 
+PASS  cancel keeps vehicle 
+PASS  enclosure edit reflected in garage 914x381x508 → 1524x381x508
+PASS  oversized box → red/clip clip
+PASS  demo readout shows engine volts/amps DEMO · ENGINE ESTIMATE
+Source 12.3 V · Audio draw 310 A
+Deficit 271 A — bank draining
+Cone
+PASS  visual toggles do not bump build revision 8→8
+PASS  performance readout publishes FPS / p95 / quality {'fps': 4, 'p95ms': 275.6, 'quality': 'reduced', 'dpr': 1}
+PASS  confirmed switch → truck, cargo reset to estimated 
+PASS  no console / WebGL errors on garage []
+PASS  tablet garage no horizontal overflow 
+PASS  no-WebGL fallback card []
+CONSOLE ISSUES: 0
