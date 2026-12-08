@@ -24,8 +24,18 @@ export type SaveResult = { ok: true; revision: number; updatedAt: string } | { o
 export const CONFLICT_CODE = 'P0409';
 const title = (t: string) => (t.trim() || 'Untitled').slice(0, 120);
 
-export async function listBuilds(sb: SupabaseClient): Promise<CloudBuildSummary[]> {
-  const { data, error } = await sb.from('builds').select('id,title,revision,updated_at,origin').order('updated_at', { ascending: false }).limit(200);
+/**
+ * The signed-in user's own builds. Filtered by owner BEFORE ordering and limiting:
+ * RLS also lets users read everyone's public builds, which must never fill or
+ * displace someone's private dashboard.
+ */
+export async function listBuilds(sb: SupabaseClient, userId: string): Promise<CloudBuildSummary[]> {
+  const { data, error } = await sb
+    .from('builds')
+    .select('id,title,revision,updated_at,origin')
+    .eq('user_id', userId)
+    .order('updated_at', { ascending: false })
+    .limit(200);
   if (error) throw new Error(error.message);
   return (data ?? []) as CloudBuildSummary[];
 }
