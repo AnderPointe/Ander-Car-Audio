@@ -12,9 +12,13 @@ import { useGarageStore } from '@/store/useGarageStore';
 import { switchNeedsConfirm } from '@/garage/rig';
 import { VEHICLE_RECORD_COLUMNS, recordLabel, vehicleFromRecord, type VehicleRecord } from '@/vehicles/record';
 
-const sel = 'w-full rounded border border-line bg-ink px-2 py-1.5 text-sm disabled:opacity-50';
+const SEL = {
+  dark: 'w-full rounded border border-line bg-ink px-2 py-1.5 text-sm disabled:opacity-50',
+  light: 'w-full rounded-full border-0 bg-[var(--dash-inner)] px-3 py-1.5 text-[0.8125em] text-[var(--dash-ink)] disabled:opacity-50',
+};
 
-export function VehicleLookup({ compact = false }: { compact?: boolean }) {
+export function VehicleLookup({ compact = false, tone = 'dark' }: { compact?: boolean; tone?: 'dark' | 'light' }) {
+  const sel = SEL[tone];
   const sb = supabaseBrowser();
   const vehicle = useBuildStore((s) => s.project.vehicle);
   const update = useBuildStore((s) => s.update);
@@ -90,7 +94,7 @@ export function VehicleLookup({ compact = false }: { compact?: boolean }) {
           <option value="">Trim</option>
           {trims.map((t) => <option key={t.id} value={t.id}>{t.trim ?? 'All trims / not specified'}</option>)}
         </select>
-        <button type="button" className="btn-primary" disabled={!chosen || chosen.id === vehicle.vehicleId} onClick={choose}>
+        <button type="button" className={tone === 'light' ? 'rounded-full bg-[var(--dash-orange)] px-3 py-1.5 text-[0.8125em] text-white disabled:opacity-40' : 'btn-primary'} disabled={!chosen || chosen.id === vehicle.vehicleId} onClick={choose}>
           {chosen && chosen.id === vehicle.vehicleId ? 'Selected' : 'Use vehicle'}
         </button>
       </div>

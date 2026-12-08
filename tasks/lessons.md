@@ -34,3 +34,7 @@
 - **Audit dev dependencies too.** Production was clean, but the test runner carried two critical advisories; CI now fails on high/critical findings.
 - **Copied node_modules rot.** A tree copied between checkouts broke npm's resolver; `rm -rf node_modules && npm ci` before upgrading anything.
 - **Stacked PRs need CI that runs for any base branch**, or the upper PR merges unverified.
+- **An em-scaled layout needs two bases.** The grid is sized in reference pixels (1em = 1 ref px × scale) but card content reads in a 16-px base; without `.dash-card { font-size: 16em }` all text rendered at ~1 px.
+- **Close pages between screenshots of WebGL views.** Several open software-rendered canvases starve the main thread and later clicks time out.
+- **Coplanar faces z-fight.** The speckled wheels were the tyre cap sharing a plane with the body side; offsetting the tyre fixed it. Before blaming the software renderer, check for coplanar geometry.
+- **Masked visual baselines need an unmasked companion.** A masked canvas proves the layout but hides the main element, so also keep unmasked captures plus a check that the canvas actually rendered.

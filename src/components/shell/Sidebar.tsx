@@ -36,6 +36,13 @@ export function Sidebar({ buildId, userId }: { buildId: string; userId?: string 
         </button>
       </div>
 
+      <Link
+        href={`/studio/${buildId}/dashboard`}
+        data-dashboard-link
+        className={`mx-2 mt-2 rounded px-3 py-2 text-xs text-neutral-300 hover:bg-white/5 ${collapsed ? 'md:hidden' : ''}`}
+      >
+        ◎ Dashboard
+      </Link>
       <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:overflow-visible md:pt-3">
         {SECTIONS.map((s) => {
           const href = `/studio/${buildId}/${s.id}`;

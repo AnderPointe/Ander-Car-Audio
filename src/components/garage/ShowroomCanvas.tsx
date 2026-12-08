@@ -32,6 +32,14 @@ export interface ShowroomProps {
   onGroundBolt: () => void;
   onContextLost: () => void;
   rack: Rack;
+  /** 'dashboard': transparent background, studio light, ground shadow, no showroom set, no turntable. */
+  variant?: 'showroom' | 'dashboard';
+  /** Receives the camera controls so outside buttons can zoom and rotate. */
+  onControls?: (c: CameraControls | null) => void;
+  /** Paint override for this view only (cosmetic). */
+  paintOverride?: string;
+  /** Dashboard colour scheme (ground ring and light balance). */
+  tone?: 'light' | 'dark';
 }
 
 const LOOK: Record<LightingPreset, { bg: string; floor: string; fog: [number, number] }> = {
@@ -113,6 +121,22 @@ function Lighting({ preset }: { preset: LightingPreset }) {
   );
 }
 
+/** Minimal studio light for the light dashboard: soft key, fill and reflections, no set pieces. */
+function DashboardLighting() {
+  return (
+    <>
+      <hemisphereLight args={['#ffffff', '#d8d4ce', 1.3]} />
+      <directionalLight position={[-3, 6, -4]} intensity={2.4} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-4} shadow-camera-right={4} shadow-camera-top={4} shadow-camera-bottom={-4} shadow-bias={-0.0004} shadow-normalBias={0.03} />
+      <directionalLight position={[4, 3, 3]} intensity={0.9} />
+      <Environment resolution={128} frames={1}>
+        <Lightformer form="rect" intensity={2.2} position={[0, 5, 0]} scale={[8, 8, 1]} rotation-x={Math.PI / 2} />
+        <Lightformer form="rect" intensity={1.1} position={[-6, 2, -2]} scale={[6, 3, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={0.8} position={[6, 2, 2]} scale={[6, 3, 1]} rotation-y={-Math.PI / 2} />
+      </Environment>
+    </>
+  );
+}
+
 function Floor({ color, low }: { color: string; low: boolean }) {
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
@@ -127,14 +151,31 @@ function Floor({ color, low }: { color: string; low: boolean }) {
 }
 
 /** Damped zone transitions + idle exterior turntable. Publishes the pose to the DOM for tests. */
-function CameraRig({ preset }: { preset: VehiclePreset }) {
+function CameraRig({ preset, variant, onControls }: { preset: VehiclePreset; variant: 'showroom' | 'dashboard'; onControls?: (c: CameraControls | null) => void }) {
   const ref = useRef<CameraControls>(null);
   const zone = useGarageStore((s) => s.activeZone);
   const nonce = useGarageStore((s) => s.cameraNonce);
   const interacting = useRef(false);
   const frame = useRef(0);
-  const { gl } = useThree();
-  const pose = useMemo(() => zoneCamera(zone, preset), [zone, preset]);
+  const { gl, size } = useThree();
+  // Narrow cards (portrait phones) pull the camera back so the whole vehicle stays in frame.
+  const aspect = Math.round((size.width / Math.max(1, size.height)) * 10) / 10;
+  const pose = useMemo(() => {
+    const p = zoneCamera(zone, preset);
+    if (variant !== 'dashboard' || zone !== 'exterior') return p;
+    // Reference framing: front three-quarter, slightly above, no turntable.
+    const L = preset.shell.length / 1000, H = preset.shell.height / 1000;
+    const target: [number, number, number] = [0.4, H * 0.55, -0.3];
+    const k = aspect < 1.25 ? Math.min(1.8, 1.25 / Math.max(0.5, aspect)) : 1;
+    const base = [-L * 0.9, H * 0.5, -L * 1.22];
+    const position = base.map((v, i) => target[i]! + (v - target[i]!) * k) as [number, number, number];
+    return { position, target, turntable: false };
+  }, [zone, preset, variant, aspect]);
+
+  useEffect(() => {
+    onControls?.(ref.current);
+    return () => onControls?.(null);
+  }, [onControls]);
 
   useEffect(() => {
     const c = ref.current;
@@ -195,7 +236,8 @@ function PerfProbe({ low }: { low: boolean }) {
 }
 
 export default function ShowroomCanvas(props: ShowroomProps) {
-  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost, rack } = props;
+  const { preset, rig, geometry, fit, clearance, proxies, amplitudeMm, onGroundBolt, onContextLost, rack, variant = 'showroom', onControls, paintOverride, tone = 'light' } = props;
+  const dash = variant === 'dashboard';
   const lighting = useGarageStore((s) => s.lightingPreset);
   const panels = useGarageStore((s) => s.openPanels);
   const finish = useGarageStore((s) => s.finishState);
@@ -227,7 +269,7 @@ export default function ShowroomCanvas(props: ShowroomProps) {
       shadows="percentage"
       dpr={dpr}
       camera={{ position: [5, 2.2, 5.5], fov: 38, near: 0.05, far: 80 }}
-      gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.15, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, alpha: dash, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: dash ? 1.05 : 1.15, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
@@ -243,27 +285,33 @@ export default function ShowroomCanvas(props: ShowroomProps) {
           setDpr(1);
         }}
       />
-      <color attach="background" args={[look.bg]} />
-      <fog attach="fog" args={[look.bg, ...look.fog]} />
-      <Lighting preset={lighting} />
-      <Floor color={look.floor} low={low} />
-      <ContactShadows position={[0, 0.002, 0]} scale={[preset.shell.width * 0.0016, preset.shell.length * 0.0013]} opacity={0.65} blur={2.4} far={1.2} resolution={low ? 256 : 512} />
+      {!dash && <color attach="background" args={[look.bg]} />}
+      {!dash && <fog attach="fog" args={[look.bg, ...look.fog]} />}
+      {dash ? <DashboardLighting /> : <Lighting preset={lighting} />}
+      {!dash && <Floor color={look.floor} low={low} />}
+      {dash && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.001, 0]}>
+          <ringGeometry args={[preset.shell.length * 0.00068, preset.shell.length * 0.0007, 96]} />
+          <meshBasicMaterial color={tone === 'dark' ? '#3a4048' : '#c9c5bf'} transparent opacity={0.55} />
+        </mesh>
+      )}
+      <ContactShadows position={[0, 0.002, 0]} scale={[preset.shell.width * 0.0016, preset.shell.length * 0.0013]} opacity={dash ? 0.5 : 0.65} blur={dash ? 2.8 : 2.4} far={1.2} resolution={low ? 256 : 512} />
 
       <VehicleRig
         preset={preset}
         rig={rig}
         panels={panels}
-        paintHex={finish.paintHex ?? preset.paint}
-        paint={finish.paint}
+        paintHex={finish.paintHex ?? paintOverride ?? preset.paint}
+        paint={dash && !finish.paintHex && paintOverride ? (tone === 'dark' ? 'metallic' : 'gloss') : finish.paint}
         showHoodLabels={zone === 'under_hood'}
         onGroundBolt={onGroundBolt}
       >
         <AudioSlotOverlay rig={rig} geometry={geometry} fit={fit} clearance={clearance} proxies={proxies} finish={finish.enclosure} ledHex={finish.ledHex} demo={demo} amplitudeMm={amplitudeMm} rack={rack} />
       </VehicleRig>
 
-      <CameraRig preset={preset} />
+      <CameraRig preset={preset} variant={variant} onControls={onControls} />
       <PerfProbe low={low} />
-      {!low && (
+      {!low && !dash && (
         <EffectComposer multisampling={4}>
           <Bloom mipmapBlur luminanceThreshold={1} luminanceSmoothing={0.2} intensity={0.85} />
         </EffectComposer>

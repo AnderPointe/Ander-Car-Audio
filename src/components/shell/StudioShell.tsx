@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useBuildStore, useUiStore } from '@/store/useBuildStore';
 import { StudioProvider } from './StudioContext';
 import { Sidebar } from './Sidebar';
@@ -17,6 +18,8 @@ export function StudioShell({ buildId, cloud, userId, children }: { buildId: str
   const hydrated = useBuildStore((s) => s.hydrated);
   const activeId = useBuildStore((s) => s.buildId);
   const collapsed = useUiStore((s) => s.navCollapsed);
+  // The dashboard is a full-bleed page with its own floating navigation.
+  const bare = usePathname()?.endsWith('/dashboard') ?? false;
 
   useEffect(() => {
     void useUiStore.persist.rehydrate();
@@ -37,6 +40,15 @@ export function StudioShell({ buildId, cloud, userId, children }: { buildId: str
       <div className="grid min-h-screen place-items-center text-sm text-muted" role="status">
         Loading build…
       </div>
+    );
+  }
+
+  if (bare) {
+    return (
+      <StudioProvider buildId={buildId}>
+        {children}
+        <FocusController />
+      </StudioProvider>
     );
   }
 

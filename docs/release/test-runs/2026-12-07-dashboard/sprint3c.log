@@ -1,0 +1,23 @@
+PASS  export center opens from the nav 
+PASS  section Components 
+PASS  section Wiring & Electrical 
+PASS  section Fabrication Materials 
+PASS  section Hardware & Accessories 
+PASS  engine-derived consumables (ring terminals, main fuse) 
+PASS  enclosure sheets computed from the cut list (planning estimate) 
+PASS  missing prices are shown as missing, never $0 
+PASS  partial-total warning shown 
+PASS  budget remaining shown as an upper bound 
+PASS  status filter shows owned items 
+PASS  purchasing CSV has sourcing columns 
+PASS  CSV leaves unknown prices blank, not 0 
+PASS  CSV excludes items already owned 
+PASS  materials CSV lists sheet goods 
+PASS  STEP/STL refused without validated geometry 
+PASS  CAD formats follow the enclosure gate acknowledge
+PASS  budget and status persist 
+PASS  rack sheet and hardware appear in the master BOM 
+PASS  rack drawings listed under DXF acknowledge,acknowledge
+PASS  mobile export center no horizontal overflow 
+PASS  no console or page errors []
+CONSOLE ISSUES: 0

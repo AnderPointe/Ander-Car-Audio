@@ -32,3 +32,73 @@ input, select { color-scheme: dark; }
 .aa-focus-flash { outline: 2px solid var(--color-orange); outline-offset: 3px; border-radius: 6px; transition: outline-color 1.2s; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+
+/* ---- Dashboard (reference light theme by default; dark optional) ---------------------------
+   Every size inside .dash is in `em`, and the container's font-size is the layout scale
+   (1em = 1 reference pixel × scale), so the composition keeps the reference proportions
+   at any viewport. */
+.dash {
+  --dash-bg: #f1f1f0;
+  --dash-glow-a: rgba(250, 238, 220, 0.55);
+  --dash-glow-b: rgba(250, 222, 196, 0.75);
+  --dash-card: rgba(255, 255, 255, 0.62);
+  --dash-card-edge: rgba(255, 255, 255, 0.9);
+  --dash-inner: rgba(255, 255, 255, 0.92);
+  --dash-ink: #161616;
+  --dash-sub: #8d8d8d;
+  --dash-faint: #d9d7d3;
+  --dash-track: #e4e2de;
+  --dash-green: #2bb36a;  --dash-green-bg: #e3f6ea;
+  --dash-red: #ea4b48;    --dash-red-bg: #fde7e6;
+  --dash-orange: #f77a2a; --dash-orange-bg: #fff0e4;
+  --dash-amber: #f5b316;  --dash-amber-bg: #fff6dc;
+  --dash-gray: #9a9893;   --dash-gray-bg: #f0eeea;
+  --dash-map: #f2f1ee;    --dash-map-line: #e3e1dc;
+  font-family: "Outfit Variable", var(--font-sans);
+  color: var(--dash-ink);
+  background:
+    radial-gradient(70% 28% at 40% 0%, var(--dash-glow-a), transparent 78%),
+    radial-gradient(62% 20% at 45% 100%, var(--dash-glow-b), transparent 82%),
+    var(--dash-bg);
+}
+.dash[data-theme='dark'] {
+  --dash-bg: #0d1014;
+  --dash-glow-a: rgba(25, 163, 158, 0.10);
+  --dash-glow-b: rgba(255, 138, 24, 0.07);
+  --dash-card: rgba(255, 255, 255, 0.045);
+  --dash-card-edge: rgba(255, 255, 255, 0.07);
+  --dash-inner: rgba(255, 255, 255, 0.06);
+  --dash-ink: #eceae6;
+  --dash-sub: #8c929b;
+  --dash-faint: #2c323a;
+  --dash-track: #2a3038;
+  --dash-green-bg: rgba(43, 179, 106, 0.14);
+  --dash-red-bg: rgba(234, 75, 72, 0.16);
+  --dash-orange-bg: rgba(247, 122, 42, 0.15);
+  --dash-amber-bg: rgba(245, 179, 22, 0.14);
+  --dash-gray-bg: rgba(255, 255, 255, 0.07);
+  --dash-map: rgba(255, 255, 255, 0.03);
+  --dash-map-line: rgba(255, 255, 255, 0.07);
+}
+.dash-card {
+  min-height: 0;
+  /* Card contents are authored at a 16-reference-px base. */
+  font-size: 16em;
+  background: var(--dash-card);
+  border: 1px solid var(--dash-card-edge);
+  border-radius: 1.375em;
+  box-shadow: 0 0.0625em 0.125em rgba(30, 20, 10, 0.02);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.dash-inner { background: var(--dash-inner); border-radius: 0.875em; }
+.dash-title { font-size: 0.9375em; font-weight: 450; letter-spacing: -0.005em; }
+.dash-sub { font-size: 0.6875em; color: var(--dash-sub); font-weight: 350; }
+.dash-num { font-weight: 300; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dash-pill {
+  display: inline-flex; align-items: center; gap: 0.3em; border-radius: 999px;
+  background: var(--dash-inner); padding: 0.45em 0.95em; font-size: 0.6875em; color: var(--dash-ink);
+}
+.dash-pill:focus-visible, .dash-btn:focus-visible { outline: 2px solid var(--dash-orange); outline-offset: 2px; }
+.dash-btn { display: grid; place-items: center; border-radius: 999px; background: var(--dash-inner); color: var(--dash-ink); }

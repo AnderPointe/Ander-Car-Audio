@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased — Dashboard (branch feat/dashboard; draft, not merged)
+- New `/studio/[buildId]/dashboard`: light-theme default (dark optional, persisted), frosted cards on the reference 1293×803 composition scaled with the viewport; stacks into one column below 1100 px.
+- Vehicle card reuses the R3F showroom (`variant="dashboard"`: transparent canvas, studio light, contact shadow, orbit, zoom/rotate buttons, exterior/cargo/cabin/under-hood views, procedural class shell) and the Year/Make/Model/Trim lookup. No photos.
+- Every card reads canonical state: saved builds/sync status, engineering warnings, outstanding requirements, battery reserve (alternator vs full-tilt demand), installation milestones from engine validations, total RMS vs sub rating, priced cost by category (missing prices counted, never $0), last saved revision, next milestone, placement & main power run. No simulated telemetry.
+- Sidebar gains a Dashboard link; the dashboard renders without the studio sidebar/HUD.
+- Review corrections:
+  - neutral background with softer warm glows;
+  - floating nav taken out of the layout flow, so the composition centres exactly like the reference (top 152 px at 1408×1056);
+  - zero-minimum grid tracks, so the card proportions match 318 : 331 and 629 : 1293;
+  - date cards fit their content;
+  - silver paint in the dark theme;
+  - the camera pulls back on narrow cards.
+- Showroom fixes, which also apply to the 3D Garage:
+  - tyre faces no longer sit flush with the body sides (the coplanar faces made speckled wheels);
+  - wheel rims now face outward instead of being hidden inside the tyre.
+- `tests/browser/fps_probe.py` measures orbiting FPS on real hardware against the 60 / 30 targets. Raw logs from this run are in `docs/release/test-runs/2026-12-07-dashboard/`.
+- Tests: `src/dashboard/__tests__/model.test.ts` (7), `tests/browser/dashboard_checks.py` (58: layout geometry vs reference, vehicle actually rendered, unmasked captures in `docs/design/dashboard/`, incl. pixel-diff baselines at 1408×1056 light/dark, 1920×1080, 5120×1440, tablet, mobile).
+
 ## Unreleased — release stabilization (on PR #7 / #8 branches; no new feature work)
 - CI runs on every pull request (stacked PRs included) and fails on high/critical `npm audit` findings.
 - vitest 2.1.9 → 5.1.2 (with vite 8): clears 6 dev-toolchain advisories (2 critical). `npm audit`: 0. Production dependencies were already clean.
