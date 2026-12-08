@@ -12,7 +12,7 @@ with sync_playwright() as p:
     pg.goto(U+'/', wait_until='networkidle')
     ok('root redirects to vehicle', pg.url.endswith('/studio/local/vehicle'), pg.url)
     ok('seven nav items', pg.locator('aside nav > *').count()==7)
-    ok('4 enabled links (Sprint 3A garage released)', pg.locator('aside nav a').count()==4)
+    ok('5 enabled links (3A garage + 3C exports released)', pg.locator('aside nav a').count()==5)
     hud=lambda: pg.locator('header[aria-label="System summary"]')
     ok('HUD height 64px', round(hud().bounding_box()['height'])==64, str(hud().bounding_box()['height']))
     font=pg.evaluate("getComputedStyle(document.body).fontFamily"); ok('Inter loaded', 'Inter' in font, font)
@@ -56,8 +56,8 @@ with sync_playwright() as p:
     pg.select_option('#ctl-sub-wiring', 'series|parallel')
 
     # Scheduled module + 404 + collapse + reload persistence
-    pg.goto(U+'/studio/local/exports', wait_until='networkidle')
-    ok('scheduled module page', pg.get_by_text('Scheduled · Sprint 3').is_visible())
+    pg.goto(U+'/studio/local/pairer', wait_until='networkidle')
+    ok('scheduled module page', pg.get_by_text('Scheduled · Sprint 4').is_visible())
     r=pg.goto(U+'/studio/someone-else/vehicle'); ok('unknown build id → 404', r.status==404, str(r.status))
     pg.goto(U+'/studio/local/vehicle', wait_until='networkidle')
     pg.get_by_role('button', name='Collapse navigation').click(); pg.wait_for_timeout(200)

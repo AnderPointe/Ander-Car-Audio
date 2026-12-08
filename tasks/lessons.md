@@ -29,3 +29,8 @@
 - **Commit drags once.** Pointer moves update local state; the store gets one revision per gesture, so autosave and undo history aren't flooded.
 - **One layout, three consumers.** Standoff positions come from one function used by the structural check, the BOM count and the drawing, so they can't disagree.
 - **Unknown mass is not zero mass.** With 2 of 20 catalog parts publishing weight, load checks report known mass plus a count of unknowns, and warn on the part type (battery, wall mount) instead of a guessed number.
+- **A budget with missing prices is a bound, not a number.** "Remaining at most $X" is honest; "remaining $X" quietly treats every unknown price as $0.
+- **Releasing a section moves the scheduled-page check, not deletes it.** Each release re-points the "scheduled module" assertion at a module that is still scheduled.
+- **Audit dev dependencies too.** Production was clean, but the test runner carried two critical advisories; CI now fails on high/critical findings.
+- **Copied node_modules rot.** A tree copied between checkouts broke npm's resolver; `rm -rf node_modules && npm ci` before upgrading anything.
+- **Stacked PRs need CI that runs for any base branch**, or the upper PR merges unverified.

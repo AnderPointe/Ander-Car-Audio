@@ -7,9 +7,9 @@ import { exportGate, routeWarnings } from '../warningRoutes';
 import { parseProject } from '../schema';
 
 describe('sections', () => {
-  it('registers all seven, in spec order, with Sprint 2 modules and the Sprint 3A garage released', () => {
+  it('registers all seven, in spec order, with Sprint 2 modules, the 3A garage and the 3C export center released', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(['vehicle', 'pairer', 'garage', 'enclosure', 'electrical', 'knowledge', 'exports']);
-    expect(SECTIONS.filter((s) => s.released).map((s) => s.id)).toEqual(['vehicle', 'garage', 'enclosure', 'electrical']);
+    expect(SECTIONS.filter((s) => s.released).map((s) => s.id)).toEqual(['vehicle', 'garage', 'enclosure', 'electrical', 'exports']);
   });
   it('validates build ids', () => {
     expect(BUILD_ID_RE.test('local')).toBe(true);

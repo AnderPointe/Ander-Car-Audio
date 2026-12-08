@@ -46,6 +46,7 @@ export function defaultProject(): Project {
     },
     components: [],
     rack: defaultRack(),
+    purchasing: { budgetUsd: null, status: {} },
     display: { unit: 'in' },
   };
 }
