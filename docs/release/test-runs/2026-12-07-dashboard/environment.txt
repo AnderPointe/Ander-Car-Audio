@@ -1,5 +1,0 @@
-commit base: 1f85764 + working tree (see PR #12)
-build: next build WITHOUT Supabase env (guest), next start -p 3123
-node v22.23.5, chrome Google Chrome for Testing 153.0.8010.12 , renderer: SwiftShader/llvmpipe (software)
-Tue Dec  8 03:52:52 UTC 2026
-auth_checks.py: build WITH public Supabase env

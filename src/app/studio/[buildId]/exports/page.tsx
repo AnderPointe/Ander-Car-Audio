@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
-import { ExportsSection } from '@/components/exports/ExportsSection';
+import { Scheduled } from '@/components/shell/Scheduled';
 
 export const metadata: Metadata = { title: 'Parts & Exports' };
 
-export default function Page() {
-  return <ExportsSection />;
+export default async function Page({ params }: { params: Promise<{ buildId: string }> }) {
+  const { buildId } = await params;
+  return <Scheduled id="exports" buildId={buildId} />;
 }

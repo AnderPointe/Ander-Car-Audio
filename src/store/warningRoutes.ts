@@ -46,42 +46,10 @@ const ROUTES: Record<string, { tab: SectionId; control: string }> = {
   UNVERIFIED_DIMENSIONS: { tab: 'vehicle', control: 'ctl-verification' },
   NO_FIT: { tab: 'vehicle', control: 'ctl-cargo-width' },
   FIT_ROTATED: { tab: 'vehicle', control: 'ctl-cargo-width' },
-  RACK_OUT_OF_PANEL: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_COLLISION: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_VENT_BLOCKED: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_TERMINAL_ACCESS: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_RECESS_DEPTH: { tab: 'garage', control: 'ctl-rack-thickness' },
-  RACK_CHANNEL_DEPTH: { tab: 'garage', control: 'ctl-rack-thickness' },
-  RACK_CHANNEL_OUTSIDE: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_CHANNEL_BLOCKED: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_CHANNEL_NARROW: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_BEND_RADIUS: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_VEHICLE_CLEARANCE: { tab: 'garage', control: 'ctl-rack-width' },
-  RACK_UNVERIFIED_GEOMETRY: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_HOLES_UNVERIFIED: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_VENT_DEFAULT: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_CABLE_OD_ESTIMATED: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_STANDALONE_FIT: { tab: 'garage', control: 'ctl-rack-width' },
-  RACK_HOLE_PATTERN: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_HOLE_EDGE: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_HOLE_IN_CHANNEL: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_SPAN: { tab: 'garage', control: 'ctl-rack-thickness' },
-  RACK_NO_UNDERFLOOR: { tab: 'garage', control: 'ctl-rack-standoff' },
-  RACK_ACRYLIC_LOAD: { tab: 'garage', control: 'ctl-rack-material' },
-  RACK_WALL_LOAD: { tab: 'garage', control: 'ctl-rack-orientation' },
-  RACK_BATTERY_RESTRAINT: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_MASS_UNKNOWN: { tab: 'garage', control: 'ctl-rack-canvas' },
-  RACK_SIGNAL_NEAR_POWER: { tab: 'garage', control: 'ctl-rack-channels' },
-  RACK_CHANNEL_EDGE: { tab: 'garage', control: 'ctl-rack-channels' },
 };
 
-export const isRackWarning = (code: string) => code.startsWith('RACK_');
-/** Vehicle-fit warnings that also govern rack drawings. */
-const RACK_GATE_FITMENT = new Set(['UNKNOWN_FITMENT', 'UNVERIFIED_DIMENSIONS', 'NO_FIT']);
-export const appliesToRackGate = (code: string) => isRackWarning(code) || RACK_GATE_FITMENT.has(code);
-
 /** Verification gaps a user may accept for a planning-only export. */
-const ACKNOWLEDGEABLE = new Set(['UNKNOWN_FITMENT', 'UNVERIFIED_DIMENSIONS', 'RACK_UNVERIFIED_GEOMETRY']);
+const ACKNOWLEDGEABLE = new Set(['UNKNOWN_FITMENT', 'UNVERIFIED_DIMENSIONS']);
 
 export function routeWarning(w: EngineWarning): EngineeringWarning {
   const r = ROUTES[w.code] ?? { tab: 'vehicle' as SectionId, control: '' };

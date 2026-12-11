@@ -10,11 +10,10 @@ import { useRouter } from 'next/navigation';
 import { useStudio } from '@/components/shell/StudioContext';
 import { useBuildStore, useUiStore } from '@/store/useBuildStore';
 import { useGarageStore } from '@/store/useGarageStore';
-import { BODY_CLASS_LABEL, presetById } from '@/garage/presets';
+import { presetById } from '@/garage/presets';
 import { BADGE_LABEL, buildRig, clearanceState, demoExcursionMm, vehicleBadge, type ClearanceState } from '@/garage/rig';
 import { VehicleSelectorBar } from './VehicleSelectorBar';
 import { CameraZoneHud } from './CameraZoneHud';
-import { RackDesigner } from '@/components/rack/RackDesigner';
 
 const ShowroomCanvas = dynamic(() => import('./ShowroomCanvas'), {
   ssr: false,
@@ -49,17 +48,6 @@ export function GarageSection() {
   const vehicle = useBuildStore((s) => s.project.vehicle);
   const routing = useBuildStore((s) => s.project.electrical.negativeRouting);
   const demo = useGarageStore((s) => s.demoMode);
-  const perf = useGarageStore((s) => s.perfOverlay);
-  const view = useGarageStore((s) => s.view);
-  const setView = useGarageStore((s) => s.setView);
-  const focus = useUiStore((s) => s.focus);
-  const rackForScene = useBuildStore((s) => s.project.rack);
-  const rackEnabled = rackForScene.enabled;
-
-  // Warnings that point at rack controls open the rack designer first.
-  useEffect(() => {
-    if (focus?.control.startsWith('ctl-rack')) setView('rack');
-  }, [focus, setView]);
   const requestFocus = useUiStore((s) => s.requestFocus);
   const router = useRouter();
   const webgl = useWebGL();
@@ -79,24 +67,11 @@ export function GarageSection() {
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-lg font-semibold">3D Garage</h1>
-        <span className="text-sm text-neutral-400">{vehicle.label}{vehicle.vehicleId || vehicle.label !== preset.label ? ` · drawn with the ${BODY_CLASS_LABEL[preset.bodyClass]} class shell` : ''}</span>
+        <span className="text-sm text-neutral-400">{preset.label}</span>
         <span className="rounded border border-orange/60 px-1.5 text-[10px] font-semibold uppercase tracking-wider text-orange">{BADGE_LABEL[badge]}</span>
-        <div role="tablist" aria-label="Garage view" className="ml-auto flex rounded border border-line p-0.5 text-xs">
-          {(['showroom', 'rack'] as const).map((v) => (
-            <button key={v} role="tab" type="button" aria-selected={view === v} onClick={() => setView(v)} className={`rounded px-3 py-1 ${view === v ? 'bg-teal text-white' : 'text-neutral-400 hover:text-white'}`}>
-              {v === 'showroom' ? 'Showroom' : `Amp Rack${rackEnabled ? '' : ' +'}`}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {view === 'rack' ? (
-        <div role="tabpanel" aria-label="Amp Rack" className="h-[640px] lg:h-[calc(100vh-11rem)] lg:min-h-[560px]">
-          <RackDesigner />
-        </div>
-      ) : (
-
-      <div data-garage-viewport data-rack={rackEnabled ? rackForScene.placements.length : 'off'} data-clearance={clearance} data-preset={preset.id} data-enclosure={enclosure.geometry ? enclosure.geometry.bounds.map((v) => Math.round(v)).join("x") : ""} className="relative h-[620px] overflow-hidden rounded-lg border border-line bg-black lg:h-[calc(100vh-11rem)] lg:min-h-[560px]">
+      <div data-garage-viewport data-clearance={clearance} data-preset={preset.id} data-enclosure={enclosure.geometry ? enclosure.geometry.bounds.map((v) => Math.round(v)).join("x") : ""} className="relative h-[620px] overflow-hidden rounded-lg border border-line bg-black lg:h-[calc(100vh-11rem)] lg:min-h-[560px]">
         {fallback ? (
           <div role="status" className="grid h-full place-items-center p-6">
             <div className="max-w-md rounded-lg border border-line bg-panel p-6 text-center">
@@ -125,7 +100,6 @@ export function GarageSection() {
             amplitudeMm={amplitude}
             onGroundBolt={() => setBoltInfo(true)}
             onContextLost={() => setLost(true)}
-            rack={rackForScene}
           />
         ) : null}
 
@@ -146,9 +120,6 @@ export function GarageSection() {
             <div className="rounded bg-ink/80 px-2 py-1.5 text-neutral-400">{proxies.length} PROXY box{proxies.length > 1 ? 'es' : ''} from published dimensions — not manufacturer 3D models.</div>
           )}
           {enclosure.busy && <div className="rounded bg-ink/80 px-2 py-1 text-aqua">Solving enclosure…</div>}
-          <div id="garage-perf" {...(perf ? { role: 'status', 'aria-label': 'Performance readout' } : { 'aria-hidden': true })} className={`rounded bg-black/80 px-2 py-1 text-[11px] num text-teal ${perf ? '' : 'hidden'}`}>
-            Measuring…
-          </div>
           {demo && (
             <div role="status" aria-label="Demo readout" className="rounded border border-teal/60 bg-ink/90 px-2 py-1.5 num">
               <div className="text-[10px] uppercase tracking-wider text-teal">Demo · engine estimate</div>
@@ -188,7 +159,6 @@ export function GarageSection() {
           <VehicleSelectorBar />
         </div>
       </div>
-      )}
     </div>
   );
 }

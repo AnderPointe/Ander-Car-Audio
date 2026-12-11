@@ -1,5 +1,4 @@
-import { defaultRack, type Project } from './schema';
-import { DEFAULT_BRAND_PREFERENCES, DEFAULT_ENGINEERING_TARGETS } from '@/catalog/brandTypes';
+import type { Project } from './schema';
 
 /**
  * Starter project. These are EXAMPLE INPUTS so the workbench has
@@ -13,7 +12,6 @@ export function defaultProject(): Project {
     vehicle: {
       label: '2018 Ford Expedition MAX Platinum',
       presetId: 'ford-expedition-max-2018',
-      vehicleId: null,
       cargoMm: { width: null, height: null, depth: null },
       verification: 'estimated',
       hasBatteryMonitorSensor: true,
@@ -46,10 +44,6 @@ export function defaultProject(): Project {
       groundAwg: 'match',
     },
     components: [],
-    rack: defaultRack(),
-    purchasing: { budgetUsd: null, status: {} },
-    brandPreferences: structuredClone(DEFAULT_BRAND_PREFERENCES),
-    engineeringTargets: { ...DEFAULT_ENGINEERING_TARGETS },
     display: { unit: 'in' },
   };
 }

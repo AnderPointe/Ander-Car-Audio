@@ -86,7 +86,7 @@ export function Fabrication() {
   );
 }
 
-export function AcknowledgeDialog({ reasons, onCancel, onConfirm }: { reasons: string[]; onCancel: () => void; onConfirm: () => void }) {
+function AcknowledgeDialog({ reasons, onCancel, onConfirm }: { reasons: string[]; onCancel: () => void; onConfirm: () => void }) {
   const [ok, setOk] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

@@ -104,25 +104,3 @@ export function planInserts(rows: VehicleSeedRow[], existing: Iterable<string>):
   }
   return { insert, skippedExisting, skippedDuplicate };
 }
-
-const SHELLS: ShellPreset[] = ['full_size_suv', 'mid_size_crossover', 'crew_cab_truck', 'sedan', 'coupe'];
-const SEED_KEYS = ['year', 'make', 'model', 'trim', 'body_class', 'shell_preset', 'frame_type', 'stock_alt_amps', 'rvc_system', 'glb_model_url', 'verification_status', 'source'].sort().join(',');
-
-/**
- * Re-validate a row read back from a reviewed snapshot file before it is
- * written to the database. Rejects anything a reviewer could not have seen
- * from the dry run: extra fields, specifications, or a non-estimated status.
- */
-export function validateSeedRow(r: unknown): r is VehicleSeedRow {
-  if (!r || typeof r !== 'object') return false;
-  const o = r as Record<string, unknown>;
-  if (Object.keys(o).sort().join(',') !== SEED_KEYS) return false;
-  const str = (v: unknown, max: number) => typeof v === 'string' && v.trim().length > 0 && v.length <= max && v === v.trim();
-  return (
-    Number.isInteger(o.year) && (o.year as number) >= 1950 && (o.year as number) <= 2100 &&
-    str(o.make, 60) && str(o.model, 80) && o.trim === null && str(o.body_class, 40) &&
-    SHELLS.includes(o.shell_preset as ShellPreset) &&
-    o.frame_type === null && o.stock_alt_amps === null && o.rvc_system === null && o.glb_model_url === null &&
-    o.verification_status === 'estimated' && o.source === 'nhtsa_vpic'
-  );
-}

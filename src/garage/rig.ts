@@ -188,8 +188,8 @@ export function vehicleBadge(preset: VehiclePreset, vehicle: Project['vehicle'])
 }
 
 /** Switching vehicles discards measurements of the previous one; ask first when there are any. */
-export function switchNeedsConfirm(vehicle: Project['vehicle'], targetId: string, by: 'preset' | 'record' = 'preset'): boolean {
-  if (by === 'preset' ? vehicle.presetId === targetId && !vehicle.vehicleId : vehicle.vehicleId === targetId) return false;
+export function switchNeedsConfirm(vehicle: Project['vehicle'], targetId: string): boolean {
+  if (vehicle.presetId === targetId) return false;
   const c = vehicle.cargoMm;
   return vehicle.verification === 'user_measured' || vehicle.groundPoint === 'user_inspected' || !!(c.width || c.height || c.depth);
 }
@@ -199,14 +199,13 @@ export function switchNeedsConfirm(vehicle: Project['vehicle'], targetId: string
  * vehicle, so they reset to unknown — a class shell never supplies them.
  */
 export function selectVehicle(project: Project, presetId: string): Project {
-  if (project.vehicle.presetId === presetId && !project.vehicle.vehicleId) return project;
+  if (project.vehicle.presetId === presetId) return project;
   const p = presetById(presetId);
   return {
     ...project,
     vehicle: {
       label: p.label,
       presetId: p.id,
-      vehicleId: null,
       cargoMm: { width: null, height: null, depth: null },
       verification: 'estimated',
       hasBatteryMonitorSensor: p.assumeBatteryMonitorSensor,
