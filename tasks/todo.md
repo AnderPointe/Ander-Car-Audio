@@ -27,6 +27,33 @@
 - [ ] Authenticated persistence (blocked: Supabase project approval)
 - [ ] Protected staging deploy (blocked: repo + Vercel approval)
 
+## Release stabilization (2026-11-28) — Option A
+- [x] PR #7/#8 review: no open comments; fixes for duplicate ids + https-only links
+- [x] CI on stacked PRs + audit gate; vitest 5; npm audit 0
+- [x] Rack findings register; acceptance checklist + integration sequence (docs/release)
+- [ ] Owner gates A1–A7 (docs/release/acceptance-checklist.md)
+- [ ] Integration C1–C5 after the gates
+- [ ] Optional perf: load supabase-js lazily (it ships on every route even when cloud is off)
+
+## Release close-out (2026-11-27)
+- [x] Vercel: production builds skipped; protected staging alias
+- [x] Incident write-up for PR #3 production promotion
+- [x] vPIC snapshot import pinned by SHA-256 with row re-validation
+- [x] Garage FPS / p95 readout for hardware acceptance
+- [ ] Owner: branch protection on main + staging (verify required, PRs, no bypass)
+- [ ] Owner: v0.2.2 tag at c6cbb59 (agent cannot create tags here)
+- [ ] Owner: Supabase Auth URL configuration (staging alias + localhost, /auth/confirm only)
+- [ ] Owner: authenticated staging acceptance (16-item checklist) incl. second-account isolation
+- [ ] Owner: FPS on desktop + mobile reference hardware via the garage readout
+- [ ] Owner: vPIC dry run → review → hash-pinned import
+- [x] Sprint 3B rack designer implemented on feat/sprint-3b-amp-rack (owner authorised parallel development; merge to staging waits on the gates above)
+- [x] Sprint 3B hardening: standalone fit, hole validation, structural support, cable clearances (PR #7, still draft)
+- [x] Sprint 3C slice 1: master BOM, shopping list, consumables, fabrication materials, budget/status, CSV, export availability (stacked on 3B)
+- [ ] Sprint 3C slice 2: PDF engineering build packet (vehicle, specs, engineering results, warnings, drawings), installation/wiring diagrams
+- [ ] Sprint 3C slice 3: secure revocable read-only share links (DB tokens, RLS, no account data exposed)
+- [ ] STEP/STL: only once a validated solid-geometry path exists (CAD kernel in a worker)
+- [ ] Sprint 3B follow-ups: drag in the 3D view, per-part 3D terminal markers, rack cut-sheet nesting with the enclosure panels, published hole patterns as catalog fields
+
 ## Vehicle reference data (NHTSA vPIC)
 - [x] Seed script + migration 0006 + mapping tests (branch feat/vehicle-seed-vpic)
 - [ ] Apply 0006 (after 0005) and run the dry run, then `--write`, from the owner's machine with the service-role key
@@ -39,3 +66,18 @@
 ## Sprint 4 — Intelligent Configuration
 - [ ] Deterministic pairing · AI explanations · budget allocation · brand swapping
 - [ ] Knowledge base · semantic search · warnings → guides · compatibility & security gates
+
+## Dashboard (feat/dashboard — draft PR, awaiting owner review)
+- [x] Dashboard route, cards mapped to canonical state, light/dark themes, showroom vehicle card
+- [x] Unit tests (207 total) and dashboard browser checks (58) with visual baselines; review corrections applied; full suite logs retained
+- [ ] Owner review of the draft PR; merge only after PRs #9 and #10 land on staging
+- [ ] Brand selection (22 manufacturers; exclusive / preferred / unrestricted; never overrides safety) — needs manufacturer verification research first
+- [ ] Owner: run `tests/browser/fps_probe.py` on a desktop GPU and a phone-class device (60 / 30 targets)
+- [ ] Brand selection: owner to re-send the list of 22 manufacturers (lost from context), then verify each before implementing
+
+## Sprint 3C.3 — Manufacturer intelligence
+- [x] Add proposed 61-brand directory, evidence validation, filter helpers and canonical project schema/store integration.
+- [x] Add manufacturer workspace, shared selectors, separate advisory diagnostics and regression test source.
+- [ ] Independently audit individual manufacturer identity and category sources; no synthetic audit dates.
+- [ ] Verify CI, complete browser suites, screenshots, authenticated cloud round trips and real GPU tests.
+- [ ] Review direct workspace navigation, model-series evidence and field-level product provenance adoption before merge.

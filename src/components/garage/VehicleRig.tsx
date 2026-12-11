@@ -68,7 +68,8 @@ export function VehicleRig({ preset, rig, panels, paintHex, paint, showHoodLabel
   const glass = <meshPhysicalMaterial color="#0b1016" metalness={0.3} roughness={0.05} transparent opacity={0.5} />;
   const trim = <meshStandardMaterial color="#121418" roughness={0.6} />;
 
-  const wheelX = W / 2 - 0.14;
+  // Tyre face sits 3 cm proud of the body side: coplanar faces z-fight (speckled wheels).
+  const wheelX = W / 2 - 0.11;
   const wheelR = (s.wheelDia * M) / 2;
   const wheelZs = [-s.wheelbase * M / 2, s.wheelbase * M / 2];
   const sideH = belt - gc;
@@ -85,9 +86,9 @@ export function VehicleRig({ preset, rig, panels, paintHex, paint, showHoodLabel
               <cylinderGeometry args={[wheelR, wheelR, 0.28, 40]} />
               <meshStandardMaterial color="#0c0c0d" roughness={0.9} />
             </mesh>
-            <mesh position={[0, side * 0.142, 0]}>
+            <mesh position={[0, -side * 0.152, 0]}>
               <cylinderGeometry args={[wheelR * 0.62, wheelR * 0.62, 0.01, 32]} />
-              <meshStandardMaterial color="#9aa1a9" metalness={0.9} roughness={0.25} />
+              <meshStandardMaterial color="#9aa1a9" metalness={0.9} roughness={0.25} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
             </mesh>
           </group>
         )),

@@ -1,0 +1,22 @@
+PASS  rack designer opens with an empty panel 
+PASS  generic parts added (2) 
+PASS  generic parts are flagged estimated 
+PASS  unverified geometry warning shown 
+PASS  drag moves the part (right and down) (-350.0,200.0)→(-270.0,140.0)
+PASS  drag snaps to the grid 
+PASS  arrow key moves one grid step 
+PASS  R rotates 90° 
+PASS  collision is critical and blocks rack drawings 
+PASS  rack issues reach the HUD 
+PASS  rack collision does not block the enclosure cut sheet 
+PASS  rack warning navigates to the rack canvas 
+PASS  a rotated part hanging off the panel is still critical 
+PASS  gate reopens after the fix (planning-only) 
+PASS  acknowledgment required 
+PASS  template is 1:1 mm and stamped PLANNING ONLY rack-template-planning-only.svg
+PASS  rack BOM lists sheet and fasteners, unpriced 
+PASS  not eligible for fabrication while sizes are estimated 
+PASS  rack persists across reload 
+PASS  3D garage renders the rack 
+PASS  no console or page errors []
+CONSOLE ISSUES: 0

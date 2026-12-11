@@ -2,8 +2,8 @@ name: ci
 on:
   push:
     branches: [main, staging]
+  # Every pull request, including stacked PRs whose base is another feature branch.
   pull_request:
-    branches: [main, staging]
 permissions:
   contents: read
 concurrency:
@@ -20,6 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Dependency audit (high and critical fail the build)
+        run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

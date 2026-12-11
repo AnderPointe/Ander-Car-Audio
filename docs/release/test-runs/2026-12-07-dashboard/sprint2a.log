@@ -1,0 +1,28 @@
+PASS  root redirects to vehicle http://localhost:3123/studio/local/vehicle
+PASS  seven nav items 
+PASS  5 enabled links (3A garage + 3C exports released) 
+PASS  HUD height 64px 64
+PASS  Inter loaded "Inter Variable", ui-sans-serif, system-ui, sans-serif
+PASS  bg #080B0F 
+PASS  HUD enclosure volume updates live 
+PASS  HUD identical after section change 
+PASS  HUD electrical updates from electrical tab 
+PASS  enclosure input kept (40 in) 
+PASS  HUD still matches 
+PASS  ack dialog opens 
+PASS  confirm disabled until acknowledged 
+PASS  Esc closes dialog 
+PASS  planning export stamped build-001-cut-sheet-planning.dxf
+PASS  critical blocks export 
+PASS  warning navigates and focuses control ctl-sub-wiring
+PASS  scheduled module page 
+PASS  unknown build id → 404 404
+PASS  collapsed nav 64px 64
+PASS  collapse persists 
+PASS  expanded nav 248px 
+PASS  build persists across reload 
+PASS  mobile vehicle no overflow 
+PASS  mobile enclosure no overflow 
+PASS  mobile electrical no overflow 
+CONSOLE ISSUES: 1
+   error: Failed to load resource: the server responded with a status of 404 (Not Found)
