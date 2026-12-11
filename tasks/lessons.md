@@ -38,3 +38,8 @@
 - **Close pages between screenshots of WebGL views.** Several open software-rendered canvases starve the main thread and later clicks time out.
 - **Coplanar faces z-fight.** The speckled wheels were the tyre cap sharing a plane with the body side; offsetting the tyre fixed it. Before blaming the software renderer, check for coplanar geometry.
 - **Masked visual baselines need an unmasked companion.** A masked canvas proves the layout but hides the main element, so also keep unmasked captures plus a check that the canvas actually rendered.
+
+- **Editorial tier is not verification.** A manufacturer preference is a catalog filter; it cannot establish compatibility, actual model specs or safety.
+- **Audit metadata is not an audit.** Explicit reviewed hostnames, real dates and per-category evidence are necessary but never substitute for reviewing original sources.
+- **Never delete a saved component on a filter change.** Preserve retained selections and unresolved IDs separately from new eligible products.
+- **Planning preferences are not safety overrides.** Keep diagnostics separate from critical engine warnings and export gates.

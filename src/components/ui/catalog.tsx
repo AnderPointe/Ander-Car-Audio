@@ -1,5 +1,7 @@
 'use client';
 import { catalog, componentById, type CatalogCategory, type CatalogComponent } from '@/catalog/catalog';
+import { useBuildStore } from '@/store/useBuildStore';
+import { filterCatalogComponents, componentAllowed } from '@/catalog/brandFilters';
 
 export function CatalogSelect({
   id, label, categories, value, onPick, placeholder = 'Choose from catalog…', manualLabel,
@@ -13,7 +15,10 @@ export function CatalogSelect({
   /** When set, offers a "manual entry" option that picks null. */
   manualLabel?: string;
 }) {
-  const items = catalog().components.filter((c) => categories.includes(c.category));
+  const prefs = useBuildStore(s => s.project.brandPreferences);
+  const items = filterCatalogComponents(catalog().components.filter((c) => categories.includes(c.category)),prefs);
+  const retained = value ? componentById(value) : undefined;
+  const retainedExcluded = retained && categories.includes(retained.category) && !componentAllowed(retained,prefs);
   return (
     <label className="block">
       {label && <span className="mb-1 block text-xs text-muted">{label}</span>}
@@ -25,11 +30,12 @@ export function CatalogSelect({
           const v = e.target.value;
           if (v === '__manual') return onPick(null);
           const c = v ? componentById(v) : undefined;
-          if (c) onPick(c);
+          if (c && categories.includes(c.category) && componentAllowed(c,prefs)) onPick(c);
         }}
       >
         {!manualLabel && <option value="">{placeholder}</option>}
         {manualLabel && <option value="__manual">{manualLabel}</option>}
+        {retainedExcluded && <option value={retained.id} disabled>{retained.brand} {retained.model} · retained (outside preference)</option>}
         {items.map((c) => (
           <option key={c.id} value={c.id}>
             {c.brand} {c.model}
@@ -38,6 +44,7 @@ export function CatalogSelect({
           </option>
         ))}
       </select>
+      {prefs.mode==='exclusive' && items.length===0 && <span className="block text-xs text-orange">No catalog models in the selected brand preferences. Change preferences in Manufacturers or use existing manual entry controls.</span>}
     </label>
   );
 }

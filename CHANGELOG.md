@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Sprint 3C.3 manufacturer intelligence (draft; verification pending)
+- Adds the 61 owner-curated manufacturer directory, all pending individual audit, across 11 categories; existing 20-SKU evidence unchanged.
+- Adds per-build global/category preferences, shared catalog filtering, separate retained/unresolved choices, manufacturer workspace and advisory planning targets.
+- Adds source-validation, filtering, persistence and safety tests, and light/dark browser smoke checks. CI, browser visual acceptance and authenticated acceptance must still be verified.
+
 ## Unreleased — Dashboard (branch feat/dashboard; draft, not merged)
 - New `/studio/[buildId]/dashboard`: light-theme default (dark optional, persisted), frosted cards on the reference 1293×803 composition scaled with the viewport; stacks into one column below 1100 px.
 - Vehicle card reuses the R3F showroom (`variant="dashboard"`: transparent canvas, studio light, contact shadow, orbit, zoom/rotate buttons, exterior/cargo/cabin/under-hood views, procedural class shell) and the Year/Make/Model/Trim lookup. No photos.

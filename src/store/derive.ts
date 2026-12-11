@@ -26,6 +26,7 @@ import { componentById } from '@/catalog/catalog';
 import { wireFor } from '@/catalog/bom';
 import { analyzeRack, type RackAnalysis } from '@/rack/analyze';
 import { AWG_AREA_MM2 } from '@/engine/electrical';
+import { brandPlanningDiagnostics } from '@/catalog/brandPlanning';
 
 export type CheckState = 'pass' | 'warn' | 'fail' | 'pending' | 'unverified';
 
@@ -241,6 +242,7 @@ export function derive(project: Project, enclosure: EnclosureResult | null) {
     fit,
     validations,
     warnings,
+    planningDiagnostics: brandPlanningDiagnostics(project.engineeringTargets, {sourceVolts:system.sourceVolts,mainDropVolts:mainWire.dropVolts,portAreaSqInPerFt3:enclosure?.port?.sqInPerFt3 ?? null}),
   };
 }
 
