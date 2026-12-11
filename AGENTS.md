@@ -36,3 +36,8 @@ Canonical application: Sprint 2B-R2 (v0.2.2). Do not create competing implementa
 
 ## Trackers
 Keep `tasks/todo.md`, `tasks/lessons.md` and `CHANGELOG.md` current.
+
+## Manufacturer intelligence (Sprint 3C.3)
+- Brand tiers are editorial; pending directory entries do not imply audited identity or model specifications. Keep reviewed hostname/category evidence explicit.
+- Brand preferences are per-build JSON and validated by the existing project contract. Exclusive mode filters new catalog picks; retained components and unknown IDs must not be deleted. Custom manual inputs stay manual.
+- Planning targets are advisory; never pass them into hard equipment checks, sizing or export gates. Run tests/browser/manufacturer_checks.py in addition to existing browser checks.

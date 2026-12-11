@@ -1,4 +1,5 @@
 import { defaultRack, type Project } from './schema';
+import { DEFAULT_BRAND_PREFERENCES, DEFAULT_ENGINEERING_TARGETS } from '@/catalog/brandTypes';
 
 /**
  * Starter project. These are EXAMPLE INPUTS so the workbench has
@@ -47,6 +48,8 @@ export function defaultProject(): Project {
     components: [],
     rack: defaultRack(),
     purchasing: { budgetUsd: null, status: {} },
+    brandPreferences: structuredClone(DEFAULT_BRAND_PREFERENCES),
+    engineeringTargets: { ...DEFAULT_ENGINEERING_TARGETS },
     display: { unit: 'in' },
   };
 }

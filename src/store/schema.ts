@@ -4,6 +4,7 @@
  * hostile file can never put NaN / negative geometry into the engine.
  */
 import { z } from 'zod';
+import { BrandPreferencesSchema, EngineeringTargetsSchema } from './brandSchema';
 
 const pos = z.number().finite().positive();
 const nonneg = z.number().finite().nonnegative();
@@ -183,6 +184,8 @@ export const ProjectSchema = z.object({
       status: z.record(z.string().max(96), z.enum(['needed', 'ordered', 'have'])).refine((r) => Object.keys(r).length <= 300, 'Too many purchase entries'),
     })
     .default({ budgetUsd: null, status: {} }),
+  brandPreferences: BrandPreferencesSchema,
+  engineeringTargets: EngineeringTargetsSchema,
   display: z.object({ unit: z.enum(['in', 'mm']) }),
 });
 

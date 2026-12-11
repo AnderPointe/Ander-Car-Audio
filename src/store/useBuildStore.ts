@@ -12,6 +12,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { defaultProject } from './defaults';
 import { parseProject, type Project } from './schema';
 import { LOCAL_BUILD_ID } from './sections';
+import type { BrandPreferences, EngineeringTargets } from '@/catalog/brandTypes';
 
 type Updater<T> = (draft: T) => T;
 
@@ -25,6 +26,8 @@ export interface BuildStore {
   hydrated: boolean;
   importError: string | null;
   update: (fn: Updater<Project>) => void;
+  setBrandPreferences: (next: BrandPreferences) => void;
+  setEngineeringTargets: (next: EngineeringTargets) => void;
   replace: (data: unknown) => boolean;
   reset: () => void;
   /** Open a cloud build in memory. The browser-local build in storage is not touched. */
@@ -103,6 +106,8 @@ export const useBuildStore = create<BuildStore>()(
           if (!r.ok) return s;
           return { project: r.project, revision: s.revision + 1, lastSavedAt: now() };
         }),
+      setBrandPreferences: (next) => useBuildStore.getState().update(p => ({...p,brandPreferences:next})),
+      setEngineeringTargets: (next) => useBuildStore.getState().update(p => ({...p,engineeringTargets:next})),
       replace: (data) => {
         const r = parseProject(data);
         if (!r.ok) {

@@ -74,3 +74,10 @@
 - [ ] Brand selection (22 manufacturers; exclusive / preferred / unrestricted; never overrides safety) — needs manufacturer verification research first
 - [ ] Owner: run `tests/browser/fps_probe.py` on a desktop GPU and a phone-class device (60 / 30 targets)
 - [ ] Brand selection: owner to re-send the list of 22 manufacturers (lost from context), then verify each before implementing
+
+## Sprint 3C.3 — Manufacturer intelligence
+- [x] Add proposed 61-brand directory, evidence validation, filter helpers and canonical project schema/store integration.
+- [x] Add manufacturer workspace, shared selectors, separate advisory diagnostics and regression test source.
+- [ ] Independently audit individual manufacturer identity and category sources; no synthetic audit dates.
+- [ ] Verify CI, complete browser suites, screenshots, authenticated cloud round trips and real GPU tests.
+- [ ] Review direct workspace navigation, model-series evidence and field-level product provenance adoption before merge.

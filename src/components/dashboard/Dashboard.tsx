@@ -141,6 +141,7 @@ export function Dashboard() {
           {nav.map((s) => (
             <Link key={s.id} href={`/studio/${buildId}/${s.id}`} className="rounded-full px-3 py-1 text-[0.85em] opacity-70 hover:opacity-100">{s.label}</Link>
           ))}
+          <Link href={'/studio/'+buildId+'/manufacturers'} className="rounded-full px-3 py-1 text-[0.85em] opacity-70 hover:opacity-100">Manufacturers</Link>
         </nav>
         <button type="button" className="dash-pill ml-auto" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
           {theme === 'light' ? 'Dark' : 'Light'} theme

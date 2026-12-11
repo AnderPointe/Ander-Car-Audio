@@ -19,7 +19,8 @@ export function StudioShell({ buildId, cloud, userId, children }: { buildId: str
   const activeId = useBuildStore((s) => s.buildId);
   const collapsed = useUiStore((s) => s.navCollapsed);
   // The dashboard is a full-bleed page with its own floating navigation.
-  const bare = usePathname()?.endsWith('/dashboard') ?? false;
+  const path=usePathname();
+  const bare = path?.endsWith('/dashboard') || path?.endsWith('/manufacturers');
 
   useEffect(() => {
     void useUiStore.persist.rehydrate();
