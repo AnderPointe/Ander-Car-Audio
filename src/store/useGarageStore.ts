@@ -38,10 +38,6 @@ export interface GarageState {
   lightingPreset: LightingPreset;
   finishState: FinishState;
   demoMode: boolean;
-  /** Shows the FPS / frame-time readout used for hardware acceptance. */
-  perfOverlay: boolean;
-  /** Garage view: 3D showroom or the amplifier rack designer. */
-  view: 'showroom' | 'rack';
   /** Bumped by Reset Camera and zone clicks so the camera re-targets even for the same zone. */
   cameraNonce: number;
   setZone: (zone: CameraZone) => void;
@@ -50,8 +46,6 @@ export interface GarageState {
   setLighting: (preset: LightingPreset) => void;
   setFinish: (patch: Partial<FinishState>) => void;
   setDemoMode: (on: boolean) => void;
-  setPerfOverlay: (on: boolean) => void;
-  setView: (view: 'showroom' | 'rack') => void;
   /** Restore defaults (used when switching vehicles and by tests). */
   resetGarage: () => void;
 }
@@ -62,8 +56,6 @@ const initial = () => ({
   lightingPreset: 'audio_shop' as LightingPreset,
   finishState: { paintHex: null, paint: 'metallic', enclosure: 'carpet', ledHex: '#19e0d8' } as FinishState,
   demoMode: false,
-  perfOverlay: false,
-  view: 'showroom' as 'showroom' | 'rack',
 });
 
 export const useGarageStore = create<GarageState>()((set) => ({
@@ -75,7 +67,5 @@ export const useGarageStore = create<GarageState>()((set) => ({
   setLighting: (lightingPreset) => set({ lightingPreset }),
   setFinish: (patch) => set((s) => ({ finishState: { ...s.finishState, ...patch } })),
   setDemoMode: (demoMode) => set({ demoMode }),
-  setPerfOverlay: (perfOverlay) => set({ perfOverlay }),
-  setView: (view) => set({ view }),
   resetGarage: () => set((s) => ({ ...initial(), cameraNonce: s.cameraNonce + 1 })),
 }));

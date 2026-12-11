@@ -14,8 +14,6 @@ import type { EnclosureGeometry, FitResult } from '@/engine';
 import type { ComponentProxy } from '@/catalog/catalog';
 import { demoOffsetMm, type ClearanceState, type Rig } from '@/garage/rig';
 import type { EnclosureFinish } from '@/store/useGarageStore';
-import type { Rack } from '@/store/schema';
-import { RackModel } from './RackModel';
 
 const M = 0.001;
 
@@ -98,10 +96,9 @@ interface Props {
   ledHex: string;
   demo: boolean;
   amplitudeMm: number;
-  rack: Rack;
 }
 
-export function AudioSlotOverlay({ rig, geometry, fit, clearance, proxies, finish, ledHex, demo, amplitudeMm, rack }: Props) {
+export function AudioSlotOverlay({ rig, geometry, fit, clearance, proxies, finish, ledHex, demo, amplitudeMm }: Props) {
   const anchor = rig.anchors.ANCHOR_TRUNK_FLOOR.position;
   const encDepth = geometry ? (fit.rotated ? geometry.bounds[0] : geometry.bounds[2]) : 0;
   const z = (anchor[2] + encDepth / 2 + 12.7) * M;
@@ -109,7 +106,6 @@ export function AudioSlotOverlay({ rig, geometry, fit, clearance, proxies, finis
   return (
     <group name="AUDIO_SLOT_OVERLAY">
       <CargoEnvelope rig={rig} state={clearance} />
-      <RackModel rack={rack} rig={rig} encDepthMm={encDepth} />
 
       {geometry && (
         <group name="ENCLOSURE" position={[anchor[0] * M, anchor[1] * M, z]} rotation={[0, fit.rotated ? Math.PI / 2 : 0, 0]}>

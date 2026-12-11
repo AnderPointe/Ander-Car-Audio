@@ -6,7 +6,6 @@
 import type { Awg } from '@/engine';
 import type { Derived } from '@/store/derive';
 import { BRANCH_GROUND_FT, BRANCH_RUN_FT } from '@/store/derive';
-import { rackBom } from '@/rack/bom';
 import type { Project } from '@/store/schema';
 import { catalog, componentById, type CatalogComponent } from './catalog';
 
@@ -85,7 +84,6 @@ export function buildBom(p: Project, d: Derived): Bom {
     componentId: null, qty: 0, unit: 'foot', unitPrice: null, total: null, priceVerified: false,
     note: 'Run lengths not measured yet',
   });
-  lines.push(...rackBom(p.rack));
   lines.push({ key: 'mdf', label: 'Enclosure sheet material', componentId: null, qty: 0, unit: 'each', unitPrice: null, total: null, priceVerified: false, note: 'No priced material source' });
 
   const priced = lines.filter((l) => l.total !== null);

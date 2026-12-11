@@ -21,7 +21,7 @@ export const SECTIONS: Section[] = [
   { id: 'enclosure', label: 'Enclosure & CAD', short: 'CAD', sprint: 2, released: true, summary: 'Parametric box, port tuning, 3D preview, cut list and planning exports.' },
   { id: 'electrical', label: 'Electrical & Big 3', short: 'ELEC', sprint: 2, released: true, summary: 'Load, alternator, battery bank, wire and fuse sizing, Big 3 and schematic.' },
   { id: 'knowledge', label: 'Knowledge & Guides', short: 'KB', sprint: 4, released: false, summary: 'Installation guides linked to simulator warnings, with semantic search.' },
-  { id: 'exports', label: 'Parts & Exports', short: 'BOM', sprint: 3, released: true, summary: 'Master BOM, shopping list, budget, CSV exports and export availability.' },
+  { id: 'exports', label: 'Parts & Exports', short: 'BOM', sprint: 3, released: false, summary: 'Complete BOM, PDF install packet, DXF and STEP exports, read-only sharing.' },
 ];
 
 export const DEFAULT_SECTION: SectionId = 'vehicle';

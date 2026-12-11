@@ -23,10 +23,6 @@ import {
 } from '@/engine';
 import type { Project } from './schema';
 import { componentById } from '@/catalog/catalog';
-import { wireFor } from '@/catalog/bom';
-import { analyzeRack, type RackAnalysis } from '@/rack/analyze';
-import { AWG_AREA_MM2 } from '@/engine/electrical';
-import { brandPlanningDiagnostics } from '@/catalog/brandPlanning';
 
 export type CheckState = 'pass' | 'warn' | 'fail' | 'pending' | 'unverified';
 
@@ -208,24 +204,7 @@ export function derive(project: Project, enclosure: EnclosureResult | null) {
     ...fit.warnings,
   ];
 
-  // --- Amplifier rack (Sprint 3B). Kept out of `warnings` so it never changes the enclosure export gate.
-  let rack: RackAnalysis | null = null;
-  if (project.rack.enabled) {
-    const cableAwg = mainWire.awg as Awg | null;
-    const catalogWire = cableAwg ? wireFor(cableAwg, e.material) : undefined;
-    rack = analyzeRack(project.rack, {
-      cargoMm: project.vehicle.cargoMm,
-      cargoVerified: project.vehicle.verification === 'user_measured',
-      enclosureMm: [project.enclosure.externalMm.width, project.enclosure.externalMm.height, project.enclosure.externalMm.depth],
-      enclosureFit: fit,
-      mainCableOdMm: catalogWire?.wire?.outsideDiaMm ?? null,
-      mainCableAwgAreaMm2: cableAwg ? AWG_AREA_MM2[cableAwg] : null,
-      partMassKg: Object.fromEntries(project.rack.placements.map((pl) => [pl.id, pl.componentId ? (componentById(pl.componentId)?.weightKg ?? null) : null])),
-    });
-  }
-
   return {
-    rack,
     options,
     wiring,
     wiringKey: keyOf(wiring),
@@ -242,7 +221,6 @@ export function derive(project: Project, enclosure: EnclosureResult | null) {
     fit,
     validations,
     warnings,
-    planningDiagnostics: brandPlanningDiagnostics(project.engineeringTargets, {sourceVolts:system.sourceVolts,mainDropVolts:mainWire.dropVolts,portAreaSqInPerFt3:enclosure?.port?.sqInPerFt3 ?? null}),
   };
 }
 
