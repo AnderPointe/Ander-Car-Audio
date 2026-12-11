@@ -91,7 +91,7 @@ const now = () => new Date().toISOString();
 
 export const useBuildStore = create<BuildStore>()(
   persist(
-    (set) => ({
+    (set, get): BuildStore => ({
       buildId: LOCAL_BUILD_ID,
       project: defaultProject(),
       revision: 0,
@@ -106,8 +106,8 @@ export const useBuildStore = create<BuildStore>()(
           if (!r.ok) return s;
           return { project: r.project, revision: s.revision + 1, lastSavedAt: now() };
         }),
-      setBrandPreferences: (next) => useBuildStore.getState().update(p => ({...p,brandPreferences:next})),
-      setEngineeringTargets: (next) => useBuildStore.getState().update(p => ({...p,engineeringTargets:next})),
+      setBrandPreferences: (next: BrandPreferences): void => get().update(p => ({...p,brandPreferences:next})),
+      setEngineeringTargets: (next: EngineeringTargets): void => get().update(p => ({...p,engineeringTargets:next})),
       replace: (data) => {
         const r = parseProject(data);
         if (!r.ok) {
