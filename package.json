@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "verify": "npm run typecheck && npm test && npm run build",
-    "catalog:export": "tsx scripts/export-catalog.ts"
+    "catalog:export": "tsx scripts/export-catalog.ts",
+    "test:e2e": "python3 tests/browser/run_ci.py"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

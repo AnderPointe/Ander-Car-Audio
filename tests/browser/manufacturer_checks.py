@@ -1,12 +1,13 @@
 """Manufacturer workspace smoke/regression checks. No hosted data writes."""
 import os
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 URL = 'http://localhost:3123/studio/local'
-OUT = os.environ.get('SHOWROOM_DIR', '/tmp/shots')
+OUT = os.environ.get('SHOWROOM_DIR', OUT)
 os.makedirs(OUT, exist_ok=True)
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    browser = launch_chromium(p, args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     ctx = browser.new_context(viewport={'width':1408,'height':1056})
     pg = ctx.new_page()
     errors = []

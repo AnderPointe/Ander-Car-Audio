@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased — Browser CI (proposed)
+- Adds Python Playwright regression workflow, strict legacy result parsing, isolated guest/signed-out builds and desktop/tablet/mobile theme captures. No browser results claimed until Actions finishes.
+
 ## Unreleased — Sprint 3C.3 manufacturer intelligence (draft; verification pending)
 - Adds the 61 owner-curated manufacturer directory, all pending individual audit, across 11 categories; existing 20-SKU evidence unchanged.
 - Adds per-build global/category preferences, shared catalog filtering, separate retained/unresolved choices, manufacturer workspace and advisory planning targets.
