@@ -1,0 +1,4 @@
+{
+  "renderer": "Google Chrome for Testing 153.0.8010.12 (SwiftShader), sandbox capture 2026-12-07",
+  "note": "Pixel baselines are renderer-specific. CI uses Playwright's pinned Chromium (tests/browser/requirements.txt). Replacing these files needs owner review of the baseline/current/diff images that a failing run uploads under visual-review/."
+}

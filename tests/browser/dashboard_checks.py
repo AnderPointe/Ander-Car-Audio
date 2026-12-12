@@ -4,6 +4,7 @@ Run against `next start -p 3123` (guest build). Visual baselines live in tests/b
 run with UPDATE_BASELINES=1 to rewrite them after an intended design change. The WebGL canvas is
 masked in the pixel diff (software rendering is not deterministic).
 """
+import json
 import os
 from io import BytesIO
 from PIL import Image, ImageChops
@@ -56,11 +57,31 @@ def visual(pg, name):
     if not os.path.exists(path):
         ok(f'visual baseline {name} exists', False, path); return
     a = Image.open(path).convert('RGB'); b = Image.open(BytesIO(png)).convert('RGB')
+    renderer = f"{pg.context.browser.browser_type.name} {pg.context.browser.version}"
     if a.size != b.size:
-        ok(f'visual {name} matches baseline', False, f'size {a.size} vs {b.size}'); return
+        review(name, a, b, None)
+        ok(f'visual {name} matches baseline', False, f'size {a.size} vs {b.size}; {renderer_note(renderer)}'); return
     diff = ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v > 24 else 0)
     share = sum(1 for v in diff.getdata() if v) / (a.size[0] * a.size[1])
-    ok(f'visual {name} matches baseline', share <= MAX_DIFF, f'{share:.3%} differs')
+    if share > MAX_DIFF:
+        review(name, a, b, diff)
+    ok(f'visual {name} matches baseline', share <= MAX_DIFF, f'{share:.3%} differs' + ('' if share <= MAX_DIFF else '; ' + renderer_note(renderer)))
+
+def renderer_note(current):
+    """Baselines are only comparable within one renderer; say which one made them."""
+    try:
+        made = json.load(open(os.path.join(BASE, 'manifest.json')))['renderer']
+    except (OSError, ValueError, KeyError):
+        made = 'unknown (no baselines/manifest.json)'
+    return f'baseline renderer: {made}; current renderer: {current}; review images in visual-review/'
+
+def review(name, base, current, diff):
+    """On a mismatch, keep baseline / current / diff side by side for owner review. Baselines are never rewritten here."""
+    folder = os.path.join(OUT, 'visual-review'); os.makedirs(folder, exist_ok=True)
+    base.save(os.path.join(folder, f'{name}-baseline.png')); current.save(os.path.join(folder, f'{name}-current.png'))
+    if diff is not None:
+        red = Image.merge('RGB', (diff, Image.new('L', diff.size, 0), Image.new('L', diff.size, 0)))
+        Image.blend(current, red, 0.6).save(os.path.join(folder, f'{name}-diff.png'))
 
 def num(pg, sel):
     return pg.locator(sel).inner_text().strip()

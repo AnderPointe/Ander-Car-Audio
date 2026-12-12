@@ -86,3 +86,11 @@
 - [x] Staging recovery PR #16, post-merge verify 227/227 and audit 0 (48913340919).
 - [ ] Validate browser-regression workflow, at least 178 legacy checks plus manufacturer/responsive checks, review screenshots and retain existing baselines.
 - [ ] Owner enables browser-regression required check after validation; complete manufacturer, signed-in and hardware acceptance.
+
+## Browser CI acceptance (fix/browser-ci-acceptance, draft PR)
+- [x] Diagnose run 48914164886: sprint2a's intended 404 counted as an error; dashboard visual diffs (tablet = real header regression; light/dark/mobile = renderer)
+- [x] Fix the header regression and the sprint2a console filter; harden run_ci.py (25 runner tests)
+- [ ] Owner: review the CI `visual-review/` images (baseline/current/diff) and authorize replacing the dashboard baselines with CI-rendered ones (mobile also changes on purpose: header is 2 rows instead of 4)
+- [ ] Owner: add `browser-regression` to ruleset 29294875 only after it passes on staging
+- [ ] Upgrade GitHub Actions off Node 20 runtimes. Versions not verified from this session; pin reviewed SHAs.
+- [ ] Hardware FPS (fps_probe.py on a GPU), signed-in cloud sync and cross-account RLS acceptance remain separate gates

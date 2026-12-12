@@ -45,3 +45,6 @@
 - **Planning preferences are not safety overrides.** Keep diagnostics separate from critical engine warnings and export gates.
 
 - Browser scripts that print FAIL can still exit zero; parse their pass/fail and console summaries and require all suites. Guest and signed-out auth builds must be isolated; never use hosted keys in browser CI. A software renderer does not prove hardware FPS.
+- **Pixel baselines belong to one renderer.** Baselines made with the sandbox Chrome drift by about 1.3% on CI's Chromium from text rasterization alone. Record the renderer next to the baselines, and replace them only from CI-rendered images after owner review.
+- **A new nav item can be a layout regression.** Sprint 3C.3's added link wrapped the tablet header and moved every card. The visual check caught it; the merge went ahead anyway because browser CI was not yet required.
+- **An intended error is still an error to a strict runner.** Filter the specific deliberate request by URL rather than loosening the console policy.

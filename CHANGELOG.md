@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: browser CI acceptance fixes (fix/browser-ci-acceptance; draft)
+- Two failures made the PR #17 browser run (48914164886) red:
+  1. `sprint2a` counted its own deliberate 404 (the unknown-build check) as a console error. It now ignores only that document's load error and still asserts the 404 status.
+  2. Dashboard pixel diffs failed:
+     - tablet by 7.8%: a real regression. Sprint 3C.3's Manufacturers link wrapped the header onto a third row. On narrow layouts the section links are now one scrollable row, and tablet matches its baseline again.
+     - light, dark and mobile by 1.2–1.4%: a renderer difference. The baselines came from the sandbox Chrome, and CI renders text slightly differently.
+- Visual failures now write baseline/current/diff images for owner review. Baselines are not rewritten.
+- `run_ci.py` hardened:
+  - per-suite minimums and unique-line counting, with 213 total and 178 legacy enforced;
+  - PNG evidence and baseline validation, and live output streaming;
+  - process-group kill on timeout, with the partial log kept;
+  - a summary HTML report.
+  - 25 runner tests show that each failure condition fails the run.
+- `responsive_checks.py` now also captures 1408×1056, 1920×1080 and 5120×1440 in light and dark (38 checks). The workflow fails if no evidence is uploaded.
+
 ## Unreleased — Browser CI (proposed)
 - Adds Python Playwright regression workflow, strict legacy result parsing, isolated guest/signed-out builds and desktop/tablet/mobile theme captures. No browser results claimed until Actions finishes.
 

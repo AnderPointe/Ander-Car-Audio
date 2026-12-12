@@ -8,7 +8,10 @@ with sync_playwright() as p:
     b=launch_chromium(p, args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     ctx=b.new_context(viewport={'width':1440,'height':950}, accept_downloads=True)
     pg=ctx.new_page()
-    pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:160]}') if m.type=='error' or (m.type=='warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text) else None)
+    # The unknown-build check below requests a 404 on purpose and asserts the status; only that
+    # document's own "Failed to load resource" is expected. Every other console error still counts.
+    expected_404 = lambda m: m.text.startswith('Failed to load resource') and '/studio/someone-else/' in (m.location or {}).get('url', '')
+    pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:160]}') if (m.type=='error' and not expected_404(m)) or (m.type=='warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text) else None)
     pg.on('pageerror', lambda e: issues.append('pageerror: '+str(e)[:200]))
     pg.goto(U+'/', wait_until='networkidle')
     ok('root redirects to vehicle', pg.url.endswith('/studio/local/vehicle'), pg.url)

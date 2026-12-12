@@ -69,6 +69,28 @@ with sync_playwright() as p:
             expect(page.locator("canvas").first).to_be_visible(timeout=20000)
             print("PASS  enclosure dimension persists and canvas mounts")
         context.close()
+    # Screenshot evidence at the remaining required resolutions (reference desktop, Full HD, ultrawide),
+    # both themes, for the dashboard and the manufacturer library.
+    for device, width, height in [("reference", 1408, 1056), ("fhd", 1920, 1080), ("ultrawide", 5120, 1440)]:
+        context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
+        page = context.new_page()
+        watch(page)
+        for surface, selector in [("dashboard", ".dash"), ("manufacturers", ".brand-library")]:
+            page.goto(URL + "/" + surface, wait_until="domcontentloaded")
+            root = page.locator(selector)
+            expect(root).to_be_visible(timeout=20000)
+            if surface == "dashboard":
+                page.wait_for_function("() => !!document.querySelector('[data-garage-viewport]')?.getAttribute('data-camera')", timeout=30000)
+            else:
+                expect(page.get_by_role("article")).to_have_count(61)
+            for theme in ["light", "dark"]:
+                if root.get_attribute("data-theme") != theme:
+                    page.get_by_role("button", name="Switch to " + theme + " theme").click()
+                expect(root).to_have_attribute("data-theme", theme)
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                capture(page, surface, device, theme)
+                print("PASS  " + device + " " + surface + " " + theme + " screenshot and layout")
+        context.close()
     browser.close()
 assert not errors, errors
 print("PASS  no unexpected console or page errors")

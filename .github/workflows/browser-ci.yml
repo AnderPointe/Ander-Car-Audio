@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 45
     env:
       CI: true
+      PYTHONUNBUFFERED: 1
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +49,7 @@ jobs:
           name: browser-evidence-${{ github.sha }}
           path: artifacts/browser/
           retention-days: 14
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Upload Python Playwright HTML report
         if: always()
         uses: actions/upload-artifact@v4
