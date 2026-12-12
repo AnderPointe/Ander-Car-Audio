@@ -94,5 +94,6 @@
 - [x] Mobile/tablet nav reachability: keyboard focus scrolls into view, focus ring, 22 checks (touch/wheel/keyboard/tap, both themes)
 - [ ] Owner: review the CI `visual-review/` images (baseline/current/diff) and authorize replacing the dashboard baselines with CI-rendered ones (mobile also changes on purpose: header is 2 rows instead of 4)
 - [ ] Owner: add `browser-regression` to ruleset 29294875 only after it passes on staging
+- [ ] Diagnose the intermittent sprint3a/3b `page.screenshot` 30 s timeout on CI software rendering (run 48987696476 attempt 1; passed on rerun)
 - [ ] Upgrade GitHub Actions off Node 20 runtimes. Versions not verified from this session; pin reviewed SHAs.
 - [ ] Hardware FPS (fps_probe.py on a GPU), signed-in cloud sync and cross-account RLS acceptance remain separate gates
