@@ -1,6 +1,7 @@
 """Sprint 3B browser checks — amplifier rack designer. Run against `next start -p 3123` (guest build)."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 U = 'http://localhost:3123'
 issues = []; results = []
@@ -9,7 +10,7 @@ def ok(name, cond, extra=''):
     results.append(('PASS' if cond else 'FAIL') + f'  {name} {extra}')
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 950}, accept_downloads=True)
     pg = ctx.new_page()
     pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:200]}') if m.type == 'error' or (m.type == 'warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text and 'GPU stall' not in m.text) else None)
@@ -80,9 +81,9 @@ with sync_playwright() as p:
     pg.wait_for_selector('[data-garage-viewport] canvas', timeout=20000); pg.wait_for_timeout(1500)
     ok('3D garage renders the rack', pg.locator('[data-garage-viewport]').get_attribute('data-rack') == '2')
     pg.get_by_role('button', name='Cargo / Trunk', exact=True).click(); pg.wait_for_timeout(2500)
-    pg.screenshot(path='/tmp/shots/3b-rack-3d.png')
+    pg.screenshot(path=f'{OUT}/3b-rack-3d.png')
     pg.get_by_role('tab', name='Amp Rack').click(); pg.wait_for_timeout(400)
-    pg.screenshot(path='/tmp/shots/3b-rack-designer.png')
+    pg.screenshot(path=f'{OUT}/3b-rack-designer.png')
     ok('no console or page errors', len(issues) == 0, str(issues[:3]))
     b.close()
 

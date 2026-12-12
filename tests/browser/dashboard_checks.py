@@ -8,13 +8,14 @@ import os
 from io import BytesIO
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 U = 'http://localhost:3123'
 BASE = os.path.join(os.path.dirname(__file__), 'baselines')
 UPDATE = os.environ.get('UPDATE_BASELINES') == '1'
 MAX_DIFF = 0.01  # share of pixels allowed to differ (>24/255 on any channel)
 issues = []; results = []
-os.makedirs('/tmp/shots', exist_ok=True)
+os.makedirs(OUT, exist_ok=True)
 
 def ok(name, cond, extra=''):
     results.append(('PASS' if cond else 'FAIL') + f'  {name} {extra}')
@@ -28,7 +29,7 @@ def open_dash(pg):
     pg.wait_for_selector('[data-testid=dash-grid]')
     pg.wait_for_timeout(1500)
 
-SHOWROOM_DIR = os.environ.get('SHOWROOM_DIR', '/tmp/shots')
+SHOWROOM_DIR = os.environ.get('SHOWROOM_DIR', OUT)
 
 def showroom(pg, name):
     """Unmasked capture of the whole page plus the vehicle card, kept for visual review of the 3D showroom."""
@@ -47,11 +48,13 @@ def visual(pg, name):
     showroom(pg, name)
     mask = [pg.locator('[data-garage-viewport]')]
     png = pg.screenshot(mask=mask, mask_color='#ff00ff', animations='disabled')
-    Image.open(BytesIO(png)).save(f'/tmp/shots/dash-{name}.png')
+    Image.open(BytesIO(png)).save(f'{OUT}/dash-{name}.png')
     path = os.path.join(BASE, f'dashboard-{name}.png')
-    if UPDATE or not os.path.exists(path):
+    if UPDATE:
         os.makedirs(BASE, exist_ok=True); open(path, 'wb').write(png)
         ok(f'visual baseline {name} written', True); return
+    if not os.path.exists(path):
+        ok(f'visual baseline {name} exists', False, path); return
     a = Image.open(path).convert('RGB'); b = Image.open(BytesIO(png)).convert('RGB')
     if a.size != b.size:
         ok(f'visual {name} matches baseline', False, f'size {a.size} vs {b.size}'); return
@@ -63,7 +66,7 @@ def num(pg, sel):
     return pg.locator(sel).inner_text().strip()
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
 
     # Reference composition (1408×1056) — data, controls, theme.
     ctx = b.new_context(viewport={'width': 1408, 'height': 1056})

@@ -6,6 +6,7 @@ Requests to the Supabase host are allowed to fail here (sandbox egress).
 """
 import re
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 U = 'http://localhost:3123'
 UUID = '3f2c4a1e-8b7d-4c6e-9a0b-1c2d3e4f5a6b'
@@ -15,7 +16,7 @@ def ok(name, cond, extra=''):
     results.append(('PASS' if cond else 'FAIL') + f'  {name} {extra}')
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 950})
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: page_errors.append(str(e)[:200]))

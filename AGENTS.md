@@ -44,9 +44,9 @@ Keep `tasks/todo.md`, `tasks/lessons.md` and `CHANGELOG.md` current.
 
 ## Critical release recovery status
 
-- The production branch is frozen. Do not merge, deploy, tag, or otherwise promote to production without explicit owner approval.
-- PR #15 restores the production baseline and remains draft. Its audit checkpoint is `af0c6f4a957b76fb513d4eadbc0ee7a19ec90e70`; dependency remediation is the separate commit `671b364`.
-- PR #16 contains the corrected manufacturer implementation and remains draft until owner approval. It must pass against the repaired staging merge result before merge.
-- Branch protection configuration could not be changed because the authenticated GitHub integration returned `403 Resource not accessible by integration` for both `main` and `staging`.
-- Required manual branch settings: pull requests, at least one independent approval, dismiss stale approvals, successful `verify` check, up-to-date branches, conversation resolution, administrator restrictions, no unauthorized bypass, force-push blocking, and deletion blocking. Playwright's actual check name may be added only after it exists and passes.
-- Do not apply hosted Supabase migrations. Mocked cloud tests do not replace authenticated staging and cross-account acceptance.
+- Production remains frozen on deployed `77591d8`; main is `4b60928`, with main recovery security review outstanding.
+- PR #16 merged into staging at `6370dd0`; post-merge CI run 48913340919 passed 227 tests and reported zero npm audit findings.
+- Active ruleset 29294875 protects main and staging with zero approvals, no bypass actors, required PRs and strict verify check. Agents still require explicit owner authorization to merge.
+- Run `npm run test:e2e` in a clean checkout after installing tests/browser/requirements.txt and Playwright Chromium. Guest and signed-out local-only builds run separately. Browser check is not a required ruleset check until it is validated and the owner updates the ruleset.
+- Never update visual baselines automatically. SwiftShader results are not hardware FPS acceptance.
+- Do not apply hosted Supabase migrations. Signed-out local fixtures and mocked cloud tests do not replace authenticated staging and cross-account acceptance.

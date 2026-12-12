@@ -1,6 +1,7 @@
 """Sprint 3A browser checks — 3D Garage. Run against `next start -p 3123`."""
 import json
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 U = 'http://localhost:3123'
 issues = []; results = []
@@ -13,7 +14,7 @@ def watch(pg):
     pg.on('pageerror', lambda e: issues.append('pageerror: ' + str(e)[:200]))
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 950})
     pg = ctx.new_page(); watch(pg)
     vp = lambda: pg.locator('[data-garage-viewport]')
@@ -32,7 +33,7 @@ with sync_playwright() as p:
     ok('hero card badged Class Shell (Estimated)', pg.locator('[data-preset-card="ford-expedition-max-2018"]').inner_text().lower().find('class shell (estimated)') >= 0)
     ok('unmeasured cargo → amber/estimated clearance', vp().get_attribute('data-clearance') == 'estimated')
     ok('estimated-geometry disclaimer visible', pg.get_by_text('nothing here is verified fitment or CNC-ready', exact=False).is_visible())
-    pg.screenshot(path='/tmp/shots/3a-exterior.png')
+    pg.screenshot(path=f'{OUT}/3a-exterior.png')
 
     # --- Camera zones ---
     expected = {
@@ -50,7 +51,7 @@ with sync_playwright() as p:
         ok(f'zone {zid}: state + panels', zone_state().get_attribute('data-zone') == zid and json.loads(zone_state().get_attribute('data-panels')) == panels, zone_state().get_attribute('data-panels'))
         c = cam(); ok(f'zone {zid}: camera moved', c.get('zone') == zid and c.get('p') != prev, str(c))
         prev = c.get('p')
-        if zid != 'exterior': pg.screenshot(path=f'/tmp/shots/3a-{zid}.png')
+        if zid != 'exterior': pg.screenshot(path=f'{OUT}/3a-{zid}.png')
     pg.get_by_role('button', name='Cabin / Doors', exact=True).click(); pg.wait_for_timeout(300)
     pg.get_by_role('button', name='Hood closed').click()
     ok('manual panel toggle keeps zone', zone_state().get_attribute('data-zone') == 'cabin' and json.loads(zone_state().get_attribute('data-panels'))['hood'] is True)
@@ -87,7 +88,7 @@ with sync_playwright() as p:
     after = vp().get_attribute('data-enclosure')
     ok('enclosure edit reflected in garage', before != after and after.startswith('1524x'), f'{before} → {after}')
     ok('oversized box → red/clip', vp().get_attribute('data-clearance') == 'clip', vp().get_attribute('data-clearance'))
-    pg.screenshot(path='/tmp/shots/3a-clip.png')
+    pg.screenshot(path=f'{OUT}/3a-clip.png')
     pg.get_by_role('link', name='Enclosure & CAD').click(); pg.wait_for_url('**/enclosure'); pg.fill('#ctl-box-width', '36'); pg.wait_for_timeout(500)
     pg.get_by_role('link', name='3D Garage').click(); pg.wait_for_url('**/garage'); pg.wait_for_selector('[data-garage-viewport] canvas'); pg.wait_for_timeout(1200)
 
@@ -95,7 +96,7 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='Showroom').click()
     for preset in ['midnight_street', 'clean_studio', 'audio_shop']:
         pg.select_option('#ctl-garage-lighting', preset); pg.wait_for_timeout(700)
-        pg.screenshot(path=f'/tmp/shots/3a-light-{preset}.png')
+        pg.screenshot(path=f'{OUT}/3a-light-{preset}.png')
     pg.select_option('#ctl-garage-finish', 'acrylic_window'); pg.wait_for_timeout(300)
     rev_before = pg.evaluate("JSON.parse(localStorage.getItem('anderaudio:project:v1')).state.revision")
     pg.check('#ctl-garage-demo'); pg.wait_for_timeout(800)
@@ -114,7 +115,7 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='Switch vehicle').click(); pg.wait_for_timeout(1200)
     ok('confirmed switch → truck, cargo reset to estimated', vp().get_attribute('data-preset') == 'class-crew-cab-truck' and vp().get_attribute('data-clearance') == 'estimated')
     pg.get_by_role('button', name='Cargo / Trunk', exact=True).click(); pg.wait_for_timeout(1600)
-    pg.screenshot(path='/tmp/shots/3a-truck-cargo.png')
+    pg.screenshot(path=f'{OUT}/3a-truck-cargo.png')
     pg.locator('[data-preset-card="ford-expedition-max-2018"]').click(); pg.wait_for_timeout(600)
 
     # --- Other routes don't load three.js; nothing broke ---
@@ -124,11 +125,11 @@ with sync_playwright() as p:
     t = b.new_page(viewport={'width': 820, 'height': 1180}); watch(t)
     t.goto(U + '/studio/local/garage', wait_until='networkidle'); t.wait_for_selector('[data-garage-viewport] canvas'); t.wait_for_timeout(1500)
     ok('tablet garage no horizontal overflow', t.evaluate('document.documentElement.scrollWidth - window.innerWidth') <= 0)
-    t.screenshot(path='/tmp/shots/3a-tablet.png')
+    t.screenshot(path=f'{OUT}/3a-tablet.png')
     t.close()
 
     # --- WebGL unavailable → fallback card, no crash ---
-    b2 = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'])
+    b2 = launch_chromium(p, args=['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'])
     f = b2.new_page(); errs = []
     f.on('pageerror', lambda e: errs.append(str(e)[:200]))
     f.goto(U + '/studio/local/garage', wait_until='networkidle'); f.wait_for_timeout(1200)

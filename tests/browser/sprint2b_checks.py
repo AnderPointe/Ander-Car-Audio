@@ -1,8 +1,9 @@
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 U='http://localhost:3123'; res=[]; errs=[]
 ok=lambda n,c,x='': res.append(('PASS' if c else 'FAIL')+f'  {n} {x}')
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    b=launch_chromium(p, args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     ctx=b.new_context(viewport={'width':1440,'height':950}); pg=ctx.new_page()
     pg.on('console', lambda m: errs.append(m.text[:160]) if m.type=='error' else None)
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
@@ -44,9 +45,9 @@ with sync_playwright() as p:
     pg.select_option('#ctl-ground-awg', 'match')
     pg.get_by_role('link', name='Enclosure & CAD').click(); pg.wait_for_url('**/enclosure'); pg.wait_for_selector('canvas'); pg.wait_for_timeout(1500)
     ok('dimensional proxies rendered and labelled', pg.get_by_text('dimensional prox').is_visible())
-    pg.screenshot(path='/tmp/shots/2b-enclosure.png')
+    pg.screenshot(path=f'{OUT}/2b-enclosure.png')
     pg.get_by_role('link', name='Electrical & Big 3').click(); pg.wait_for_url('**/electrical'); pg.wait_for_timeout(600)
-    pg.screenshot(path='/tmp/shots/2b-electrical.png', full_page=True)
+    pg.screenshot(path=f'{OUT}/2b-electrical.png', full_page=True)
     pg.reload(wait_until='networkidle'); pg.wait_for_selector('#ctl-alt-catalog')
     ok('catalog selections persist across reload', pg.input_value('#ctl-alt-catalog')=='brandx-ford-370')
     b.close()
