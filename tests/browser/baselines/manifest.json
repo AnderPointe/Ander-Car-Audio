@@ -1,4 +1,12 @@
 {
   "renderer": "Google Chrome for Testing 153.0.8010.12 (SwiftShader), sandbox capture 2026-12-07",
-  "note": "Pixel baselines are renderer-specific. CI uses Playwright's pinned Chromium (tests/browser/requirements.txt). Replacing these files needs owner review of the baseline/current/diff images that a failing run uploads under visual-review/."
+  "note": "Pixel baselines are renderer-specific. CI uses Playwright's pinned Chromium (tests/browser/requirements.txt). Replacing these files needs owner review of the baseline/current/diff images that a failing run uploads under visual-review/.",
+  "captured_environment": "Sandbox system Chrome, default context (no fixed clock/locale/time zone); predates the deterministic visual environment",
+  "required_environment": {
+    "browser": "Playwright Chromium pinned by tests/browser/requirements.txt (playwright==1.66.0 -> Chromium 160.0.8195.19 in CI)",
+    "context": "browser_support.VISUAL_ENV (device_scale_factor 1, locale en-US, time zone America/Chicago)",
+    "clock": "browser_support.FIXED_TIME 2026-12-07T18:00:00Z (Date only)",
+    "fonts": "bundled @fontsource-variable (Outfit, Inter, JetBrains Mono)",
+    "mask": "3D viewport masked #ff00ff; animations disabled"
+  }
 }

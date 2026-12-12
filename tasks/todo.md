@@ -90,6 +90,8 @@
 ## Browser CI acceptance (fix/browser-ci-acceptance, draft PR)
 - [x] Diagnose run 48914164886: sprint2a's intended 404 counted as an error; dashboard visual diffs (tablet = real header regression; light/dark/mobile = renderer)
 - [x] Fix the header regression and the sprint2a console filter; harden run_ci.py (25 runner tests)
+- [x] Exact-URL 404 allowance (+7 tests, negative control); deterministic visual environment; review-image hashes in report.json
+- [x] Mobile/tablet nav reachability: keyboard focus scrolls into view, focus ring, 22 checks (touch/wheel/keyboard/tap, both themes)
 - [ ] Owner: review the CI `visual-review/` images (baseline/current/diff) and authorize replacing the dashboard baselines with CI-rendered ones (mobile also changes on purpose: header is 2 rows instead of 4)
 - [ ] Owner: add `browser-regression` to ruleset 29294875 only after it passes on staging
 - [ ] Upgrade GitHub Actions off Node 20 runtimes. Versions not verified from this session; pin reviewed SHAs.

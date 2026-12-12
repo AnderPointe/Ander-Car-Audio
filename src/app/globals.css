@@ -101,6 +101,8 @@ input, select { color-scheme: dark; }
   background: var(--dash-inner); padding: 0.45em 0.95em; font-size: 0.6875em; color: var(--dash-ink);
 }
 .dash-pill:focus-visible, .dash-btn:focus-visible { outline: 2px solid var(--dash-orange); outline-offset: 2px; }
+/* Header section links scroll horizontally on narrow layouts; keyboard focus must stay visible there. */
+.dash header a:focus-visible { outline: 2px solid var(--dash-orange); outline-offset: -2px; border-radius: 9999px; }
 .dash-btn { display: grid; place-items: center; border-radius: 999px; background: var(--dash-inner); color: var(--dash-ink); }
 
 /* Manufacturer workspace shares dashboard surfaces but uses normal rem scale. */

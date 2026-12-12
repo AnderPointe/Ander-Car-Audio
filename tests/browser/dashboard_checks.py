@@ -9,7 +9,7 @@ import os
 from io import BytesIO
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
-from browser_support import launch_chromium, OUT
+from browser_support import launch_chromium, OUT, visual_context, VISUAL_ENV, FIXED_TIME
 
 U = 'http://localhost:3123'
 BASE = os.path.join(os.path.dirname(__file__), 'baselines')
@@ -19,16 +19,22 @@ issues = []; results = []
 os.makedirs(OUT, exist_ok=True)
 
 def ok(name, cond, extra=''):
-    results.append(('PASS' if cond else 'FAIL') + f'  {name} {extra}')
+    line = ('PASS' if cond else 'FAIL') + f'  {name} {extra}'
+    results.append(line); print(line, flush=True)
 
 def watch(pg):
     pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:200]}') if m.type == 'error' else None)
     pg.on('pageerror', lambda e: issues.append('pageerror: ' + str(e)[:200]))
 
+def ready(pg):
+    """Wait for fonts and for the showroom camera to publish its first pose (canvas mounted and rendering)."""
+    pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=20000)
+    pg.wait_for_function("() => !!document.querySelector('[data-garage-viewport]')?.getAttribute('data-camera')", timeout=30000)
+
 def open_dash(pg):
     pg.goto(U + '/studio/local/dashboard', wait_until='networkidle')
     pg.wait_for_selector('[data-testid=dash-grid]')
-    pg.wait_for_timeout(1500)
+    ready(pg)
 
 SHOWROOM_DIR = os.environ.get('SHOWROOM_DIR', OUT)
 
@@ -90,12 +96,12 @@ with sync_playwright() as p:
     b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
 
     # Reference composition (1408×1056) — data, controls, theme.
-    ctx = b.new_context(viewport={'width': 1408, 'height': 1056})
+    ctx = visual_context(b, viewport={'width': 1408, 'height': 1056})
     pg = ctx.new_page(); watch(pg)
     pg.goto(U + '/studio/local/vehicle', wait_until='networkidle')
     ok('sidebar links to the dashboard', pg.locator('a[data-dashboard-link]').count() == 1)
     pg.locator('a[data-dashboard-link]').click(); pg.wait_for_url('**/dashboard')
-    pg.wait_for_selector('[data-testid=dash-grid]'); pg.wait_for_timeout(1500)
+    pg.wait_for_selector('[data-testid=dash-grid]'); ready(pg)
     ok('dashboard renders without the studio sidebar', pg.locator('aside[aria-label="Studio navigation"]').count() == 0)
     ok('wide layout at 1408×1056', pg.locator('.dash').get_attribute('data-layout') == 'wide')
     for t in ['Saved Builds', 'Engineering Warnings', 'Outstanding Requirements', 'Battery Reserve', 'Total RMS', 'Component & Install Cost', 'Last Saved', 'Next Milestone', 'Placement & Wiring']:
@@ -128,7 +134,7 @@ with sync_playwright() as p:
     ok('no simulated/live telemetry wording', not any(w in pg.locator('main').inner_text().lower() for w in ['live', 'real-time', 'telemetry']))
 
     # Vehicle picker (Year/Make/Model/Trim + class shells) opens inside the card.
-    pg.locator('button[aria-haspopup="dialog"]').first.click(); pg.wait_for_timeout(300)
+    pg.locator('button[aria-haspopup="dialog"]').first.click(); pg.get_by_role('dialog', name='Choose vehicle').wait_for()
     dlg = pg.get_by_role('dialog', name='Choose vehicle'); box = dlg.bounding_box() or {'width': 9999, 'x': -1}
     ok('vehicle picker opens at card scale', dlg.is_visible() and box['width'] < 600 and box['x'] >= 0, str(box))
     ok('picker offers class shells', pg.locator('[data-preset-card]').count() > 0)
@@ -138,7 +144,7 @@ with sync_playwright() as p:
     # Showroom controls.
     ok('zoom buttons', pg.get_by_role('button', name='Zoom in').is_visible() and pg.get_by_role('button', name='Zoom out').is_visible())
     ok('rotate buttons', pg.get_by_role('button', name='Rotate left').is_visible() and pg.get_by_role('button', name='Rotate right').is_visible())
-    pg.locator('#dash-zones button[data-zone="cargo"]').click(); pg.wait_for_timeout(400)
+    pg.locator('#dash-zones button[data-zone="cargo"]').click(); pg.wait_for_selector('#dash-zones button[data-zone="cargo"][aria-pressed=true]')
     ok('zone pill selects cargo view', pg.locator('#dash-zones button[data-zone="cargo"]').get_attribute('aria-pressed') == 'true')
     pg.locator('#dash-zones button[data-zone="exterior"]').click(); pg.wait_for_timeout(400)
 
@@ -152,17 +158,17 @@ with sync_playwright() as p:
     ok('keyboard reaches the theme toggle and zone pills', any('theme' in s.lower() for s in seen) and any(s == 'Cargo' for s in seen), str(sorted(seen)[:12]))
 
     visual(pg, 'light-1408')
-    pg.get_by_role('button', name='Switch to dark theme').click(); pg.wait_for_timeout(500)
+    pg.get_by_role('button', name='Switch to dark theme').click(); pg.wait_for_selector('.dash[data-theme=dark]')
     ok('dark theme applied', pg.locator('.dash').get_attribute('data-theme') == 'dark')
-    pg.reload(wait_until='networkidle'); pg.wait_for_selector('[data-testid=dash-grid]'); pg.wait_for_timeout(800)
+    pg.reload(wait_until='networkidle'); pg.wait_for_selector('[data-testid=dash-grid]'); ready(pg)
     ok('theme choice persists', pg.locator('.dash').get_attribute('data-theme') == 'dark')
     visual(pg, 'dark-1408')
-    pg.get_by_role('button', name='Switch to light theme').click(); pg.wait_for_timeout(300)
+    pg.get_by_role('button', name='Switch to light theme').click(); pg.wait_for_selector('.dash[data-theme=light]')
     ctx.close()
 
     # Viewports.
     for w, h, name, layout in [(1920, 1080, 'fhd', 'wide'), (5120, 1440, 'ultrawide', 'wide'), (820, 1180, 'tablet', 'stack'), (390, 844, 'mobile', 'stack')]:
-        c = b.new_context(viewport={'width': w, 'height': h}); v = c.new_page(); watch(v)
+        c = visual_context(b, viewport={'width': w, 'height': h}); v = c.new_page(); watch(v)
         open_dash(v)
         ok(f'{name} layout is {layout}', v.locator('.dash').get_attribute('data-layout') == layout)
         ok(f'{name} no horizontal overflow', v.evaluate('document.documentElement.scrollWidth - window.innerWidth') <= 0)
@@ -174,7 +180,51 @@ with sync_playwright() as p:
         visual(v, name)
         c.close()
 
+    # Narrow layouts: section links scroll horizontally. Every link, including Manufacturers, must be
+    # reachable by touch scrolling, keyboard and tap, with visible focus, in both themes.
+    for w, h, name in [(390, 844, 'mobile'), (820, 1180, 'tablet')]:
+        for theme in ['light', 'dark']:
+            c = visual_context(b, viewport={'width': w, 'height': h}, has_touch=True, is_mobile=(w < 500)); v = c.new_page(); watch(v)
+            open_dash(v)
+            if theme == 'dark':
+                v.get_by_role('button', name='Switch to dark theme').click()
+            tag = f'{name} {theme} nav:'
+            nav = v.locator('nav[aria-label="Studio sections"]'); man = nav.get_by_role('link', name='Manufacturers')
+            inside = lambda: v.evaluate("([n, l]) => { const a = n.getBoundingClientRect(), b = l.getBoundingClientRect(); return b.left >= a.left - 1 && b.right <= a.right + 1 && b.width > 0; }", [nav.element_handle(), man.element_handle()])
+            ok(f'{tag} no page-level horizontal overflow', v.evaluate('document.documentElement.scrollWidth <= window.innerWidth'))
+            # Touch: a real touch scroll gesture on the link row.
+            box = nav.bounding_box(); start = v.evaluate('(n) => n.scrollLeft', nav.element_handle())
+            overflowing = v.evaluate('(n) => n.scrollWidth > n.clientWidth + 1', nav.element_handle())
+            if overflowing:
+                # Finger drag right-to-left on the link row (CDP touch events, the same path as a real touchscreen).
+                cdp = c.new_cdp_session(v); y = box['y'] + box['height'] / 2; x0 = box['x'] + box['width'] * 0.85
+                cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': x0, 'y': y}]})
+                for i in range(1, 21):
+                    cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': x0 - i * 18, 'y': y}]})
+                cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+                v.wait_for_function('(n) => n.scrollLeft > 0', arg=nav.element_handle(), timeout=5000)
+                ok(f'{tag} touch drag scrolls the link row', v.evaluate('(n) => n.scrollLeft', nav.element_handle()) > start)
+                v.evaluate('(n) => { n.scrollLeft = 0; }', nav.element_handle())
+                v.mouse.move(box['x'] + box['width'] / 2, y); v.mouse.wheel(1000, 0)
+                v.wait_for_function('(n) => n.scrollLeft > 0', arg=nav.element_handle(), timeout=5000)
+            ok(f'{tag} horizontal scrolling reveals Manufacturers', inside(), 'row overflows' if overflowing else 'row fits without scrolling')
+            # Keyboard: Tab from the first link to Manufacturers; the row scrolls it into view with a visible ring.
+            v.evaluate('(n) => { n.scrollLeft = 0; }', nav.element_handle())
+            v.locator('header a').first.focus()
+            for _ in range(15):
+                if v.evaluate("() => document.activeElement?.textContent?.trim() === 'Manufacturers'"):
+                    break
+                v.keyboard.press('Tab')
+            focused = v.evaluate("() => document.activeElement?.textContent?.trim() === 'Manufacturers'")
+            ok(f'{tag} keyboard reaches Manufacturers in view', focused and inside())
+            ring = v.evaluate("() => { const s = getComputedStyle(document.activeElement); return document.activeElement.matches(':focus-visible') && s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }")
+            ok(f'{tag} focus ring visible', ring)
+            # Tap navigates.
+            man.tap(); v.wait_for_url('**/manufacturers', timeout=15000)
+            ok(f'{tag} tap opens Manufacturers', v.locator('.brand-library').is_visible())
+            c.close()
+
     ok('no console or page errors', len(issues) == 0, str(issues[:3]))
     b.close()
 
-print('\n'.join(results)); print('CONSOLE ISSUES:', len(issues)); [print('  ', i) for i in issues[:10]]
+print('CONSOLE ISSUES:', len(issues)); [print('  ', i) for i in issues[:10]]

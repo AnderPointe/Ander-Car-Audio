@@ -13,6 +13,15 @@
   - process-group kill on timeout, with the partial log kept;
   - a summary HTML report.
   - 25 runner tests show that each failure condition fails the run.
+- Review follow-ups:
+  - The expected 404 is now allowed only for an exact URL, once, after its 404 response is observed (`browser_support.ExpectedErrors`). Covered by 7 unit tests plus a live negative control in sprint2a.
+  - Screenshots run in a fixed environment (`VISUAL_ENV`, fixed Date clock, en-US, America/Chicago, scale 1). They wait for fonts and the first camera pose instead of fixed delays.
+  - Each review image's SHA-256, the renderer and the commit are recorded in `report.json`.
+- Mobile/tablet header navigation:
+  - Keyboard focus now scrolls a partly hidden link fully into view. Before this, Manufacturers stayed off-screen on mobile.
+  - Header links have a visible focus ring.
+  - 22 new checks cover touch drag, wheel scrolling, keyboard reach, focus visibility, tap navigation and page overflow at 390 and 820 px in both themes. The dashboard suite now has 80 checks.
+- `CLAUDE.md` and `docs/release/engineering-status.md` added.
 - `responsive_checks.py` now also captures 1408×1056, 1920×1080 and 5120×1440 in light and dark (38 checks). The workflow fails if no evidence is uploaded.
 
 ## Unreleased — Browser CI (proposed)

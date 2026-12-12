@@ -5,6 +5,7 @@ is missing, lacks its result summary, times out, or falls below its required che
 if the Next.js build or server fails; if required screenshot evidence or visual baselines
 are missing or invalid; or if UPDATE_BASELINES is set.
 """
+import hashlib
 import html
 import json
 import os
@@ -27,8 +28,8 @@ LEGACY = ["sprint2a_checks.py", "sprint2b_checks.py", "sprint3a_checks.py",
 GUEST = LEGACY + ["manufacturer_checks.py", "responsive_checks.py"]
 AUTH = ["auth_checks.py"]
 # Minimum distinct passing checks per suite (the counts each suite asserts today).
-MINIMUM = {"sprint2a_checks.py": 26, "sprint2b_checks.py": 16, "sprint3a_checks.py": 33,
-           "sprint3b_checks.py": 21, "sprint3c_checks.py": 22, "dashboard_checks.py": 58,
+MINIMUM = {"sprint2a_checks.py": 27, "sprint2b_checks.py": 16, "sprint3a_checks.py": 33,
+           "sprint3b_checks.py": 21, "sprint3c_checks.py": 22, "dashboard_checks.py": 80,
            "manufacturer_checks.py": 9, "responsive_checks.py": 38, "auth_checks.py": 15}
 MIN_LEGACY = 178   # legacy suites + auth
 MIN_TOTAL = 213    # every suite
@@ -182,11 +183,35 @@ def summarize(results, errors, evidence_errors):
     if total < MIN_TOTAL:
         problems.append(f"total checks {total} < {MIN_TOTAL}")
     problems += [f"{r['suite']}: {'; '.join(r['reasons'])}" for r in results if r["status"] != "passed"]
-    return dict(status="failed" if problems else "passed", problems=problems, legacy_passed=legacy,
+    return dict(status="failed" if problems else "passed", problems=problems, commit=commit_sha(),
+                visual_review=visual_review(), legacy_passed=legacy,
                 legacy_minimum=MIN_LEGACY, total_passed=total, total_minimum=MIN_TOTAL,
                 missing_suites=missing, results=results,
                 signed_in_acceptance="NOT RUN — separately authorized staging test",
                 hardware_fps_acceptance="NOT RUN — software renderer; use tests/browser/fps_probe.py on a GPU")
+
+
+def commit_sha():
+    if os.environ.get("GITHUB_SHA"):
+        return os.environ["GITHUB_SHA"]
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def visual_review():
+    """Hashes and renderer for every baseline/current/diff image a failing visual check produced,
+    so the owner can tie a reviewed image to the exact file before approving a baseline change."""
+    folder = ART / "screenshots" / "dashboard_checks" / "visual-review"
+    log = ART / "logs" / "dashboard_checks.py.log"
+    renderer = None
+    if log.is_file():
+        m = re.search(r"current renderer: ([^;]+);", log.read_text(encoding="utf-8", errors="replace"))
+        renderer = m.group(1).strip() if m else None
+    files = sorted(folder.glob("*.png")) if folder.is_dir() else []
+    return dict(renderer=renderer, files=[dict(file=f.name, size=png_size(f), bytes=f.stat().st_size,
+                                               sha256=hashlib.sha256(f.read_bytes()).hexdigest()) for f in files])
 
 
 def write_report(report):
