@@ -167,3 +167,34 @@ describe('database vehicle records', () => {
     expect(selectVehicle(q, 'class-full-size-suv').vehicle.vehicleId).toBeNull();
   });
 });
+
+describe('manufacturer preferences use canonical cloud and local persistence', () => {
+  it('saves validated brand preferences and planning targets through the revision RPC', async () => {
+    const { sb, calls } = fakeClient({ data: [{ id: ID, revision: 8, updated_at: 'now' }], error: null });
+    const project = defaultProject();
+    project.brandPreferences = { mode: 'exclusive', preferredBrandIds: ['sundown-audio','retired-brand'], categoryPreferences: { battery: [] } };
+    project.engineeringTargets.maxVoltageDropPct = 5;
+    expect((await saveBuild(sb, ID, project, 7)).ok).toBe(true);
+    expect(calls.rpc).toMatchObject({p_base_revision:7,p_project:{brandPreferences:project.brandPreferences,engineeringTargets:project.engineeringTargets}});
+    expect(await saveBuild(sb,ID,{...project,brandPreferences:{...project.brandPreferences,preferredBrandIds:['__custom_unlisted__']}},8)).toMatchObject({ok:false,conflict:false});
+  });
+  it('uses revision-tracked mutations without replacing selected parts or leaking cloud preferences to local storage', async () => {
+    const store=useBuildStore.getState;
+    store().enterLocal();store().reset();
+    const before=store().revision, parts=store().project.components;
+    store().setBrandPreferences({mode:'preferred',preferredBrandIds:['sundown-audio'],categoryPreferences:{}});
+    expect(store().revision).toBe(before+1);
+    expect(store().project.components).toEqual(parts);
+    store().setEngineeringTargets({...store().project.engineeringTargets,maxVoltageDropPct:4});
+    expect(store().revision).toBe(before+2);
+    const storage=useBuildStore.persist.getOptions().storage!;
+    const saved=JSON.stringify(await storage.getItem(LOCAL_STORAGE_KEY));
+    store().loadExternal(ID,defaultProject());
+    store().setBrandPreferences({mode:'exclusive',preferredBrandIds:['taramps'],categoryPreferences:{}});
+    expect(JSON.stringify(await storage.getItem(LOCAL_STORAGE_KEY))).toBe(saved);
+    store().enterLocal();
+    expect(store().project.brandPreferences.preferredBrandIds).toEqual(['sundown-audio']);
+    expect(store().project.engineeringTargets.maxVoltageDropPct).toBe(4);
+    store().reset();
+  });
+});
