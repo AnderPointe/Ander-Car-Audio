@@ -206,7 +206,8 @@ with sync_playwright() as p:
                 ok(f'{tag} touch drag scrolls the link row', v.evaluate('(n) => n.scrollLeft', nav.element_handle()) > start)
                 v.evaluate('(n) => { n.scrollLeft = 0; }', nav.element_handle())
                 v.mouse.move(box['x'] + box['width'] / 2, y); v.mouse.wheel(1000, 0)
-                v.wait_for_function('(n) => n.scrollLeft > 0', arg=nav.element_handle(), timeout=5000)
+                # Wheel scrolling is animated in newer Chromium: wait until the row reaches its end.
+                v.wait_for_function('(n) => n.scrollLeft >= n.scrollWidth - n.clientWidth - 1', arg=nav.element_handle(), timeout=8000)
             ok(f'{tag} horizontal scrolling reveals Manufacturers', inside(), 'row overflows' if overflowing else 'row fits without scrolling')
             # Keyboard: Tab from the first link to Manufacturers; the row scrolls it into view with a visible ring.
             v.evaluate('(n) => { n.scrollLeft = 0; }', nav.element_handle())
