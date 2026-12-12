@@ -1,10 +1,11 @@
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 U='http://localhost:3123'
 issues=[]; results=[]
 def ok(name, cond, extra=''):
     results.append(('PASS' if cond else 'FAIL')+f'  {name} {extra}')
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    b=launch_chromium(p, args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     ctx=b.new_context(viewport={'width':1440,'height':950}, accept_downloads=True)
     pg=ctx.new_page()
     pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:160]}') if m.type=='error' or (m.type=='warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text) else None)
@@ -17,7 +18,7 @@ with sync_playwright() as p:
     ok('HUD height 64px', round(hud().bounding_box()['height'])==64, str(hud().bounding_box()['height']))
     font=pg.evaluate("getComputedStyle(document.body).fontFamily"); ok('Inter loaded', 'Inter' in font, font)
     ok('bg #080B0F', pg.evaluate("getComputedStyle(document.body).backgroundColor")=='rgb(8, 11, 15)')
-    pg.screenshot(path='/tmp/shots/2a-vehicle.png')
+    pg.screenshot(path=f'{OUT}/2a-vehicle.png')
 
     # Cross-tab: edit enclosure width → HUD changes, persists across sections
     pg.get_by_role('link', name='Enclosure & CAD').click(); pg.wait_for_url('**/enclosure'); pg.wait_for_selector('canvas')
@@ -52,7 +53,7 @@ with sync_playwright() as p:
     item=pg.get_by_role('menuitem').filter(has_text='minimum').first
     item.click(); pg.wait_for_url('**/enclosure'); pg.wait_for_timeout(1200)
     ok('warning navigates and focuses control', pg.evaluate('document.activeElement && document.activeElement.id')=='ctl-sub-wiring', str(pg.evaluate('document.activeElement && document.activeElement.id')))
-    pg.screenshot(path='/tmp/shots/2a-enclosure.png')
+    pg.screenshot(path=f'{OUT}/2a-enclosure.png')
     pg.select_option('#ctl-sub-wiring', 'series|parallel')
 
     # Scheduled module + 404 + collapse + reload persistence
@@ -69,12 +70,12 @@ with sync_playwright() as p:
     pg.goto(U+'/studio/local/enclosure', wait_until='networkidle'); pg.wait_for_selector('#ctl-box-width')
     ok('build persists across reload', pg.input_value('#ctl-box-width')=='40')
     pg.goto(U+'/studio/local/electrical', wait_until='networkidle'); pg.wait_for_selector('.react-flow__node'); pg.wait_for_timeout(600)
-    pg.screenshot(path='/tmp/shots/2a-electrical.png')
+    pg.screenshot(path=f'{OUT}/2a-electrical.png')
 
     m=b.new_page(viewport={'width':390,'height':844})
     for sec in ['vehicle','enclosure','electrical']:
         m.goto(U+'/studio/local/'+sec, wait_until='networkidle'); m.wait_for_timeout(700)
         ok(f'mobile {sec} no overflow', m.evaluate('document.documentElement.scrollWidth - window.innerWidth')<=0)
-    m.screenshot(path='/tmp/shots/2a-mobile.png')
+    m.screenshot(path=f'{OUT}/2a-mobile.png')
     b.close()
 print('\n'.join(results)); print('CONSOLE ISSUES:', len(issues)); [print('  ',i) for i in issues[:10]]

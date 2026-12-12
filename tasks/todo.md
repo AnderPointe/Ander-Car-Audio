@@ -81,3 +81,8 @@
 - [ ] Independently audit individual manufacturer identity and category sources; no synthetic audit dates.
 - [ ] Verify CI, complete browser suites, screenshots, authenticated cloud round trips and real GPU tests.
 - [ ] Review direct workspace navigation, model-series evidence and field-level product provenance adoption before merge.
+
+## Sprint 3C.3 — Browser CI recovery
+- [x] Staging recovery PR #16, post-merge verify 227/227 and audit 0 (48913340919).
+- [ ] Validate browser-regression workflow, at least 178 legacy checks plus manufacturer/responsive checks, review screenshots and retain existing baselines.
+- [ ] Owner enables browser-regression required check after validation; complete manufacturer, signed-in and hardware acceptance.

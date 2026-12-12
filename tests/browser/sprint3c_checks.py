@@ -1,6 +1,7 @@
 """Sprint 3C browser checks — Parts & Export Center. Run against `next start -p 3123` (guest build)."""
 import csv, io
 from playwright.sync_api import sync_playwright
+from browser_support import launch_chromium, OUT
 
 U = 'http://localhost:3123'
 issues = []; results = []
@@ -9,7 +10,7 @@ def ok(name, cond, extra=''):
     results.append(('PASS' if cond else 'FAIL') + f'  {name} {extra}')
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    b = launch_chromium(p, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = b.new_context(viewport={'width': 1440, 'height': 950}, accept_downloads=True)
     pg = ctx.new_page()
     pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:200]}') if m.type == 'error' or (m.type == 'warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text) else None)
@@ -59,7 +60,7 @@ with sync_playwright() as p:
     pg.get_by_role('link', name='Parts & Exports').click(); pg.wait_for_url('**/exports')
     ok('rack sheet and hardware appear in the master BOM', pg.locator('[data-line="rack:panel"]').count() == 1 and pg.locator('[data-line="rack:standoffs"]').count() == 1)
     ok('rack drawings listed under DXF', ',' in (av('dxf') or ''), av('dxf'))
-    pg.screenshot(path='/tmp/shots/3c-exports.png', full_page=True)
+    pg.screenshot(path=f'{OUT}/3c-exports.png', full_page=True)
 
     m = b.new_page(viewport={'width': 390, 'height': 844})
     m.goto(U + '/studio/local/exports', wait_until='networkidle'); m.wait_for_timeout(500)

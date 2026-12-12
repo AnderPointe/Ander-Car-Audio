@@ -43,3 +43,5 @@
 - **Audit metadata is not an audit.** Explicit reviewed hostnames, real dates and per-category evidence are necessary but never substitute for reviewing original sources.
 - **Never delete a saved component on a filter change.** Preserve retained selections and unresolved IDs separately from new eligible products.
 - **Planning preferences are not safety overrides.** Keep diagnostics separate from critical engine warnings and export gates.
+
+- Browser scripts that print FAIL can still exit zero; parse their pass/fail and console summaries and require all suites. Guest and signed-out auth builds must be isolated; never use hosted keys in browser CI. A software renderer does not prove hardware FPS.
