@@ -86,3 +86,9 @@
 - [x] Staging recovery PR #16, post-merge verify 227/227 and audit 0 (48913340919).
 - [ ] Validate browser-regression workflow, at least 178 legacy checks plus manufacturer/responsive checks, review screenshots and retain existing baselines.
 - [ ] Owner enables browser-regression required check after validation; complete manufacturer, signed-in and hardware acceptance.
+
+## Dealership simulation import (isolated prototype)
+- [x] Pin and import upstream MIT source snapshot with original file hashes.
+- [x] Add native seeded dealership lab and 12 regression tests.
+- [ ] Verify hosted CI and browser lab; reconcile actual Garage Career project before integration.
+- [ ] Preserve engineering/career state separation; no merge until release gates and owner approval.
