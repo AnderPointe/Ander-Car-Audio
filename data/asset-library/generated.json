@@ -1,0 +1,8771 @@
+[
+ {
+  "asset_id": "AST-0004",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/subwoofer/AST-0004.glb",
+  "sha256": "8678ac58a479e1f41aef87bc780ada3efec488263ee9ba6611494bfbba3b3fff",
+  "bytes": 154060,
+  "bbox_m": {
+   "min": [
+    -0.10866,
+    -0.10866,
+    -0.00861
+   ],
+   "max": [
+    0.10866,
+    0.10866,
+    0.09547
+   ]
+  },
+  "triangles": 5996,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     7.112,
+     -70.58,
+     43.891
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -7.112,
+     -70.58,
+     43.891
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     71.466,
+     71.466,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -71.466,
+     71.466,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -71.466,
+     -71.466,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     71.466,
+     -71.466,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0004",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/subwoofer/AST-0004_lod1.glb",
+  "sha256": "e6969ac09ba5fdb72c17cc9e35c4b480961de27f8ae9951f5729983b2f346e25",
+  "bytes": 73152,
+  "bbox_m": {
+   "min": [
+    -0.10866,
+    -0.10866,
+    -0.00861
+   ],
+   "max": [
+    0.10866,
+    0.10866,
+    0.09547
+   ]
+  },
+  "triangles": 2412,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0005",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/subwoofer/AST-0005.glb",
+  "sha256": "f427b22937e8243bf8e2b469d42ed1aa047a7a81772c0bf7c0e9639606f4e7ac",
+  "bytes": 154044,
+  "bbox_m": {
+   "min": [
+    -0.13508,
+    -0.13508,
+    -0.01041
+   ],
+   "max": [
+    0.13508,
+    0.13508,
+    0.11884
+   ]
+  },
+  "triangles": 5996,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     8.89,
+     -87.725,
+     54.864
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -8.89,
+     -87.725,
+     54.864
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     89.067,
+     89.067,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -89.067,
+     89.067,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -89.067,
+     -89.067,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     89.067,
+     -89.067,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0005",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/subwoofer/AST-0005_lod1.glb",
+  "sha256": "07a1d4518b4ddd469a6135efef8216b3df75d4b1664c7a20888a0995a15bf104",
+  "bytes": 73136,
+  "bbox_m": {
+   "min": [
+    -0.13508,
+    -0.13508,
+    -0.01041
+   ],
+   "max": [
+    0.13508,
+    0.13508,
+    0.11884
+   ]
+  },
+  "triangles": 2412,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0006",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/subwoofer/AST-0006.glb",
+  "sha256": "9688748318ab07238f30fde44ef7410910041d3a0d79bd232a258567f43dfb80",
+  "bytes": 154040,
+  "bbox_m": {
+   "min": [
+    -0.1615,
+    -0.1615,
+    -0.0125
+   ],
+   "max": [
+    0.1615,
+    0.1615,
+    0.14221
+   ]
+  },
+  "triangles": 5996,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     10.668,
+     -104.87,
+     65.837
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -10.668,
+     -104.87,
+     65.837
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     106.668,
+     106.668,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -106.668,
+     106.668,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -106.668,
+     -106.668,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     106.668,
+     -106.668,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0006",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/subwoofer/AST-0006_lod1.glb",
+  "sha256": "599c394ee7aa1af2feab81063e43ea0d4d83631a48c0172b32bebc045c3380dc",
+  "bytes": 73132,
+  "bbox_m": {
+   "min": [
+    -0.1615,
+    -0.1615,
+    -0.0125
+   ],
+   "max": [
+    0.1615,
+    0.1615,
+    0.14221
+   ]
+  },
+  "triangles": 2412,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0009",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/subwoofer/AST-0009.glb",
+  "sha256": "7ecf55e824e79ad3c355941d97f6533a8326b20d464eed8d3e2630932a9f12e8",
+  "bytes": 154040,
+  "bbox_m": {
+   "min": [
+    -0.20112,
+    -0.20112,
+    -0.01562
+   ],
+   "max": [
+    0.20112,
+    0.20112,
+    0.17726
+   ]
+  },
+  "triangles": 5996,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     13.335,
+     -130.588,
+     82.296
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -13.335,
+     -130.588,
+     82.296
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     133.07,
+     133.07,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -133.07,
+     133.07,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -133.07,
+     -133.07,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     133.07,
+     -133.07,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0009",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/subwoofer/AST-0009_lod1.glb",
+  "sha256": "89108ca331586ef69432fc110805bce7e26c9cc98b93452ba128387d42ffd7f1",
+  "bytes": 73132,
+  "bbox_m": {
+   "min": [
+    -0.20112,
+    -0.20112,
+    -0.01562
+   ],
+   "max": [
+    0.20112,
+    0.20112,
+    0.17726
+   ]
+  },
+  "triangles": 2412,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0017",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/subwoofer/AST-0017.glb",
+  "sha256": "d52d87e085b79b1ba2f4af8b8195ba02439caccc5b227d28c012eb7b23457ece",
+  "bytes": 97836,
+  "bbox_m": {
+   "min": [
+    -0.1615,
+    -0.1615,
+    -0.0125
+   ],
+   "max": [
+    0.1615,
+    0.1615,
+    0.14221
+   ]
+  },
+  "triangles": 3116,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2000s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     10.668,
+     -104.87,
+     65.837
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -10.668,
+     -104.87,
+     65.837
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     138.784,
+     138.784,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -138.784,
+     138.784,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -138.784,
+     -138.784,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     138.784,
+     -138.784,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0017",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/subwoofer/AST-0017_lod1.glb",
+  "sha256": "4ed365ff41c5efecd1a6b232c6d3f0696ce1a26c97cb08696fc44ba51e3ad2c4",
+  "bytes": 52952,
+  "bbox_m": {
+   "min": [
+    -0.1615,
+    -0.1615,
+    -0.0125
+   ],
+   "max": [
+    0.1615,
+    0.1615,
+    0.14221
+   ]
+  },
+  "triangles": 1404,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2000s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_composite",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0054",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/speaker/AST-0054.glb",
+  "sha256": "b38e43abc2267ca933f4c0cb171551a112856570b401be4e01a9c77ad13635e6",
+  "bytes": 30732,
+  "bbox_m": {
+   "min": [
+    -0.03175,
+    -0.03175,
+    -0.0187
+   ],
+   "max": [
+    0.03175,
+    0.03175,
+    0.02378
+   ]
+  },
+  "triangles": 1104,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear of the faceplate flange (surface-mount plane), on the dome axis; dome fires −Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     3,
+     0,
+     23.78
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -3,
+     0,
+     23.78
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cone_alloy",
+   "steel_dark"
+  ]
+ },
+ {
+  "asset_id": "AST-0054",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/speaker/AST-0054_lod1.glb",
+  "sha256": "bfd8466e34016a78e957cb619616b9b03a82b57a4aa4c79230b17aed12e88b30",
+  "bytes": 15736,
+  "bbox_m": {
+   "min": [
+    -0.03127,
+    -0.03175,
+    -0.0187
+   ],
+   "max": [
+    0.03127,
+    0.03175,
+    0.02378
+   ]
+  },
+  "triangles": 420,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear of the faceplate flange (surface-mount plane), on the dome axis; dome fires −Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cone_alloy",
+   "steel_dark"
+  ]
+ },
+ {
+  "asset_id": "AST-0061",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/speaker/AST-0061.glb",
+  "sha256": "f2acc65440a7eb9244515ba3d78c0612078b104e75183da52a4950f0d376ddd8",
+  "bytes": 119560,
+  "bbox_m": {
+   "min": [
+    -0.04923,
+    -0.04923,
+    -0.00502
+   ],
+   "max": [
+    0.04923,
+    0.04923,
+    0.03223
+   ]
+  },
+  "triangles": 4500,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     3.111,
+     -24.225,
+     14.082
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -3.111,
+     -24.225,
+     14.082
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     31.863,
+     31.863,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -31.863,
+     31.863,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -31.863,
+     -31.863,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     31.863,
+     -31.863,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0061",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/speaker/AST-0061_lod1.glb",
+  "sha256": "f9e28a0ad6871e43041f55f8f180feab332d8d64d3da06a038d22741273fc4d6",
+  "bytes": 58820,
+  "bbox_m": {
+   "min": [
+    -0.04923,
+    -0.04923,
+    -0.00502
+   ],
+   "max": [
+    0.04923,
+    0.04923,
+    0.03223
+   ]
+  },
+  "triangles": 1812,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0067",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/speaker/AST-0067.glb",
+  "sha256": "542d1e585dbafac7cde56c83f1750910337f600175f9bd0f5afc7e93b45ae99a",
+  "bytes": 147996,
+  "bbox_m": {
+   "min": [
+    -0.08885,
+    -0.08885,
+    -0.01951
+   ],
+   "max": [
+    0.08885,
+    0.08885,
+    0.06639
+   ]
+  },
+  "triangles": 5652,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     5.779,
+     -43.275,
+     32.095
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -5.779,
+     -43.275,
+     32.095
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     58.265,
+     58.265,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -58.265,
+     58.265,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -58.265,
+     -58.265,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     58.265,
+     -58.265,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0067",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/speaker/AST-0067_lod1.glb",
+  "sha256": "ca3cf3cf4e7f2242bda3dd40881d25bc87ad44a3e124bd1845ed49e07dad5421",
+  "bytes": 70448,
+  "bbox_m": {
+   "min": [
+    -0.08885,
+    -0.08885,
+    -0.01951
+   ],
+   "max": [
+    0.08885,
+    0.08885,
+    0.06639
+   ]
+  },
+  "triangles": 2196,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0079",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/speaker/AST-0079.glb",
+  "sha256": "a3ea393c14cee3a1d4db2d4d8a8f881acb22b39a901fb90502d317bda6b27c53",
+  "bytes": 148004,
+  "bbox_m": {
+   "min": [
+    -0.12337,
+    -0.08225,
+    -0.01824
+   ],
+   "max": [
+    0.12337,
+    0.08225,
+    0.06144
+   ]
+  },
+  "triangles": 5652,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2000s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     8.001,
+     -40.1,
+     29.627
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -8.001,
+     -40.1,
+     29.627
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     80.797,
+     53.865,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -80.797,
+     53.865,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     -80.797,
+     -53.865,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     80.797,
+     -53.865,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0079",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/speaker/AST-0079_lod1.glb",
+  "sha256": "8d35c8bcbcc5c43749741d515ac90f3b8cc41dc9b11a40d8e60bc2f7b13e3f2e",
+  "bytes": 70456,
+  "bbox_m": {
+   "min": [
+    -0.12337,
+    -0.08225,
+    -0.01824
+   ],
+   "max": [
+    0.12337,
+    0.08225,
+    0.06144
+   ]
+  },
+  "triangles": 2196,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2000s",
+  "origin": "Rear face of the mounting flange (baffle plane), on the driver axis; cone fires −Z, motor extends +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "cone_alloy",
+   "cone_paper",
+   "foam",
+   "magnet_ferrite",
+   "rubber",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0399",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/amplifier/AST-0399.glb",
+  "sha256": "b8363170768890c50b2dc57c97687e0e11ad09d726d5cf5890305b8f0b167613",
+  "bytes": 27864,
+  "bbox_m": {
+   "min": [
+    -0.157,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.156,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 972,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -157,
+     32,
+     -58.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -157,
+     32,
+     -16.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -157,
+     32,
+     25.2
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_in_L",
+    "key": "rca_in",
+    "positionMm": [
+     156,
+     43.44,
+     -80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_rca_in_R",
+    "key": "rca_in",
+    "positionMm": [
+     156,
+     43.44,
+     80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_SUB",
+    "key": "speaker_pos",
+    "positionMm": [
+     155,
+     21.6,
+     -87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "SUB"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_SUB",
+    "key": "speaker_neg",
+    "positionMm": [
+     155,
+     21.6,
+     87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "SUB"
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -120,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -120,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     120,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     120,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0399",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/amplifier/AST-0399_lod1.glb",
+  "sha256": "b49e728a564cad1bf888a9f03bc3a0e31cd15f5926b4bd3fe282f774f88301b4",
+  "bytes": 22800,
+  "bbox_m": {
+   "min": [
+    -0.157,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.156,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 636,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0400",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/amplifier/AST-0400.glb",
+  "sha256": "ce216e4a71a44f100417bb74033c1a8e4ca230b9c3dd07ee4464b178bc128cb0",
+  "bytes": 28260,
+  "bbox_m": {
+   "min": [
+    -0.137,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.136,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 960,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -137,
+     32,
+     -58.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -137,
+     32,
+     -16.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -137,
+     32,
+     25.2
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_in_CH1",
+    "key": "rca_in",
+    "positionMm": [
+     136,
+     43.44,
+     -80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH2",
+    "key": "rca_in",
+    "positionMm": [
+     136,
+     43.44,
+     80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH1",
+    "key": "speaker_pos",
+    "positionMm": [
+     135,
+     21.6,
+     -87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH1",
+    "key": "speaker_neg",
+    "positionMm": [
+     135,
+     21.6,
+     -29
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH2",
+    "key": "speaker_pos",
+    "positionMm": [
+     135,
+     21.6,
+     29
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH2",
+    "key": "speaker_neg",
+    "positionMm": [
+     135,
+     21.6,
+     87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -100,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -100,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     100,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     100,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0400",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/amplifier/AST-0400_lod1.glb",
+  "sha256": "ebb5e5f0ec47c8002bd67e29db86835f7736919388ce85d7a9ebb696525aae12",
+  "bytes": 23196,
+  "bbox_m": {
+   "min": [
+    -0.137,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.136,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 624,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0401",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/amplifier/AST-0401.glb",
+  "sha256": "06aaf9865c4d1e34b20a5cc872589f6e9a69f590880ed1d1b799f7a8ec6bdda8",
+  "bytes": 30564,
+  "bbox_m": {
+   "min": [
+    -0.177,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.176,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 1304,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -177,
+     32,
+     -58.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -177,
+     32,
+     -16.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -177,
+     32,
+     25.2
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_in_CH1",
+    "key": "rca_in",
+    "positionMm": [
+     176,
+     43.44,
+     -80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH2",
+    "key": "rca_in",
+    "positionMm": [
+     176,
+     43.44,
+     -26.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH3",
+    "key": "rca_in",
+    "positionMm": [
+     176,
+     43.44,
+     26.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH4",
+    "key": "rca_in",
+    "positionMm": [
+     176,
+     43.44,
+     80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH1",
+    "key": "speaker_pos",
+    "positionMm": [
+     175,
+     21.6,
+     -87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH1",
+    "key": "speaker_neg",
+    "positionMm": [
+     175,
+     21.6,
+     -62.143
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH2",
+    "key": "speaker_pos",
+    "positionMm": [
+     175,
+     21.6,
+     -37.286
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH2",
+    "key": "speaker_neg",
+    "positionMm": [
+     175,
+     21.6,
+     -12.429
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH3",
+    "key": "speaker_pos",
+    "positionMm": [
+     175,
+     21.6,
+     12.429
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH3",
+    "key": "speaker_neg",
+    "positionMm": [
+     175,
+     21.6,
+     37.286
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH4",
+    "key": "speaker_pos",
+    "positionMm": [
+     175,
+     21.6,
+     62.143
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH4",
+    "key": "speaker_neg",
+    "positionMm": [
+     175,
+     21.6,
+     87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -140,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -140,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     140,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     140,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0401",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/amplifier/AST-0401_lod1.glb",
+  "sha256": "191e16826a65dee80c241f2d19efd1cb8c756a6016e5efa8438e73c871cd3fb9",
+  "bytes": 25500,
+  "bbox_m": {
+   "min": [
+    -0.177,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.176,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 856,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0402",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/amplifier/AST-0402.glb",
+  "sha256": "41aeea83f684cd13553d4a3a0cab9839a2bce19f98014bf5ebb739fb9398ff9c",
+  "bytes": 31748,
+  "bbox_m": {
+   "min": [
+    -0.207,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.206,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 1376,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -207,
+     32,
+     -58.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -207,
+     32,
+     -16.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -207,
+     32,
+     25.2
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_in_CH1",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     43.44,
+     -80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH2",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     43.44,
+     -26.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH3",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     43.44,
+     26.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH4",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     43.44,
+     80
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH1",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     21.6,
+     -87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH1",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     21.6,
+     -67.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH2",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     21.6,
+     -48.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH2",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     21.6,
+     -29
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH3",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     21.6,
+     -9.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH3",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     21.6,
+     9.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH4",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     21.6,
+     29
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH4",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     21.6,
+     48.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_SUB",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     21.6,
+     67.667
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "SUB"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_SUB",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     21.6,
+     87
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "SUB"
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -170,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -170,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     170,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     170,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "anodized_red",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0402",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/amplifier/AST-0402_lod1.glb",
+  "sha256": "885ea14af1f726591cb90f5096b7ec2696b9562b955bd487eba1f6b04879eb38",
+  "bytes": 26684,
+  "bbox_m": {
+   "min": [
+    -0.207,
+    0,
+    -0.108
+   ],
+   "max": [
+    0.206,
+    0.061,
+    0.108
+   ]
+  },
+  "triangles": 928,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "anodized_red",
+   "brass_gold",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0407",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/amplifier/AST-0407.glb",
+  "sha256": "078365f89ec7734de52520ed3ff03b17c1d4abbbe686a96690a12dc34f73f543",
+  "bytes": 28480,
+  "bbox_m": {
+   "min": [
+    -0.207,
+    0,
+    -0.122
+   ],
+   "max": [
+    0.206,
+    0.084,
+    0.122
+   ]
+  },
+  "triangles": 1008,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "1990s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -207,
+     37,
+     -64.4
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -207,
+     37,
+     -18.4
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -207,
+     37,
+     27.6
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_in_CH1",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     50.64,
+     -90
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH2",
+    "key": "rca_in",
+    "positionMm": [
+     206,
+     50.64,
+     90
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH1",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     24.6,
+     -97
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH1",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     24.6,
+     -32.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_CH2",
+    "key": "speaker_pos",
+    "positionMm": [
+     205,
+     24.6,
+     32.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_CH2",
+    "key": "speaker_neg",
+    "positionMm": [
+     205,
+     24.6,
+     97
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -170,
+     0,
+     -95
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -170,
+     0,
+     95
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     170,
+     0,
+     -95
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     170,
+     0,
+     95
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "chrome",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0407",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/amplifier/AST-0407_lod1.glb",
+  "sha256": "c4908ad0545d481d9d59ffa1d41d769643fcbb24ee0e22bad9691a786f6d68bd",
+  "bytes": 23416,
+  "bbox_m": {
+   "min": [
+    -0.207,
+    0,
+    -0.122
+   ],
+   "max": [
+    0.206,
+    0.084,
+    0.122
+   ]
+  },
+  "triangles": 672,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "1990s",
+  "origin": "Mounting-foot plane (y = 0), centred on the heatsink footprint; power end −X, signal end +X.",
+  "materials": [
+   "abs_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "chrome",
+   "led_blue",
+   "rubber"
+  ]
+ },
+ {
+  "asset_id": "AST-0505",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/processor/AST-0505.glb",
+  "sha256": "948256d7d4f913a57f9ee5f558c0679f0755ac88a9f5bf748cfe4fd0334bc907",
+  "bytes": 19176,
+  "bbox_m": {
+   "min": [
+    -0.098,
+    0,
+    -0.065
+   ],
+   "max": [
+    0.097,
+    0.0365,
+    0.065
+   ]
+  },
+  "triangles": 732,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2020s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_rca_in_CH1",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     -53
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH2",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     -31.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH3",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     -10.6
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH4",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     10.6
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH5",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     31.8
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH5"
+   },
+   {
+    "name": "ANCHOR_rca_in_CH6",
+    "key": "rca_in",
+    "positionMm": [
+     -97,
+     17.5,
+     53
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH6"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH1",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     -53
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH1"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH2",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     -37.857
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH2"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH3",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     -22.714
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH3"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH4",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     -7.571
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH4"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH5",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     7.571
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH5"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH6",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     22.714
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH6"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH7",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     37.857
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH7"
+   },
+   {
+    "name": "ANCHOR_rca_out_CH8",
+    "key": "rca_out",
+    "positionMm": [
+     97,
+     17.5,
+     53
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "CH8"
+   },
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -98,
+     17.5,
+     -55
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -98,
+     17.5,
+     -47
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     -98,
+     17.5,
+     -39
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_usb",
+    "key": "usb",
+    "positionMm": [
+     94,
+     27.5,
+     51
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_optical_in",
+    "key": "optical_in",
+    "positionMm": [
+     94,
+     7.5,
+     51
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -82,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     82,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0505",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/processor/AST-0505_lod1.glb",
+  "sha256": "bcf72feb67fbfc85df0ea7d6232d460f45f969347c22b69efb395f67ab3e136b",
+  "bytes": 17164,
+  "bbox_m": {
+   "min": [
+    -0.098,
+    0,
+    -0.065
+   ],
+   "max": [
+    0.097,
+    0.0365,
+    0.065
+   ]
+  },
+  "triangles": 396,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2020s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0654",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/processor/AST-0654.glb",
+  "sha256": "94822a1b8170e54578411b32fdf1ba8fe18dc2e354f3be1ca3bde251092581dd",
+  "bytes": 22216,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.004,
+    -0.074
+   ],
+   "max": [
+    0.094,
+    0.029,
+    0.068
+   ]
+  },
+  "triangles": 668,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "1990s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_rca_in_L",
+    "key": "rca_in",
+    "positionMm": [
+     -60,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_rca_in_R",
+    "key": "rca_in",
+    "positionMm": [
+     -48,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_rca_out_FL",
+    "key": "rca_out",
+    "positionMm": [
+     -20,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_rca_out_FR",
+    "key": "rca_out",
+    "positionMm": [
+     -8,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_rca_out_RL",
+    "key": "rca_out",
+    "positionMm": [
+     8,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_rca_out_RR",
+    "key": "rca_out",
+    "positionMm": [
+     20,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_L",
+    "key": "rca_out",
+    "positionMm": [
+     36,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_R",
+    "key": "rca_out",
+    "positionMm": [
+     48,
+     12.5,
+     67
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_R"
+   },
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     58,
+     12.5,
+     68
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     66,
+     12.5,
+     68
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_in",
+    "key": "remote_in",
+    "positionMm": [
+     74,
+     12.5,
+     68
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -82,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     82,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "chrome"
+  ]
+ },
+ {
+  "asset_id": "AST-0654",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/processor/AST-0654_lod1.glb",
+  "sha256": "c02bd06ada66ee53abb619a8dfd4e7d87b8a57f268112c57918292cdc6ffe2e3",
+  "bytes": 18512,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.004,
+    -0.074
+   ],
+   "max": [
+    0.094,
+    0.029,
+    0.068
+   ]
+  },
+  "triangles": 436,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "1990s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "chrome"
+  ]
+ },
+ {
+  "asset_id": "AST-0535",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/signal/AST-0535.glb",
+  "sha256": "f958645b8278f22e2028421d9041744d6ba4660da943000d7b213200567384df",
+  "bytes": 15044,
+  "bbox_m": {
+   "min": [
+    -0.041,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.055,
+    0.028,
+    0.025
+   ]
+  },
+  "triangles": 300,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2010s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_speaker_in_L_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     -41,
+     12.5,
+     -15
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_speaker_in_L_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -41,
+     12.5,
+     -5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_speaker_in_R_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     -41,
+     12.5,
+     5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_speaker_in_R_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     -41,
+     12.5,
+     15
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_rca_out_L",
+    "key": "rca_out",
+    "positionMm": [
+     42,
+     12.5,
+     -13
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_rca_out_R",
+    "key": "rca_out",
+    "positionMm": [
+     42,
+     12.5,
+     13
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     55,
+     4.5,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -27,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     27,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "jacket_black",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0535",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/signal/AST-0535_lod1.glb",
+  "sha256": "6d1293fed537509f5696da73ed84ede3978a260208a25ec51619475bbc9bb629",
+  "bytes": 12020,
+  "bbox_m": {
+   "min": [
+    -0.041,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.055,
+    0.028,
+    0.025
+   ]
+  },
+  "triangles": 180,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2010s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "jacket_black",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0525",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/wireless/AST-0525.glb",
+  "sha256": "c77e49c0a31a672fc63ef4f56b73b7fcfe65dc7e16775de492748f3975a200b7",
+  "bytes": 12524,
+  "bbox_m": {
+   "min": [
+    -0.043,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.042,
+    0.044,
+    0.025
+   ]
+  },
+  "triangles": 180,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2020s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_rca_out_L",
+    "key": "rca_out",
+    "positionMm": [
+     42,
+     11,
+     -13
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_rca_out_R",
+    "key": "rca_out",
+    "positionMm": [
+     42,
+     11,
+     13
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -43,
+     11,
+     -15
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -43,
+     11,
+     -7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_bt_rx",
+    "key": "bt_rx",
+    "positionMm": [
+     -25,
+     44,
+     15
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -27,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     27,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0525",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/wireless/AST-0525_lod1.glb",
+  "sha256": "d502f9c7cd38b46371a5791a4a4a5f754c3e2d66242c0f7063304ea345e5d43a",
+  "bytes": 10508,
+  "bbox_m": {
+   "min": [
+    -0.043,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.042,
+    0.044,
+    0.025
+   ]
+  },
+  "triangles": 108,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "signal",
+  "style_era": "2020s",
+  "origin": "Base mounting plane (y = 0), centred on the case footprint.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0213",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/radio/AST-0213.glb",
+  "sha256": "5701c96d3b31b37f992857895ec0990a3007245364372fd0b86f3e6642e416ac",
+  "bytes": 29772,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.028,
+    -0.026
+   ],
+   "max": [
+    0.094,
+    0.028,
+    0.169
+   ]
+  },
+  "triangles": 636,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "1990s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -59.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -53.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_out",
+    "key": "remote_out",
+    "positionMm": [
+     -47.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 3
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -41.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -41.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -37.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -37.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -33.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -33.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -29.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -29.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_antenna",
+    "key": "antenna",
+    "positionMm": [
+     67.64,
+     0,
+     169
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -91,
+     0,
+     40
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     91,
+     0,
+     40
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_out_F_L",
+    "key": "rca_out",
+    "positionMm": [
+     8.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_F_R",
+    "key": "rca_out",
+    "positionMm": [
+     17.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_R"
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "chrome",
+   "clear_poly",
+   "lcd_amber",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0213",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/radio/AST-0213_lod1.glb",
+  "sha256": "adfefa684abb2f0123420e512b70571d8540218a93fab64109fe8b07031c6de2",
+  "bytes": 23708,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.028,
+    -0.026
+   ],
+   "max": [
+    0.094,
+    0.028,
+    0.169
+   ]
+  },
+  "triangles": 396,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "1990s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "brass_gold",
+   "chrome",
+   "clear_poly",
+   "lcd_amber",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0217",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/radio/AST-0217.glb",
+  "sha256": "104bbe6e335424fe2a1520db20eaa2a989ddbe18ac1224be16cd728ec7d4e89b",
+  "bytes": 35880,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.028,
+    -0.022
+   ],
+   "max": [
+    0.094,
+    0.028,
+    0.195
+   ]
+  },
+  "triangles": 1020,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -59.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -53.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_out",
+    "key": "remote_out",
+    "positionMm": [
+     -47.5,
+     -7.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 3
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -41.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -41.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -37.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -37.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -33.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -33.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -29.5,
+     -3.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -29.5,
+     -11.2,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_antenna",
+    "key": "antenna",
+    "positionMm": [
+     67.64,
+     0,
+     169
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -91,
+     0,
+     40
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     91,
+     0,
+     40
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_out_F_L",
+    "key": "rca_out",
+    "positionMm": [
+     8.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_F_R",
+    "key": "rca_out",
+    "positionMm": [
+     17.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_R"
+   },
+   {
+    "name": "ANCHOR_rca_out_R_L",
+    "key": "rca_out",
+    "positionMm": [
+     30.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "R_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_R_R",
+    "key": "rca_out",
+    "positionMm": [
+     39.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "R_R"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_L",
+    "key": "rca_out",
+    "positionMm": [
+     52.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_R",
+    "key": "rca_out",
+    "positionMm": [
+     61.9,
+     12,
+     163
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_R"
+   },
+   {
+    "name": "ANCHOR_usb",
+    "key": "usb",
+    "positionMm": [
+     35.6,
+     -14.4,
+     195
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_bt_rx",
+    "key": "bt_rx",
+    "positionMm": [
+     0,
+     24,
+     77.5
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "jacket_black",
+   "led_blue",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0217",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/radio/AST-0217_lod1.glb",
+  "sha256": "eeb3476aec7c8e45f9b79b78b3cf91474d84e9e8e11fc057c00af48ed4dbd4dd",
+  "bytes": 27792,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.028,
+    -0.022
+   ],
+   "max": [
+    0.094,
+    0.028,
+    0.195
+   ]
+  },
+  "triangles": 588,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2010s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "materials": [
+   "abs_black",
+   "abs_grey",
+   "anodized_black",
+   "brass_gold",
+   "jacket_black",
+   "led_blue",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0226",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/radio/AST-0226.glb",
+  "sha256": "109995693953a0dd3992eccdf111ac9cdd6b26e5ab2d415fbd1d57997c42c37d",
+  "bytes": 29264,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.053,
+    -0.01
+   ],
+   "max": [
+    0.094,
+    0.053,
+    0.2
+   ]
+  },
+  "triangles": 900,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "anchors": [
+   {
+    "name": "ANCHOR_batt_pos",
+    "key": "batt_pos",
+    "positionMm": [
+     -59.5,
+     -14.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_ground",
+    "key": "ground",
+    "positionMm": [
+     -53.5,
+     -14.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_remote_out",
+    "key": "remote_out",
+    "positionMm": [
+     -47.5,
+     -14.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 3
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -41.5,
+     -10.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -41.5,
+     -18.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_FR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -37.5,
+     -10.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_FR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -37.5,
+     -18.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "FR"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RL",
+    "key": "speaker_pos",
+    "positionMm": [
+     -33.5,
+     -10.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RL",
+    "key": "speaker_neg",
+    "positionMm": [
+     -33.5,
+     -18.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RL"
+   },
+   {
+    "name": "ANCHOR_speaker_pos_RR",
+    "key": "speaker_pos",
+    "positionMm": [
+     -29.5,
+     -10.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_speaker_neg_RR",
+    "key": "speaker_neg",
+    "positionMm": [
+     -29.5,
+     -18.7,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "RR"
+   },
+   {
+    "name": "ANCHOR_antenna",
+    "key": "antenna",
+    "positionMm": [
+     67.64,
+     0,
+     174
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -91,
+     0,
+     40
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     91,
+     0,
+     40
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_rca_out_F_L",
+    "key": "rca_out",
+    "positionMm": [
+     8.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_F_R",
+    "key": "rca_out",
+    "positionMm": [
+     17.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "F_R"
+   },
+   {
+    "name": "ANCHOR_rca_out_R_L",
+    "key": "rca_out",
+    "positionMm": [
+     30.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "R_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_R_R",
+    "key": "rca_out",
+    "positionMm": [
+     39.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "R_R"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_L",
+    "key": "rca_out",
+    "positionMm": [
+     52.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_L"
+   },
+   {
+    "name": "ANCHOR_rca_out_SUB_R",
+    "key": "rca_out",
+    "positionMm": [
+     61.9,
+     24.5,
+     168
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1,
+    "channel": "SUB_R"
+   },
+   {
+    "name": "ANCHOR_usb",
+    "key": "usb",
+    "positionMm": [
+     35.6,
+     -29.4,
+     200
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_bt_rx",
+    "key": "bt_rx",
+    "positionMm": [
+     0,
+     49,
+     80
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "glass_screen",
+   "jacket_black",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0226",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/radio/AST-0226_lod1.glb",
+  "sha256": "e8aef1d8079fcf7141691e3fdc55d89650546ee03a5263f472d58d5a5dd85201",
+  "bytes": 23200,
+  "bbox_m": {
+   "min": [
+    -0.094,
+    -0.053,
+    -0.01
+   ],
+   "max": [
+    0.094,
+    0.053,
+    0.2
+   ]
+  },
+  "triangles": 516,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "load",
+  "style_era": "2020s",
+  "origin": "Dash-opening plane (front face of the chassis = rear of the faceplate), centred on the opening; chassis extends +Z into the dash.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "glass_screen",
+   "jacket_black",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0485",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/battery/AST-0485.glb",
+  "sha256": "bc294e8c5e3cef4a7023e86a6f31d3886394f796a440ccc0c5392f50592934c1",
+  "bytes": 23184,
+  "bbox_m": {
+   "min": [
+    -0.1305,
+    0,
+    -0.088
+   ],
+   "max": [
+    0.1305,
+    0.244,
+    0.088
+   ]
+  },
+  "triangles": 660,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2010s",
+  "origin": "Base of the case (tray plane), centred on the footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_positive",
+    "key": "batt_pos",
+    "positionMm": [
+     90,
+     218,
+     -52.5
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 4
+   },
+   {
+    "name": "ANCHOR_negative",
+    "key": "ground",
+    "positionMm": [
+     -90,
+     218,
+     -52.5
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 4
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     -87.5
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     87.5
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "battery_case",
+   "battery_cover",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0485",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/battery/AST-0485_lod1.glb",
+  "sha256": "2510d757ca20854def17e92b0efa8b514fb59d49ac618a52fcbde39bcce0ce1e",
+  "bytes": 16068,
+  "bbox_m": {
+   "min": [
+    -0.1305,
+    0,
+    -0.088
+   ],
+   "max": [
+    0.1305,
+    0.244,
+    0.088
+   ]
+  },
+  "triangles": 348,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2010s",
+  "origin": "Base of the case (tray plane), centred on the footprint.",
+  "materials": [
+   "abs_black",
+   "battery_case",
+   "battery_cover",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0487",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/battery/AST-0487.glb",
+  "sha256": "1f2f1618404eebea2737ff58ae4489cc87d5585053b95e4ff24d384b648d53ce",
+  "bytes": 17036,
+  "bbox_m": {
+   "min": [
+    -0.15,
+    0,
+    -0.087
+   ],
+   "max": [
+    0.15,
+    0.226,
+    0.085
+   ]
+  },
+  "triangles": 452,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2020s",
+  "origin": "Base of the case (tray plane), centred on the footprint.",
+  "anchors": [
+   {
+    "name": "ANCHOR_positive",
+    "key": "batt_pos",
+    "positionMm": [
+     110,
+     226,
+     -50
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 4
+   },
+   {
+    "name": "ANCHOR_negative",
+    "key": "ground",
+    "positionMm": [
+     -110,
+     226,
+     -50
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 4
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     -85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     85
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "aluminum_case",
+   "brass_gold",
+   "copper",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0487",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/battery/AST-0487_lod1.glb",
+  "sha256": "b0ac0edddfc179306dc32ed56a8effccd3f3176727b79bc2c6e2a1e92deec560",
+  "bytes": 13672,
+  "bbox_m": {
+   "min": [
+    -0.15,
+    0,
+    -0.087
+   ],
+   "max": [
+    0.15,
+    0.226,
+    0.085
+   ]
+  },
+  "triangles": 292,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2020s",
+  "origin": "Base of the case (tray plane), centred on the footprint.",
+  "materials": [
+   "abs_black",
+   "aluminum_case",
+   "brass_gold",
+   "copper",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0593",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/power-support/AST-0593.glb",
+  "sha256": "7ca4e1478f1042c9fde8dffe93cc5b0693c6d97867653016123f630cdab0a615",
+  "bytes": 16680,
+  "bbox_m": {
+   "min": [
+    -0.21,
+    -0.001,
+    -0.145
+   ],
+   "max": [
+    0.21,
+    0.136,
+    0.04
+   ]
+  },
+  "triangles": 816,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2010s",
+  "origin": "Base of the end frames (mount plane), centred.",
+  "anchors": [
+   {
+    "name": "ANCHOR_positive",
+    "key": "batt_pos",
+    "positionMm": [
+     210,
+     40,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_negative",
+    "key": "ground",
+    "positionMm": [
+     -210,
+     40,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -186,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     186,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0593",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/power-support/AST-0593_lod1.glb",
+  "sha256": "934c3a3619caa6a94ece26ef6b5de92eac58dab5168ff5b328baeff417a37781",
+  "bytes": 12636,
+  "bbox_m": {
+   "min": [
+    -0.21,
+    -0.001,
+    -0.145
+   ],
+   "max": [
+    0.21,
+    0.136,
+    0.04
+   ]
+  },
+  "triangles": 432,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2010s",
+  "origin": "Base of the end frames (mount plane), centred.",
+  "materials": [
+   "abs_black",
+   "anodized_gunmetal",
+   "brass_gold",
+   "led_blue"
+  ]
+ },
+ {
+  "asset_id": "AST-0587",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/power-support/AST-0587.glb",
+  "sha256": "9975c6023ec6b4460d39669c5ce99ee20ede45b6c8de3376fbbd204762b25ddf",
+  "bytes": 36720,
+  "bbox_m": {
+   "min": [
+    -0.0795,
+    -0.092,
+    -0.037
+   ],
+   "max": [
+    0.0795,
+    0.092,
+    0.14
+   ]
+  },
+  "triangles": 848,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2010s",
+  "origin": "Front face of the housing on the rotor axis; pulley −Z, rear cover +Z.",
+  "anchors": [
+   {
+    "name": "ANCHOR_b_plus",
+    "key": "power_out",
+    "positionMm": [
+     33.75,
+     22.5,
+     140
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_case_ground",
+    "key": "ground",
+    "positionMm": [
+     0,
+     -75,
+     55
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     0,
+     83,
+     27.5
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     0,
+     -83,
+     82.5
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0587",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/power-support/AST-0587_lod1.glb",
+  "sha256": "0e2dcb4659cd2f56181a09bc0e4c0f197c03d6bc8d451f573d3582eb88d9d814",
+  "bytes": 26640,
+  "bbox_m": {
+   "min": [
+    -0.0795,
+    -0.092,
+    -0.037
+   ],
+   "max": [
+    0.0795,
+    0.092,
+    0.14
+   ]
+  },
+  "triangles": 608,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "source",
+  "style_era": "2010s",
+  "origin": "Front face of the housing on the rotor axis; pulley −Z, rear cover +Z.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "cast_alloy",
+   "steel_dark",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0459",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0459.glb",
+  "sha256": "4074777bc22f6823b644f28a473ef26198600ec301463b88ae7524d196fd93ff",
+  "bytes": 11208,
+  "bbox_m": {
+   "min": [
+    -0.0475,
+    0,
+    -0.021
+   ],
+   "max": [
+    0.0475,
+    0.036,
+    0.021
+   ]
+  },
+  "triangles": 176,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -33,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     33,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -39.5,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     39.5,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "fuse_element",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0459",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0459_lod1.glb",
+  "sha256": "32321fcf9ca6d2a15e62b6c732a9575ffab0f4d9df005290d6f9518e2dff787c",
+  "bytes": 9860,
+  "bbox_m": {
+   "min": [
+    -0.0475,
+    0,
+    -0.021
+   ],
+   "max": [
+    0.0475,
+    0.036,
+    0.021
+   ]
+  },
+  "triangles": 112,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "fuse_element",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0460",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0460.glb",
+  "sha256": "d5e9a2a255209f6f6f77ea88ebec75a10a5ed42fa4b882851fb15b8aed926dc1",
+  "bytes": 11224,
+  "bbox_m": {
+   "min": [
+    -0.031,
+    0,
+    -0.015
+   ],
+   "max": [
+    0.031,
+    0.036,
+    0.015
+   ]
+  },
+  "triangles": 176,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -22,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     22,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -23,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     23,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "fuse_element",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0460",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0460_lod1.glb",
+  "sha256": "bfd55f1a4f41c26300851523e620c44ba99b3428bb747d2c31b77308487e5f7e",
+  "bytes": 9876,
+  "bbox_m": {
+   "min": [
+    -0.031,
+    0,
+    -0.015
+   ],
+   "max": [
+    0.031,
+    0.036,
+    0.015
+   ]
+  },
+  "triangles": 112,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "fuse_element",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0461",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0461.glb",
+  "sha256": "21eec36ad0bc7f23c971a4ae2d82c1766d391d05916074b2bcde5770614ce938",
+  "bytes": 17264,
+  "bbox_m": {
+   "min": [
+    -0.045,
+    0,
+    -0.009
+   ],
+   "max": [
+    0.045,
+    0.019,
+    0.009
+   ]
+  },
+  "triangles": 396,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "1990s",
+  "origin": "Underside of the holder body (y = 0), centred; wire enters −X, leaves +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -45,
+     9,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     45,
+     9,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0461",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0461_lod1.glb",
+  "sha256": "9bb0d7bacd0fea7c136d545f9339ee60079f24e8d0a78fc5e2d3742433d6be3e",
+  "bytes": 11864,
+  "bbox_m": {
+   "min": [
+    -0.045,
+    0,
+    -0.009
+   ],
+   "max": [
+    0.045,
+    0.019,
+    0.009
+   ]
+  },
+  "triangles": 204,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "1990s",
+  "origin": "Underside of the holder body (y = 0), centred; wire enters −X, leaves +X.",
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0466",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0466.glb",
+  "sha256": "61c01e8421e971518adbb08e9bb787142f6c5eba5ec00b8eaba4c64d1e208a6e",
+  "bytes": 11344,
+  "bbox_m": {
+   "min": [
+    -0.022,
+    0,
+    -0.011
+   ],
+   "max": [
+    0.022,
+    0.036,
+    0.011
+   ]
+  },
+  "triangles": 188,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -16,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     16,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -14,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     14,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0466",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0466_lod1.glb",
+  "sha256": "7938e531c84d4999d8e249b0c08dc8d702d63b241643e420ba34937a51862d22",
+  "bytes": 9996,
+  "bbox_m": {
+   "min": [
+    -0.022,
+    0,
+    -0.011
+   ],
+   "max": [
+    0.022,
+    0.036,
+    0.011
+   ]
+  },
+  "triangles": 124,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0648",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0648.glb",
+  "sha256": "2c4b1e4b9caa21ac999ff74e2db941f1d046c96e24a3a4be524cb51ff1a45653",
+  "bytes": 11352,
+  "bbox_m": {
+   "min": [
+    -0.0525,
+    0,
+    -0.023
+   ],
+   "max": [
+    0.0525,
+    0.036,
+    0.023
+   ]
+  },
+  "triangles": 188,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -38,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     38,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -44.5,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     44.5,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "ceramic",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0648",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0648_lod1.glb",
+  "sha256": "5a413e96650f7c35023a7e67393e81b8d8ad68c9706607e2b3b1c4975d2357b1",
+  "bytes": 10004,
+  "bbox_m": {
+   "min": [
+    -0.0525,
+    0,
+    -0.023
+   ],
+   "max": [
+    0.0525,
+    0.036,
+    0.023
+   ]
+  },
+  "triangles": 124,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2010s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "materials": [
+   "abs_black",
+   "ceramic",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0647",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0647.glb",
+  "sha256": "9c24e8c3cc2cffdb6bb2e1e2841aef2638c8a215b49271eea108f2e01159c65b",
+  "bytes": 13464,
+  "bbox_m": {
+   "min": [
+    -0.06,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.06,
+    0.05,
+    0.025
+   ]
+  },
+  "triangles": 240,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2020s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -50,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     50,
+     34,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -52,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     52,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "ceramic",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0647",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0647_lod1.glb",
+  "sha256": "4a1018c8b079b9990de8f95e0ecc3f816732be4f453d62cc4d2d65372ee15e07",
+  "bytes": 10764,
+  "bbox_m": {
+   "min": [
+    -0.06,
+    0,
+    -0.025
+   ],
+   "max": [
+    0.06,
+    0.05,
+    0.025
+   ]
+  },
+  "triangles": 144,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2020s",
+  "origin": "Base plate underside (panel-mount plane), centred; input stud −X, output stud +X.",
+  "materials": [
+   "abs_black",
+   "ceramic",
+   "clear_poly",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0470",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/protection/AST-0470.glb",
+  "sha256": "4bbb7dad0802d0722cd19647b313392fd8297e5da58cc67fa6f251312b3c00e5",
+  "bytes": 15312,
+  "bbox_m": {
+   "min": [
+    -0.055,
+    0,
+    -0.013
+   ],
+   "max": [
+    0.055,
+    0.027,
+    0.013
+   ]
+  },
+  "triangles": 344,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Underside of the holder body (y = 0), centred; wire enters −X, leaves +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -55,
+     13,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out",
+    "key": "power_out",
+    "positionMm": [
+     55,
+     13,
+     0
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0470",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/protection/AST-0470_lod1.glb",
+  "sha256": "4bd2e686a56be0f6fea8378d93517bdb7e65b943902277005320b005c729c6c2",
+  "bytes": 11264,
+  "bbox_m": {
+   "min": [
+    -0.055,
+    0,
+    -0.013
+   ],
+   "max": [
+    0.055,
+    0.027,
+    0.013
+   ]
+  },
+  "triangles": 184,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Underside of the holder body (y = 0), centred; wire enters −X, leaves +X.",
+  "materials": [
+   "abs_black",
+   "clear_poly",
+   "rca_red",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0472",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/distribution/AST-0472.glb",
+  "sha256": "33917dd0b0fb4a2b6ad365184efea733da218ef2ffc8a5686718f23f65d09464",
+  "bytes": 15148,
+  "bbox_m": {
+   "min": [
+    -0.035,
+    0,
+    -0.023
+   ],
+   "max": [
+    0.035,
+    0.033,
+    0.023
+   ]
+  },
+  "triangles": 652,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2000s",
+  "origin": "Base mounting plane (y = 0), centred; input −X, outputs +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -36,
+     15,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_1",
+    "key": "power_out",
+    "positionMm": [
+     36,
+     15,
+     -15
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_2",
+    "key": "power_out",
+    "positionMm": [
+     36,
+     15,
+     -5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_3",
+    "key": "power_out",
+    "positionMm": [
+     36,
+     15,
+     5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_4",
+    "key": "power_out",
+    "positionMm": [
+     36,
+     15,
+     15
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -26,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     26,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "anodized_gunmetal",
+   "brass_gold",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0472",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/distribution/AST-0472_lod1.glb",
+  "sha256": "d504410084d6b5fe60f4fc8250a7edaf575ad9ee58d6232121c103f7d516a226",
+  "bytes": 11100,
+  "bbox_m": {
+   "min": [
+    -0.035,
+    0,
+    -0.023
+   ],
+   "max": [
+    0.035,
+    0.033,
+    0.023
+   ]
+  },
+  "triangles": 332,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2000s",
+  "origin": "Base mounting plane (y = 0), centred; input −X, outputs +X.",
+  "materials": [
+   "anodized_gunmetal",
+   "brass_gold",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0473",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/distribution/AST-0473.glb",
+  "sha256": "7be418777985ca7a97920e183be54eed6acfcfdfbe96cd2b996eaa7d60557771",
+  "bytes": 18488,
+  "bbox_m": {
+   "min": [
+    -0.063,
+    0,
+    -0.03
+   ],
+   "max": [
+    0.063,
+    0.044,
+    0.03
+   ]
+  },
+  "triangles": 712,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Base mounting plane (y = 0), centred; input −X, outputs +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -64,
+     15,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_1",
+    "key": "power_out",
+    "positionMm": [
+     64,
+     15,
+     -22
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_2",
+    "key": "power_out",
+    "positionMm": [
+     64,
+     15,
+     -7.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_3",
+    "key": "power_out",
+    "positionMm": [
+     64,
+     15,
+     7.333
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_power_out_4",
+    "key": "power_out",
+    "positionMm": [
+     64,
+     15,
+     22
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -54,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     54,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "clear_poly",
+   "rca_red",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0473",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/distribution/AST-0473_lod1.glb",
+  "sha256": "41801107c1addc64a8938dcd7700ee5ced5f21ce146aef34eaab5b5a99f2d8cb",
+  "bytes": 14436,
+  "bbox_m": {
+   "min": [
+    -0.063,
+    0,
+    -0.03
+   ],
+   "max": [
+    0.063,
+    0.044,
+    0.03
+   ]
+  },
+  "triangles": 392,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "protection",
+  "style_era": "2000s",
+  "origin": "Base mounting plane (y = 0), centred; input −X, outputs +X.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "clear_poly",
+   "rca_red",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0475",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/distribution/AST-0475.glb",
+  "sha256": "bde09416bbd3c42277618654f9e9063e5a163a6668619e19ff0914dcf3d83a50",
+  "bytes": 11128,
+  "bbox_m": {
+   "min": [
+    -0.075,
+    0,
+    -0.0125
+   ],
+   "max": [
+    0.075,
+    0.039,
+    0.0125
+   ]
+  },
+  "triangles": 460,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2010s",
+  "origin": "Underside of the insulating standoffs (mount plane), centred.",
+  "anchors": [
+   {
+    "name": "ANCHOR_power_in",
+    "key": "power_in",
+    "positionMm": [
+     -50,
+     39,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out_1",
+    "key": "power_out",
+    "positionMm": [
+     -25,
+     39,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out_2",
+    "key": "power_out",
+    "positionMm": [
+     0,
+     39,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out_3",
+    "key": "power_out",
+    "positionMm": [
+     25,
+     39,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_power_out_4",
+    "key": "power_out",
+    "positionMm": [
+     50,
+     39,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -65,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     65,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0475",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/distribution/AST-0475_lod1.glb",
+  "sha256": "dd10800dc22fd2fdcae251a97f7893e72e025f14157d2e15f51f1662db22a6ca",
+  "bytes": 8432,
+  "bbox_m": {
+   "min": [
+    -0.075,
+    0,
+    -0.0125
+   ],
+   "max": [
+    0.075,
+    0.039,
+    0.0125
+   ]
+  },
+  "triangles": 236,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "distribution",
+  "style_era": "2010s",
+  "origin": "Underside of the insulating standoffs (mount plane), centred.",
+  "materials": [
+   "abs_black",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0570",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0570.glb",
+  "sha256": "0bb14fd9f6a2aa3eea67a780dd852db0128d79513dc3195c91ba0b76ba7a038c",
+  "bytes": 44204,
+  "bbox_m": {
+   "min": [
+    -0.02975,
+    -0.02016,
+    -0.01167
+   ],
+   "max": [
+    0.23616,
+    0.0066,
+    0.16167
+   ]
+  },
+  "triangles": 2208,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -21.126,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -21.126,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   }
+  ],
+  "materials": [
+   "copper",
+   "jacket_black",
+   "jacket_red"
+  ]
+ },
+ {
+  "asset_id": "AST-0570",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0570_lod1.glb",
+  "sha256": "80d0365944226132035b408818aa60ee595141831673667def553f9b49091ada",
+  "bytes": 18000,
+  "bbox_m": {
+   "min": [
+    -0.0289,
+    -0.01952,
+    -0.01162
+   ],
+   "max": [
+    0.23616,
+    0.0066,
+    0.16162
+   ]
+  },
+  "triangles": 720,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "copper",
+   "jacket_black",
+   "jacket_red"
+  ]
+ },
+ {
+  "asset_id": "AST-0574",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0574.glb",
+  "sha256": "a1e8e8bec4c5d698948541d0316658216818918d4e14d9db65b02428d37ca8ef",
+  "bytes": 44204,
+  "bbox_m": {
+   "min": [
+    -0.02669,
+    -0.0181,
+    -0.0096
+   ],
+   "max": [
+    0.2341,
+    0.00459,
+    0.1596
+   ]
+  },
+  "triangles": 2208,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -19.595,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -19.595,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   }
+  ],
+  "materials": [
+   "copper",
+   "jacket_black",
+   "jacket_red"
+  ]
+ },
+ {
+  "asset_id": "AST-0574",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0574_lod1.glb",
+  "sha256": "406078d9e082c5c95c8da4b594328b0fd510095c3041b525369fa2b6fef6c75c",
+  "bytes": 18000,
+  "bbox_m": {
+   "min": [
+    -0.02599,
+    -0.01767,
+    -0.00956
+   ],
+   "max": [
+    0.2341,
+    0.00459,
+    0.15956
+   ]
+  },
+  "triangles": 720,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "copper",
+   "jacket_black",
+   "jacket_red"
+  ]
+ },
+ {
+  "asset_id": "AST-0578",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0578.glb",
+  "sha256": "a86f760b87304ed8a6202b800f99d670825c417f2b45b92a94dadedfc1b1f9cc",
+  "bytes": 44028,
+  "bbox_m": {
+   "min": [
+    -0.02476,
+    -0.0168,
+    -0.0083
+   ],
+   "max": [
+    0.2328,
+    0.00332,
+    0.1583
+   ]
+  },
+  "triangles": 2208,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -18.632,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -18.632,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   }
+  ],
+  "materials": [
+   "copper",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0578",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0578_lod1.glb",
+  "sha256": "bc8bcd4ceaeddb115435132bc2e2c9fcc17ae91c6840570de3fb7d27e6856a0a",
+  "bytes": 17828,
+  "bbox_m": {
+   "min": [
+    -0.02416,
+    -0.01651,
+    -0.00826
+   ],
+   "max": [
+    0.2328,
+    0.00332,
+    0.15826
+   ]
+  },
+  "triangles": 720,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "copper",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0586",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0586.glb",
+  "sha256": "22bbfc40f557c7d1bd93b7cfc6478cd079951a20905dcfedf0911bb087f372de",
+  "bytes": 44036,
+  "bbox_m": {
+   "min": [
+    -0.02279,
+    -0.01547,
+    -0.00697
+   ],
+   "max": [
+    0.23147,
+    0.00202,
+    0.15697
+   ]
+  },
+  "triangles": 2208,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -17.645,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -17.645,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "power"
+   }
+  ],
+  "materials": [
+   "copper",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0586",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0586_lod1.glb",
+  "sha256": "ae5d1dc216acd812ca13f4e3b7c73755b4fc7369f419927bac7f91be9ada9b91",
+  "bytes": 17828,
+  "bbox_m": {
+   "min": [
+    -0.02228,
+    -0.01531,
+    -0.00692
+   ],
+   "max": [
+    0.23147,
+    0.00202,
+    0.15692
+   ]
+  },
+  "triangles": 720,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "copper",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0613",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0613.glb",
+  "sha256": "4da4e88594770e4e94c51ed033d6b2928b60e87713876d99dd7ae9cf6c79db9d",
+  "bytes": 76448,
+  "bbox_m": {
+   "min": [
+    -0.036,
+    -0.017,
+    -0.01224
+   ],
+   "max": [
+    0.2351,
+    0.00526,
+    0.16224
+   ]
+  },
+  "triangles": 3744,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a_L",
+    "key": "end_a",
+    "positionMm": [
+     -36,
+     0,
+     -3.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_end_a_R",
+    "key": "end_a",
+    "positionMm": [
+     -36,
+     0,
+     3.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "R"
+   },
+   {
+    "name": "ANCHOR_end_b_L",
+    "key": "end_b",
+    "positionMm": [
+     -36,
+     0,
+     153.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_end_b_R",
+    "key": "end_b",
+    "positionMm": [
+     -36,
+     0,
+     146.5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "R"
+   }
+  ],
+  "materials": [
+   "anodized_black",
+   "brass_gold",
+   "jacket_blue",
+   "rca_red",
+   "rca_white"
+  ]
+ },
+ {
+  "asset_id": "AST-0613",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0613_lod1.glb",
+  "sha256": "68c2ba41fb9fe121dc4799f9f89847d1234adeb20633b678862ce2ac686683e9",
+  "bytes": 28444,
+  "bbox_m": {
+   "min": [
+    -0.036,
+    -0.01668,
+    -0.01219
+   ],
+   "max": [
+    0.2351,
+    0.00526,
+    0.16219
+   ]
+  },
+  "triangles": 1104,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "anodized_black",
+   "brass_gold",
+   "jacket_blue",
+   "rca_red",
+   "rca_white"
+  ]
+ },
+ {
+  "asset_id": "AST-0441",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0441.glb",
+  "sha256": "136bb14d5ecaf84ad053f31e949623f5cdada4f198b460a8b3d2282b9f30879f",
+  "bytes": 95360,
+  "bbox_m": {
+   "min": [
+    -0.01,
+    -0.0156,
+    -0.00892
+   ],
+   "max": [
+    0.23262,
+    0.00184,
+    0.15892
+   ]
+  },
+  "triangles": 4736,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a_neg",
+    "key": "end_a",
+    "positionMm": [
+     -10,
+     0,
+     -1.7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "speaker",
+    "conductorPolarity": "negative"
+   },
+   {
+    "name": "ANCHOR_end_a_pos",
+    "key": "end_a",
+    "positionMm": [
+     -10,
+     0,
+     1.7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "speaker",
+    "conductorPolarity": "positive"
+   },
+   {
+    "name": "ANCHOR_end_b_neg",
+    "key": "end_b",
+    "positionMm": [
+     -10,
+     0,
+     151.7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "speaker",
+    "conductorPolarity": "negative"
+   },
+   {
+    "name": "ANCHOR_end_b_pos",
+    "key": "end_b",
+    "positionMm": [
+     -10,
+     0,
+     148.3
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "speaker",
+    "conductorPolarity": "positive"
+   }
+  ],
+  "materials": [
+   "jacket_black",
+   "jacket_clear",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0441",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0441_lod1.glb",
+  "sha256": "800be774f12f83c3c1847f62071db89d7c40ad49cdb79059cc83a41e6c7f74b3",
+  "bytes": 30404,
+  "bbox_m": {
+   "min": [
+    -0.01,
+    -0.01543,
+    -0.00887
+   ],
+   "max": [
+    0.23262,
+    0.00179,
+    0.15887
+   ]
+  },
+  "triangles": 1280,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "jacket_black",
+   "jacket_clear",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0444",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0444.glb",
+  "sha256": "e340576367561625151aac6886abd2532210545e0adf3354f49f4a91673b1c88",
+  "bytes": 34224,
+  "bbox_m": {
+   "min": [
+    -0.01,
+    -0.01547,
+    -0.00697
+   ],
+   "max": [
+    0.23147,
+    0.00147,
+    0.15697
+   ]
+  },
+  "triangles": 1600,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -10,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "remote"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -10,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "remote"
+   }
+  ],
+  "materials": [
+   "jacket_blue",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0444",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0444_lod1.glb",
+  "sha256": "0e494ed4c92400547e7a94d8a7bc8358f09c3f113e8cc2137677a140e8a8ca79",
+  "bytes": 12564,
+  "bbox_m": {
+   "min": [
+    -0.01,
+    -0.01531,
+    -0.00692
+   ],
+   "max": [
+    0.23147,
+    0.00127,
+    0.15692
+   ]
+  },
+  "triangles": 448,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "jacket_blue",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0437",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0437.glb",
+  "sha256": "e17319aad2902bb8b570aa6de7b9dd91404b8eea2866c66080592c89953674aa",
+  "bytes": 108824,
+  "bbox_m": {
+   "min": [
+    -0.037,
+    -0.01639,
+    -0.00823
+   ],
+   "max": [
+    0.23211,
+    0.00487,
+    0.161
+   ]
+  },
+  "triangles": 5000,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -37,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "aux35"
+   },
+   {
+    "name": "ANCHOR_end_b_L",
+    "key": "end_b",
+    "positionMm": [
+     -36,
+     0,
+     144
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "L"
+   },
+   {
+    "name": "ANCHOR_end_b_R",
+    "key": "end_b",
+    "positionMm": [
+     -36,
+     0,
+     156
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "rca",
+    "channel": "R"
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "anodized_black",
+   "brass_gold",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0437",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0437_lod1.glb",
+  "sha256": "c5351a0e0571750efae17437aadd783ac73072e99d7626e5c6a4d4c6d80e525b",
+  "bytes": 37968,
+  "bbox_m": {
+   "min": [
+    -0.037,
+    -0.01639,
+    -0.00816
+   ],
+   "max": [
+    0.23157,
+    0.00487,
+    0.161
+   ]
+  },
+  "triangles": 1348,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "abs_black",
+   "anodized_black",
+   "brass_gold",
+   "jacket_black"
+  ]
+ },
+ {
+  "asset_id": "AST-0625",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0625.glb",
+  "sha256": "f73ea3d5e46f67ffab15aafb0423524f600c68456d81d876b1e53e3c268e95aa",
+  "bytes": 35784,
+  "bbox_m": {
+   "min": [
+    -0.022,
+    -0.0161,
+    -0.0076
+   ],
+   "max": [
+    0.2321,
+    0.0035,
+    0.1576
+   ]
+  },
+  "triangles": 1624,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -22,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "optical"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -22,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "optical"
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "fiber_optic",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0625",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0625_lod1.glb",
+  "sha256": "08fd53aecbc1a0175acf42371609d06408ecd72a46fdf6bd830477bb82068c6f",
+  "bytes": 14124,
+  "bbox_m": {
+   "min": [
+    -0.022,
+    -0.01588,
+    -0.00755
+   ],
+   "max": [
+    0.2321,
+    0.0035,
+    0.15755
+   ]
+  },
+  "triangles": 472,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2010s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "abs_black",
+   "fiber_optic",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0453",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/cable/AST-0453.glb",
+  "sha256": "3e05360f90eb53cfdc9c2664145531e85d5d4a4cbaa9e5c7163b9340c6e2400f",
+  "bytes": 37620,
+  "bbox_m": {
+   "min": [
+    -0.032,
+    -0.016,
+    -0.0075
+   ],
+   "max": [
+    0.232,
+    0.00325,
+    0.1575
+   ]
+  },
+  "triangles": 1584,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2020s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "anchors": [
+   {
+    "name": "ANCHOR_end_a",
+    "key": "end_a",
+    "positionMm": [
+     -32,
+     0,
+     0
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "usb"
+   },
+   {
+    "name": "ANCHOR_end_b",
+    "key": "end_b",
+    "positionMm": [
+     -25,
+     0,
+     150
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "maxConnections": 1,
+    "carries": "usb"
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "jacket_black",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0453",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/cable/AST-0453_lod1.glb",
+  "sha256": "4e35b7688ac445942f4173373fa2a2c9d9d71ea6c52a18400a6daf7c8e435711",
+  "bytes": 15964,
+  "bbox_m": {
+   "min": [
+    -0.032,
+    -0.01579,
+    -0.00745
+   ],
+   "max": [
+    0.232,
+    0.00325,
+    0.15745
+   ]
+  },
+  "triangles": 432,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "cable",
+  "style_era": "2020s",
+  "origin": "Centre of the end A conductor exit; sample run loops out along +X and returns to end B at z = +150 mm. Runtime cables are live splines.",
+  "materials": [
+   "abs_black",
+   "jacket_black",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0545",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/installation/AST-0545.glb",
+  "sha256": "7bfae58a8e74c03215a8207057c169407af0d1775ab3fd8d9169cee4927e6ac7",
+  "bytes": 16212,
+  "bbox_m": {
+   "min": [
+    0,
+    -0.00409,
+    -0.00879
+   ],
+   "max": [
+    0.04239,
+    0.00409,
+    0.00879
+   ]
+  },
+  "triangles": 444,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Barrel entry (cable side), on the barrel axis; stud ring +X.",
+  "anchors": [
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     33.595,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "copper",
+   "steel_dark"
+  ]
+ },
+ {
+  "asset_id": "AST-0545",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/installation/AST-0545_lod1.glb",
+  "sha256": "84c7d934a3cf56c16daf80c485f074e7fb124960c36dc4bf67ac8fbd207be1e2",
+  "bytes": 11400,
+  "bbox_m": {
+   "min": [
+    0,
+    -0.00409,
+    -0.00836
+   ],
+   "max": [
+    0.04239,
+    0.00409,
+    0.00836
+   ]
+  },
+  "triangles": 244,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Barrel entry (cable side), on the barrel axis; stud ring +X.",
+  "materials": [
+   "copper",
+   "steel_dark"
+  ]
+ },
+ {
+  "asset_id": "AST-0555",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/installation/AST-0555.glb",
+  "sha256": "6d6b37df47b404fed22d67347f589e683c0d1138ca4336974321ce8428abaf1a",
+  "bytes": 15040,
+  "bbox_m": {
+   "min": [
+    -0.016,
+    0,
+    -0.02
+   ],
+   "max": [
+    0.061,
+    0.026,
+    0.02
+   ]
+  },
+  "triangles": 312,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Clamp seat on the battery post axis (post top plane).",
+  "anchors": [
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "clear_poly",
+   "steel_dark",
+   "steel_zinc",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0555",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/installation/AST-0555_lod1.glb",
+  "sha256": "eb5721db806fccaa0160e702a9aaf5fda51fe4e053d5582507914fe399c7d52e",
+  "bytes": 13020,
+  "bbox_m": {
+   "min": [
+    -0.016,
+    0,
+    -0.02
+   ],
+   "max": [
+    0.061,
+    0.026,
+    0.02
+   ]
+  },
+  "triangles": 264,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Clamp seat on the battery post axis (post top plane).",
+  "materials": [
+   "clear_poly",
+   "steel_dark",
+   "steel_zinc",
+   "tin_plated"
+  ]
+ },
+ {
+  "asset_id": "AST-0251",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/enclosure/AST-0251.glb",
+  "sha256": "04e0e9e4d15be0a3ccb40ef31bfcac57632fa16ba1305a0573583edddf78252e",
+  "bytes": 40480,
+  "bbox_m": {
+   "min": [
+    -0.21,
+    0,
+    -0.01905
+   ],
+   "max": [
+    0.21,
+    0.38,
+    0.35
+   ]
+  },
+  "triangles": 568,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Floor plane under the box (y = 0), centred left-right; front face of the baffle at z = −MDF thickness.",
+  "anchors": [
+   {
+    "name": "ANCHOR_driver_mount",
+    "key": "mount",
+    "positionMm": [
+     0,
+     190,
+     -19.05
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     117,
+     133,
+     350
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     93,
+     133,
+     350
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -180,
+     0,
+     165
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     180,
+     0,
+     165
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "carpet_black",
+   "mdf"
+  ]
+ },
+ {
+  "asset_id": "AST-0251",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/enclosure/AST-0251_lod1.glb",
+  "sha256": "344212732f008a9ccb4e67948489dbbbcd30955912327939b81629ccc38dbf0b",
+  "bytes": 26652,
+  "bbox_m": {
+   "min": [
+    -0.21,
+    0,
+    -0.01905
+   ],
+   "max": [
+    0.21,
+    0.38,
+    0.35
+   ]
+  },
+  "triangles": 376,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Floor plane under the box (y = 0), centred left-right; front face of the baffle at z = −MDF thickness.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "carpet_black",
+   "mdf"
+  ]
+ },
+ {
+  "asset_id": "AST-0252",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/enclosure/AST-0252.glb",
+  "sha256": "73f7f7384dbe8e39c7f0906cbe3dcb3f89131719f366321e39a48763436c005e",
+  "bytes": 43236,
+  "bbox_m": {
+   "min": [
+    -0.3,
+    0,
+    -0.01905
+   ],
+   "max": [
+    0.3,
+    0.38,
+    0.42
+   ]
+  },
+  "triangles": 600,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Floor plane under the box (y = 0), centred left-right; front face of the baffle at z = −MDF thickness.",
+  "anchors": [
+   {
+    "name": "ANCHOR_driver_mount",
+    "key": "mount",
+    "positionMm": [
+     50,
+     190,
+     -19.05
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_speaker_in_pos",
+    "key": "speaker_in_pos",
+    "positionMm": [
+     162,
+     133,
+     420
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_speaker_in_neg",
+    "key": "speaker_in_neg",
+    "positionMm": [
+     138,
+     133,
+     420
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "maxConnections": 2
+   },
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -270,
+     0,
+     200
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     270,
+     0,
+     200
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "carpet_black",
+   "mdf"
+  ]
+ },
+ {
+  "asset_id": "AST-0252",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/enclosure/AST-0252_lod1.glb",
+  "sha256": "6d5e6335bef5470ad676aaeb9c909aedfeb8cfea8f59692a51588b75aa4beeee",
+  "bytes": 29408,
+  "bbox_m": {
+   "min": [
+    -0.3,
+    0,
+    -0.01905
+   ],
+   "max": [
+    0.3,
+    0.38,
+    0.42
+   ]
+  },
+  "triangles": 408,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Floor plane under the box (y = 0), centred left-right; front face of the baffle at z = −MDF thickness.",
+  "materials": [
+   "abs_black",
+   "brass_gold",
+   "carpet_black",
+   "mdf"
+  ]
+ },
+ {
+  "asset_id": "AST-0291",
+  "version": 1,
+  "lod": 0,
+  "glb_path": "assets/library/rack/AST-0291.glb",
+  "sha256": "af9b3afb71c5a4ac0ec57338b4d7dbe6bcf49004f2f4378bad59019fbd609d5c",
+  "bytes": 10860,
+  "bbox_m": {
+   "min": [
+    -0.452,
+    0,
+    -0.304
+   ],
+   "max": [
+    0.452,
+    0.045,
+    0.304
+   ]
+  },
+  "triangles": 444,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Vehicle floor plane under the standoffs (y = 0), centred.",
+  "anchors": [
+   {
+    "name": "ANCHOR_mount_01",
+    "key": "mount",
+    "positionMm": [
+     -410,
+     0,
+     -260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_02",
+    "key": "mount",
+    "positionMm": [
+     -410,
+     0,
+     260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_03",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     -260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_04",
+    "key": "mount",
+    "positionMm": [
+     0,
+     0,
+     260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_05",
+    "key": "mount",
+    "positionMm": [
+     410,
+     0,
+     -260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   },
+   {
+    "name": "ANCHOR_mount_06",
+    "key": "mount",
+    "positionMm": [
+     410,
+     0,
+     260
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "maxConnections": 1
+   }
+  ],
+  "materials": [
+   "abs_black",
+   "anodized_black",
+   "birch_ply",
+   "steel_zinc"
+  ]
+ },
+ {
+  "asset_id": "AST-0291",
+  "version": 1,
+  "lod": 1,
+  "glb_path": "assets/library/rack/AST-0291_lod1.glb",
+  "sha256": "4cf2e050c388b2122bc22f7280e68fef38a81cdf71e6e36707321dd148d0a2f7",
+  "bytes": 9508,
+  "bbox_m": {
+   "min": [
+    -0.452,
+    0,
+    -0.304
+   ],
+   "max": [
+    0.452,
+    0.045,
+    0.304
+   ]
+  },
+  "triangles": 252,
+  "geometry_basis": "illustrative",
+  "preview_only": true,
+  "generator": "scripts/asset-library/generate.ts@pilot-1",
+  "role": "passive",
+  "style_era": "2010s",
+  "origin": "Vehicle floor plane under the standoffs (y = 0), centred.",
+  "materials": [
+   "abs_black",
+   "anodized_black",
+   "birch_ply",
+   "steel_zinc"
+  ]
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "counts": {
+  "brand_aliases": 8,
+  "brands": 113,
+  "manifest": 661,
+  "ports": 10,
+  "qa_gates": 15,
+  "series": 52,
+  "templates": 13,
+  "wire_profiles": 17
+ },
+ "manifest_rows_with_any_dimension": 0,
+ "sku_candidates_without_brand_match": [],
+ "source_id_collisions": [
+  {
+   "asset_ids": [
+    "AST-0647",
+    "AST-0653"
+   ],
+   "resolution": "kept both rows; natural key is (source_sheet, source_id, category)",
+   "source_id": "EXT-PRO-01",
+   "source_sheet": "Additional generic"
+  },
+  {
+   "asset_ids": [
+    "AST-0648",
+    "AST-0654"
+   ],
+   "resolution": "kept both rows; natural key is (source_sheet, source_id, category)",
+   "source_id": "EXT-PRO-02",
+   "source_sheet": "Additional generic"
+  },
+  {
+   "asset_ids": [
+    "AST-0649",
+    "AST-0655"
+   ],
+   "resolution": "kept both rows; natural key is (source_sheet, source_id, category)",
+   "source_id": "EXT-PRO-03",
+   "source_sheet": "Additional generic"
+  }
+ ],
+ "sources": {
+  "catalog": {
+   "file": "Ander_Automotive_Customization_Catalog_1990-2026_v2_Mockup_Expanded.xlsx",
+   "sha256": "3b4119511fcc24a0367200d6b1f398d7cd9695fada5513d3e4b3cdd8b39fc3b4"
+  },
+  "production": {
+   "file": "Ander_3D_Asset_Production_1990-2026.xlsx",
+   "sha256": "28730253b3caa58d877989093a31f83d88882d1c9e0c18c0ab83e286524f6d9f"
+  }
+ }
+}

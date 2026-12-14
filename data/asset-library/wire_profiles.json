@@ -1,0 +1,189 @@
+[
+ {
+  "awg_number": 0,
+  "bare_equiv_area_mm2": 53.47512073211765,
+  "bare_equiv_diameter_mm": 8.251462802171464,
+  "display_gauge": "1/0 (0)",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-00"
+ },
+ {
+  "awg_number": 1,
+  "bare_equiv_area_mm2": 42.40769870561866,
+  "bare_equiv_diameter_mm": 7.348139832175749,
+  "display_gauge": "1",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-01"
+ },
+ {
+  "awg_number": 2,
+  "bare_equiv_area_mm2": 33.630834019349614,
+  "bare_equiv_diameter_mm": 6.543707496202785,
+  "display_gauge": "2",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-02"
+ },
+ {
+  "awg_number": 3,
+  "bare_equiv_area_mm2": 26.67046388648274,
+  "bare_equiv_diameter_mm": 5.827339813045133,
+  "display_gauge": "3",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-03"
+ },
+ {
+  "awg_number": 4,
+  "bare_equiv_area_mm2": 21.15063942544283,
+  "bare_equiv_diameter_mm": 5.189395968020595,
+  "display_gauge": "4",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-04"
+ },
+ {
+  "awg_number": 5,
+  "bare_equiv_area_mm2": 16.773219618869266,
+  "bare_equiv_diameter_mm": 4.621290567717205,
+  "display_gauge": "5",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-05"
+ },
+ {
+  "awg_number": 6,
+  "bare_equiv_area_mm2": 13.301767890969138,
+  "bare_equiv_diameter_mm": 4.11537809850691,
+  "display_gauge": "6",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-06"
+ },
+ {
+  "awg_number": 7,
+  "bare_equiv_area_mm2": 10.54878151277346,
+  "bare_equiv_diameter_mm": 3.6648500338805654,
+  "display_gauge": "7",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-07"
+ },
+ {
+  "awg_number": 8,
+  "bare_equiv_area_mm2": 8.365564060081022,
+  "bare_equiv_diameter_mm": 3.2636432058836333,
+  "display_gauge": "8",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-08"
+ },
+ {
+  "awg_number": 9,
+  "bare_equiv_area_mm2": 6.634193907474303,
+  "bare_equiv_diameter_mm": 2.9063582075231835,
+  "display_gauge": "9",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-09"
+ },
+ {
+  "awg_number": 10,
+  "bare_equiv_area_mm2": 5.261154954510373,
+  "bare_equiv_diameter_mm": 2.5881867280128636,
+  "display_gauge": "10",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-10"
+ },
+ {
+  "awg_number": 11,
+  "bare_equiv_area_mm2": 4.172285561955634,
+  "bare_equiv_diameter_mm": 2.304846842939783,
+  "display_gauge": "11",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-11"
+ },
+ {
+  "awg_number": 12,
+  "bare_equiv_area_mm2": 3.308772876111477,
+  "bare_equiv_diameter_mm": 2.052525388493948,
+  "display_gauge": "12",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-12"
+ },
+ {
+  "awg_number": 13,
+  "bare_equiv_area_mm2": 2.623976183585927,
+  "bare_equiv_diameter_mm": 1.8278266442375917,
+  "display_gauge": "13",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-13"
+ },
+ {
+  "awg_number": 14,
+  "bare_equiv_area_mm2": 2.080907717098377,
+  "bare_equiv_diameter_mm": 1.627726633791505,
+  "display_gauge": "14",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-14"
+ },
+ {
+  "awg_number": 15,
+  "bare_equiv_area_mm2": 1.6502348436569876,
+  "bare_equiv_diameter_mm": 1.449532428420946,
+  "display_gauge": "15",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-15"
+ },
+ {
+  "awg_number": 16,
+  "bare_equiv_area_mm2": 1.3086957277552627,
+  "bare_equiv_diameter_mm": 1.2908459058322814,
+  "display_gauge": "16",
+  "jacket_od_mm": null,
+  "material_options": "OFC / CCA; record actual jacket OD",
+  "min_bend_radius_mm": null,
+  "note": "Nominal solid round AWG equivalent; stranded cable geometry differs.",
+  "profile_id": "AWG-16"
+ }
+]
