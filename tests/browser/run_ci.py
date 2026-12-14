@@ -15,7 +15,7 @@ ART = ROOT / "artifacts" / "browser"
 REPORT = ROOT / "playwright-report"
 LEGACY = ["sprint2a_checks.py", "sprint2b_checks.py", "sprint3a_checks.py",
           "sprint3b_checks.py", "sprint3c_checks.py", "dashboard_checks.py"]
-GUEST = LEGACY + ["manufacturer_checks.py", "responsive_checks.py"]
+GUEST = LEGACY + ["manufacturer_checks.py", "responsive_checks.py", "asset_library_checks.py"]
 AUTH = ["auth_checks.py"]
 MIN_LEGACY = 178
 
@@ -25,7 +25,7 @@ def assess(name, log, code):
     issues = sum(map(int, re.findall(r"^(?:CONSOLE ISSUES|PAGE ERRORS):\s*(\d+)", log, re.M)))
     console = re.findall(r"^CONSOLE ERRORS:\s*(.*)$", log, re.M)
     issues += sum(value.strip() != "[]" for value in console)
-    minimum = 9 if name == "manufacturer_checks.py" else 26 if name == "responsive_checks.py" else 1
+    minimum = 9 if name == "manufacturer_checks.py" else 26 if name == "responsive_checks.py" else 9 if name == "asset_library_checks.py" else 1
     summary_required = name in LEGACY + AUTH
     summary_present = bool(re.search(r"^(?:CONSOLE ISSUES|PAGE ERRORS|CONSOLE ERRORS):", log, re.M))
     ok = code == 0 and not failed and not issues and passed >= minimum and (summary_present or not summary_required)

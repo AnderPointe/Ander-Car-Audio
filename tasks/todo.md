@@ -59,6 +59,20 @@
 - [ ] Apply 0006 (after 0005) and run the dry run, then `--write`, from the owner's machine with the service-role key
 - [ ] Wire DB vehicles into the 3D Garage selector (currently reads static presets)
 
+## 3D asset library (brief: Claude_Ander_3D_Asset_Implementation_Prompt.md)
+- [x] Import both workbooks idempotently (661 rows, aliases, collisions reported) — `data/asset-library/`
+- [x] Migration 0008 + rollback + DB tests (scratch Postgres) — staging review only, not applied to any Supabase project
+- [x] Pilot: 50 generic preview GLBs (LOD0/LOD1), typed anchors, thumbnails, `/assets` viewer
+- [x] Connection rules + bench reducer (snap, route, undo/redo) with tests
+- [ ] Owner: confirm licence for generated assets (registered as AnderPointe-owned, redistribution allowed)
+- [ ] Owner: choose forward axis for assets (repo −Z, brief +Z) — pilot uses −Z
+- [ ] Brand research for 113 brands (official catalogs, manuals, archived catalogs; provenance + date)
+- [ ] Dimensions from manufacturer drawings → re-cut geometry, clear Q02/Q03 per asset
+- [ ] SKU identity verification for 82 candidates (Q01) before any SKU mesh
+- [ ] Bench drag-and-drop UI + save layouts in `builds.project_json`
+- [ ] Move GLBs to Supabase Storage with signed URLs (needs project approval)
+- [ ] Batches 2+: remaining 445 generic rows (Lighting 103, Integration 14, …)
+
 ## Sprint 3 — Visualization & Fabrication (not started — waits on 2B gates)
 - [ ] Expedition MAX vehicle model · 3D garage & camera zones · rack placement · collisions
 - [ ] PBR materials & lighting · BOM · PDF packet · DXF + STEP · read-only sharing · perf verification

@@ -1,0 +1,50 @@
+[
+ {
+  "alias": "Boss Elite",
+  "brand_id": "BR009",
+  "reason": "product line of Boss Audio",
+  "source_id": "BR098"
+ },
+ {
+  "alias": "Crunch Ground Pounder",
+  "brand_id": "BR014",
+  "reason": "product series of Crunch",
+  "source_id": "BR117"
+ },
+ {
+  "alias": "Hifonics Brutus",
+  "brand_id": "BR030",
+  "reason": "product series of Hifonics",
+  "source_id": "BR114"
+ },
+ {
+  "alias": "LC2i (AudioControl)",
+  "brand_id": "BR004",
+  "reason": "product name, not a brand",
+  "source_id": "BR093"
+ },
+ {
+  "alias": "PPI",
+  "brand_id": "BR058",
+  "reason": "abbreviation of Precision Power",
+  "source_id": "BR110"
+ },
+ {
+  "alias": "RF Power",
+  "brand_id": "BR064",
+  "reason": "product series of Rockford Fosgate",
+  "source_id": "BR108"
+ },
+ {
+  "alias": "RF Punch",
+  "brand_id": "BR064",
+  "reason": "product series of Rockford Fosgate",
+  "source_id": "BR107"
+ },
+ {
+  "alias": "SMD / Steve Meade Designs",
+  "brand_id": "BR094",
+  "reason": "long and short name in one row",
+  "source_id": "BR094"
+ }
+]

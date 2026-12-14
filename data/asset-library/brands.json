@@ -1,0 +1,2225 @@
+[
+ {
+  "brand_id": "BR001",
+  "categories": [
+   "Head Units",
+   "Speakers",
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Alpine",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR002",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "American Bass",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR003",
+  "categories": [
+   "Amplifiers",
+   "DSP",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "ARC Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR004",
+  "categories": [
+   "DSP",
+   "Amplifiers",
+   "Line Drivers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "AudioControl",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR005",
+  "categories": [
+   "Amplifiers",
+   "DSP",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Audison",
+  "official_catalog_url": null,
+  "origin_country": "Italy",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR006",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "B2 Audio",
+  "official_catalog_url": null,
+  "origin_country": "Norway",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR007",
+  "categories": [
+   "Subwoofers",
+   "Powered Bass Tubes"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Bazooka",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR008",
+  "categories": [
+   "Head Units",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Blaupunkt",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR009",
+  "categories": [
+   "Head Units",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Boss Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR010",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Cerwin-Vega Mobile",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR011",
+  "categories": [
+   "Head Units",
+   "Multimedia"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Clarion",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR012",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Crescendo Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR013",
+  "categories": [
+   "Amplifiers",
+   "Subwoofers",
+   "Batteries"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Crossfire",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR014",
+  "categories": [
+   "Amplifiers",
+   "Speakers",
+   "Subs"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Crunch",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR015",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "CT Sounds",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR016",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "DD Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR017",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Deaf Bonce",
+  "official_catalog_url": null,
+  "origin_country": "Russia",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR018",
+  "categories": [
+   "Speakers",
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Diamond Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR019",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Digital Designs",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR020",
+  "categories": [
+   "Speakers",
+   "Subwoofers",
+   "Amplifiers",
+   "Lighting"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "DS18",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR021",
+  "categories": [
+   "Head Units",
+   "Source Units"
+  ],
+  "era_hint": "1990s-2010s",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s"
+  ],
+  "name": "Eclipse",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR022",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "2000s-2010s",
+  "eras": [
+   "2000s",
+   "2010s"
+  ],
+  "name": "Elemental Designs",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR023",
+  "categories": [
+   "Speakers",
+   "Amplifiers",
+   "Marine"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Exile Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR024",
+  "categories": [
+   "Speakers",
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Focal",
+  "official_catalog_url": null,
+  "origin_country": "France",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR025",
+  "categories": [
+   "Subwoofers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Fi Car Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR026",
+  "categories": [
+   "Speakers",
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Gladen",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR027",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Ground Zero",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR028",
+  "categories": [
+   "Speakers",
+   "Subwoofers",
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Hertz",
+  "official_catalog_url": null,
+  "origin_country": "Italy",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR029",
+  "categories": [
+   "DSP",
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Helix",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR030",
+  "categories": [
+   "Amplifiers",
+   "Subwoofers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Hifonics",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR031",
+  "categories": [
+   "Speakers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Hybrid Audio Technologies",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR032",
+  "categories": [
+   "Speakers",
+   "Subwoofers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Image Dynamics",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR033",
+  "categories": [
+   "Speakers",
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Infinity",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR034",
+  "categories": [
+   "Speakers",
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "JBL",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR035",
+  "categories": [
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "JVC",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR036",
+  "categories": [
+   "Head Units",
+   "Amplifiers",
+   "Speakers",
+   "Dash Cameras"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Kenwood",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR037",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers",
+   "Powered Bass"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Kicker",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR038",
+  "categories": [
+   "AGM Batteries"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Kinetik",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR039",
+  "categories": [
+   "Wiring",
+   "RCA",
+   "Accessories"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Knukonceptz",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR040",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "JL Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR041",
+  "categories": [
+   "Amplifiers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Lanzar",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR042",
+  "categories": [
+   "Lithium Batteries"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Limitless Lithium",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR043",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Massive Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR044",
+  "categories": [
+   "DSP Amplifiers",
+   "Processors"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Match",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR045",
+  "categories": [
+   "Speakers",
+   "Amplifiers",
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "MB Quart",
+  "official_catalog_url": null,
+  "origin_country": "Germany/USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR046",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers",
+   "Lighting"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Memphis Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR047",
+  "categories": [
+   "High Output Alternators"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Mechman",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR048",
+  "categories": [
+   "Speakers",
+   "Subwoofers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Morel",
+  "official_catalog_url": null,
+  "origin_country": "Israel",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR049",
+  "categories": [
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Mosconi",
+  "official_catalog_url": null,
+  "origin_country": "Italy",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR050",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "MTX Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR051",
+  "categories": [
+   "Amplifiers",
+   "Wiring",
+   "DSP",
+   "Speakers"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "NVX",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR052",
+  "categories": [
+   "AGM Batteries"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Odyssey",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR053",
+  "categories": [
+   "Amplifiers",
+   "Subwoofers",
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Orion",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR054",
+  "categories": [
+   "Head Units",
+   "Speakers",
+   "Subwoofers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Pioneer",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR055",
+  "categories": [
+   "Amplifiers",
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Planet Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR056",
+  "categories": [
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Polk Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR057",
+  "categories": [
+   "Head Units",
+   "Amplifiers",
+   "Subwoofers",
+   "EQ"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Power Acoustik",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR058",
+  "categories": [
+   "Amplifiers",
+   "Speakers",
+   "Processors"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Precision Power",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR059",
+  "categories": [
+   "Amplifiers",
+   "Subwoofers",
+   "Wiring"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Phoenix Gold",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR060",
+  "categories": [
+   "Midrange",
+   "Tweeters",
+   "Pro Audio"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "PRV Audio",
+  "official_catalog_url": null,
+  "origin_country": "Brazil/USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR061",
+  "categories": [
+   "Speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Rainbow",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR062",
+  "categories": [
+   "Subwoofers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "RE Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR063",
+  "categories": [
+   "Subwoofers"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Resilient Sounds",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR064",
+  "categories": [
+   "Subwoofers",
+   "Speakers",
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Rockford Fosgate",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR065",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers",
+   "Wiring"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Skar Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR066",
+  "categories": [
+   "Wiring",
+   "Accessories",
+   "Lithium"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Sky High Car Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR067",
+  "categories": [
+   "Head Units",
+   "Speakers",
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Sony",
+  "official_catalog_url": null,
+  "origin_country": "Japan",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR068",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "SoundQubed",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR069",
+  "categories": [
+   "Amplifiers",
+   "Head Units",
+   "Subwoofers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Soundstream",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR070",
+  "categories": [
+   "Amplifiers",
+   "Processors"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Stetsom",
+  "official_catalog_url": null,
+  "origin_country": "Brazil",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR071",
+  "categories": [
+   "Wiring",
+   "Install Kits",
+   "Head Units",
+   "Batteries"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Stinger",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR072",
+  "categories": [
+   "Subwoofers",
+   "Amplifiers",
+   "Speakers",
+   "Batteries"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Sundown Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR073",
+  "categories": [
+   "Amplifiers",
+   "Processors"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Taramps",
+  "official_catalog_url": null,
+  "origin_country": "Brazil",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR074",
+  "categories": [
+   "Speakers",
+   "Amplifiers",
+   "Lighting"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Wet Sounds",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR075",
+  "categories": [
+   "AGM Batteries",
+   "Lithium",
+   "Chargers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "XS Power",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR076",
+  "categories": [
+   "Amplifiers",
+   "DSP"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Zapco",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR077",
+  "categories": [
+   "Enclosures"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Atrend",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR078",
+  "categories": [
+   "Enclosures"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "QPower",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR079",
+  "categories": [
+   "Install Kits",
+   "Wiring",
+   "Adapters",
+   "Bluetooth"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Scosche",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR080",
+  "categories": [
+   "Dash Kits",
+   "Harnesses",
+   "Antennas",
+   "Axxess"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Metra",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR081",
+  "categories": [
+   "Vehicle interfaces"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Axxess",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR082",
+  "categories": [
+   "Vehicle interfaces",
+   "LOC",
+   "adapters"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "PAC",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR083",
+  "categories": [
+   "Radio integration modules"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "iDatalink Maestro",
+  "official_catalog_url": null,
+  "origin_country": "Canada",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR084",
+  "categories": [
+   "Subwoofers",
+   "amps",
+   "wiring"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "AudioPipe",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR085",
+  "categories": [
+   "Wiring"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Massive Wire",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR086",
+  "categories": [
+   "Amplifiers",
+   "lithium",
+   "accessories"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Down4Sound",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "High",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR087",
+  "categories": [
+   "Enclosures",
+   "Amplifier Racks"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Gately Audio",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR088",
+  "categories": [
+   "High Output Alternators"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Singer Alternators",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR089",
+  "categories": [
+   "High Output Alternators"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Excessive Amperage",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR090",
+  "categories": [
+   "AGM Batteries"
+  ],
+  "era_hint": "2000s-2020s",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "NorthStar",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR091",
+  "categories": [
+   "AGM Batteries"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Fullriver",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR092",
+  "categories": [
+   "Amplifiers",
+   "lithium",
+   "accessories"
+  ],
+  "era_hint": "2020s-Current",
+  "eras": [
+   "2020s"
+  ],
+  "name": "D4S",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR094",
+  "categories": [
+   "Meters",
+   "tools",
+   "accessories"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "SMD",
+  "official_catalog_url": null,
+  "origin_country": null,
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR095",
+  "categories": [
+   "Stinger",
+   "PAC",
+   "EchoMaster"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "AAMP Global",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR096",
+  "categories": [
+   "Camera integrations"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "EchoMaster",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR097",
+  "categories": [
+   "Retro head units"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "RetroSound",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR099",
+  "categories": [
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Jensen",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR100",
+  "categories": [
+   "Head Units"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Dual",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR101",
+  "categories": [
+   "Android head units"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Atoto",
+  "official_catalog_url": null,
+  "origin_country": "China",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR102",
+  "categories": [
+   "Android head units"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Eonon",
+  "official_catalog_url": null,
+  "origin_country": "China",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR103",
+  "categories": [
+   "Android head units"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Joying",
+  "official_catalog_url": null,
+  "origin_country": "China",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR104",
+  "categories": [
+   "High-end amplifiers",
+   "DSP"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Brax",
+  "official_catalog_url": null,
+  "origin_country": "Germany",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR105",
+  "categories": [
+   "Speakers",
+   "amplifiers"
+  ],
+  "era_hint": "1990s-2000s",
+  "eras": [
+   "1990s",
+   "2000s"
+  ],
+  "name": "A/D/S/",
+  "official_catalog_url": null,
+  "origin_country": "USA/Germany",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR106",
+  "categories": [
+   "Amplifiers",
+   "speakers"
+  ],
+  "era_hint": "1990s-2010s",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s"
+  ],
+  "name": "Coustic",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR109",
+  "categories": [
+   "Subwoofers",
+   "amplifiers"
+  ],
+  "era_hint": "1990s-2010s",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s"
+  ],
+  "name": "Audiobahn",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR111",
+  "categories": [
+   "Subwoofers",
+   "amplifiers",
+   "speakers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Cadence",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR112",
+  "categories": [
+   "Amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Celestra",
+  "official_catalog_url": null,
+  "origin_country": "Italy",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR113",
+  "categories": [
+   "Speakers",
+   "amplifiers"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "DLS",
+  "official_catalog_url": null,
+  "origin_country": "Sweden",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR115",
+  "categories": [
+   "Speakers",
+   "amplifiers",
+   "DSP"
+  ],
+  "era_hint": "2010s-Current",
+  "eras": [
+   "2010s",
+   "2020s"
+  ],
+  "name": "Xcelsus",
+  "official_catalog_url": null,
+  "origin_country": "Sweden",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR116",
+  "categories": [
+   "Speakers",
+   "subwoofers",
+   "amplifiers"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Vibe Audio",
+  "official_catalog_url": null,
+  "origin_country": "UK",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR118",
+  "categories": [
+   "Install accessories"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Raptor",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Low",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR119",
+  "categories": [
+   "Install accessories"
+  ],
+  "era_hint": "1990s-Current",
+  "eras": [
+   "1990s",
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "Install Bay",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ },
+ {
+  "brand_id": "BR120",
+  "categories": [
+   "Wiring",
+   "accessories"
+  ],
+  "era_hint": "2000s-Current",
+  "eras": [
+   "2000s",
+   "2010s",
+   "2020s"
+  ],
+  "name": "T-Spec",
+  "official_catalog_url": null,
+  "origin_country": "USA",
+  "priority": "Medium",
+  "research_status": "not_started",
+  "source_sheet": "Brand_Research"
+ }
+]
