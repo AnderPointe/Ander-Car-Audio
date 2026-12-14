@@ -1,0 +1,82 @@
+[
+ {
+  "anchor_key": "batt_pos",
+  "direction": "input/output",
+  "domain": "Power",
+  "polarity": "Positive",
+  "port_family": "DC power",
+  "validation_required": "Voltage/current limit; lug or terminal size"
+ },
+ {
+  "anchor_key": "ground",
+  "direction": "return",
+  "domain": "Power",
+  "polarity": "Negative",
+  "port_family": "DC return",
+  "validation_required": "Ground return path; terminal size"
+ },
+ {
+  "anchor_key": "remote",
+  "direction": "input/output",
+  "domain": "Control",
+  "polarity": "As specified",
+  "port_family": "Remote turn-on",
+  "validation_required": "Trigger voltage and direction"
+ },
+ {
+  "anchor_key": "rca_in / rca_out",
+  "direction": "input/output",
+  "domain": "Analog signal",
+  "polarity": "Signal + shield",
+  "port_family": "RCA audio",
+  "validation_required": "Channel; male/female; signal level"
+ },
+ {
+  "anchor_key": "speaker_pos / speaker_neg",
+  "direction": "output/input",
+  "domain": "Amplified audio",
+  "polarity": "+/−",
+  "port_family": "Speaker output",
+  "validation_required": "Channel; impedance and power handling"
+ },
+ {
+  "anchor_key": "bt_rx / bt_tx",
+  "direction": "logical",
+  "domain": "Wireless audio",
+  "polarity": "N/A",
+  "port_family": "Bluetooth",
+  "validation_required": "Codec/profile; no physical wire"
+ },
+ {
+  "anchor_key": "optical_in / optical_out",
+  "direction": "input/output",
+  "domain": "Digital audio",
+  "polarity": "N/A",
+  "port_family": "Optical",
+  "validation_required": "Protocol, connector"
+ },
+ {
+  "anchor_key": "usb",
+  "direction": "as specified",
+  "domain": "Data/power",
+  "polarity": "As specified",
+  "port_family": "USB",
+  "validation_required": "Connector variant, power/data capability"
+ },
+ {
+  "anchor_key": "mount_01..N",
+  "direction": "attachment",
+  "domain": "Mechanical",
+  "polarity": "N/A",
+  "port_family": "Mount",
+  "validation_required": "Fastener, load, mounting plane"
+ },
+ {
+  "anchor_key": "end_a / end_b",
+  "direction": "endpoint",
+  "domain": "Path geometry",
+  "polarity": "As specified",
+  "port_family": "Cable endpoint",
+  "validation_required": "Mating port and bend constraint"
+ }
+]

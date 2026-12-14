@@ -1,0 +1,107 @@
+[
+ {
+  "acceptance_requirement": "Exact manufacturer model, variant and era documented",
+  "applies_to": "SKU approval",
+  "area": "Identity",
+  "gate_id": "Q01",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Width/height/depth and all critical mounting dimensions from reliable source",
+  "applies_to": "Fitment approval",
+  "area": "Dimensions",
+  "gate_id": "Q02",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "GLB bounding box matches documented dimensions; meters converted once",
+  "applies_to": "Fitment approval",
+  "area": "Scale",
+  "gate_id": "Q03",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Typed anchors aligned to physical connectors/mounts; no invalid mating",
+  "applies_to": "Interactive release",
+  "area": "Anchors",
+  "gate_id": "Q04",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Distinct meshes and physically plausible materials; decal rights verified",
+  "applies_to": "Distribution",
+  "area": "Materials",
+  "gate_id": "Q05",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Source, rights, author and permitted redistribution recorded",
+  "applies_to": "Distribution",
+  "area": "License",
+  "gate_id": "Q06",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Actual jacket OD and bend radius verified for installation; nominal AWG not OD",
+  "applies_to": "Fitment approval",
+  "area": "Cable",
+  "gate_id": "Q07",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Voltage, chemistry, fuse, wire material/length/temperature and equipment ratings validated separately",
+  "applies_to": "Electrical approval",
+  "area": "Electrical",
+  "gate_id": "Q08",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Driver-specific cutout, excursion, net volume and port design checked",
+  "applies_to": "Fitment approval",
+  "area": "Enclosure",
+  "gate_id": "Q09",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Vehicle-specific PCD, bore, offset, load rating, brakes and tire clearance verified",
+  "applies_to": "Fitment approval",
+  "area": "Wheel",
+  "gate_id": "Q10",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Unverified assets visibly marked preview-only; prevent approval",
+  "applies_to": "Interactive release",
+  "area": "Preview",
+  "gate_id": "Q11",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Desktop/mobile load, render, drag, snap and save verified",
+  "applies_to": "Staging",
+  "area": "Runtime",
+  "gate_id": "Q12",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "RLS, cross-tenant access, file authorization, migration rollback tested",
+  "applies_to": "Staging",
+  "area": "Security",
+  "gate_id": "Q13",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Lint, typecheck, tests and production build pass",
+  "applies_to": "Staging",
+  "area": "Regression",
+  "gate_id": "Q14",
+  "severity": "Block"
+ },
+ {
+  "acceptance_requirement": "Every asset row accounted for, including blocked research",
+  "applies_to": "Batch reporting",
+  "area": "Coverage",
+  "gate_id": "Q15",
+  "severity": "Report"
+ }
+]

@@ -25,7 +25,7 @@ REPORT = ROOT / "playwright-report"
 BASELINES = ROOT / "tests" / "browser" / "baselines"
 LEGACY = ["sprint2a_checks.py", "sprint2b_checks.py", "sprint3a_checks.py",
           "sprint3b_checks.py", "sprint3c_checks.py", "dashboard_checks.py"]
-GUEST = LEGACY + ["manufacturer_checks.py", "responsive_checks.py"]
+GUEST = LEGACY + ["manufacturer_checks.py", "responsive_checks.py", "asset_library_checks.py"]
 AUTH = ["auth_checks.py"]
 # Minimum distinct passing checks per suite (the counts each suite asserts today).
 MINIMUM = {"sprint2a_checks.py": 27, "sprint2b_checks.py": 16, "sprint3a_checks.py": 33,

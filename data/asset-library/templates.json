@@ -1,0 +1,106 @@
+[
+ {
+  "anchor_candidates": "speaker_pos; speaker_neg; optional second coil",
+  "materials": "Rubber / paper or composite / steel",
+  "mesh_parts": "Cone, surround, basket, magnet, terminals",
+  "mounting_rule": "Baffle plane; screw pattern; rear clearance",
+  "reference_views": "Front / rear / side / terminal / drawing",
+  "template_id": "driver"
+ },
+ {
+  "anchor_candidates": "power_pos; ground; optional data_in/out",
+  "materials": "Plastic / emissive / rubber",
+  "mesh_parts": "Housing, lens or strip, emitter, lead",
+  "mounting_rule": "Surface or socket; keep cable exit clear",
+  "reference_views": "Front / side / base / connector",
+  "template_id": "lighting"
+ },
+ {
+  "anchor_candidates": "power; ground; harness; RCA; antenna; optional USB",
+  "materials": "Plastic / glass / metal",
+  "mesh_parts": "Faceplate, screen, knobs, chassis, sockets",
+  "mounting_rule": "Dash opening; rear harness clearance",
+  "reference_views": "Front / rear / side / mounting drawing",
+  "template_id": "radio"
+ },
+ {
+  "anchor_candidates": "speaker_input; driver_mount; optional port",
+  "materials": "Wood / carpet / vinyl / acrylic",
+  "mesh_parts": "Panels, cutouts, port, terminal, braces",
+  "mounting_rule": "Vehicle anchor and baffle plane",
+  "reference_views": "Dimension drawing / interior / exterior",
+  "template_id": "enclosure"
+ },
+ {
+  "anchor_candidates": "mounting_points; cable_passages",
+  "materials": "Wood / aluminum / acrylic",
+  "mesh_parts": "Base, supports, panels, ventilation, brackets",
+  "mounting_rule": "Floor or wall anchor; service clearance",
+  "reference_views": "Drawing / top / side / underside",
+  "template_id": "rack"
+ },
+ {
+  "anchor_candidates": "hub_center; lug_positions; tire_seat",
+  "materials": "Painted or machined alloy / steel",
+  "mesh_parts": "Barrel, hub, spokes, lug seats",
+  "mounting_rule": "Hub mating plane; bolt circle",
+  "reference_views": "Front / rear / profile / dimensions",
+  "template_id": "wheel"
+ },
+ {
+  "anchor_candidates": "batt_pos; ground; remote; RCA_in; speaker_out",
+  "materials": "Anodized metal / ABS / decal",
+  "mesh_parts": "Case, fins, end plates, sockets, label",
+  "mounting_rule": "Mounting feet; vent clearance",
+  "reference_views": "Top / bottom / both ends / drawing",
+  "template_id": "amplifier"
+ },
+ {
+  "anchor_candidates": "end_a; end_b; optional branch",
+  "materials": "Rubber / copper / plated metal",
+  "mesh_parts": "Spline jacket, conductor ends, plugs, strain relief",
+  "mounting_rule": "Flexible path; bend radius; connector clearance",
+  "reference_views": "Connector photos / jacket OD / bend radius",
+  "template_id": "cable"
+ },
+ {
+  "anchor_candidates": "power_in; power_out",
+  "materials": "Metal / clear plastic / ceramic",
+  "mesh_parts": "Fuse element, contacts, housing or holder",
+  "mounting_rule": "Bolt or panel mounting; cover access",
+  "reference_views": "Top / bottom / terminal / drawing",
+  "template_id": "protection"
+ },
+ {
+  "anchor_candidates": "input; output_1..N; optional ground",
+  "materials": "Metal / plastic",
+  "mesh_parts": "Body, studs, ports, optional fuses and cover",
+  "mounting_rule": "Mount base; service access",
+  "reference_views": "Top / end / terminal / drawing",
+  "template_id": "distribution"
+ },
+ {
+  "anchor_candidates": "positive; negative; optional BMS",
+  "materials": "ABS / metal / decal",
+  "mesh_parts": "Case, terminals, cover, labels, optional BMS",
+  "mounting_rule": "Tray and restraint; terminal clearance",
+  "reference_views": "Top / sides / terminals / drawing",
+  "template_id": "battery"
+ },
+ {
+  "anchor_candidates": "power; ground; inputs; outputs; optional remote/data",
+  "materials": "Metal / plastic / decal",
+  "mesh_parts": "Case, controls, input/output panel",
+  "mounting_rule": "Mount surface; access for connectors",
+  "reference_views": "Top / both ends / connector detail",
+  "template_id": "processor"
+ },
+ {
+  "anchor_candidates": "Component-specific; no assumed electrical ports",
+  "materials": "Component-specific",
+  "mesh_parts": "Component-specific body, fasteners and interfaces",
+  "mounting_rule": "Model actual mounting or attachment",
+  "reference_views": "Multiple views / measurements",
+  "template_id": "hardware"
+ }
+]
