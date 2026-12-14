@@ -44,8 +44,12 @@ export default function Viewport({ geometry, cargoMm, fit, proxies = [] }: Props
           {geometry.panels.map((p) => (
             <mesh key={p.name} position={p.position.map(m) as [number, number, number]}>
               <boxGeometry args={p.size.map(m) as [number, number, number]} />
-              <meshStandardMaterial color="#a8865a" roughness={0.85} />
-              <Edges color={edge} />
+              {p.material === 'acrylic' ? (
+                <meshStandardMaterial color="#cfeaf7" roughness={0.05} metalness={0} transparent opacity={0.28} depthWrite={false} />
+              ) : (
+                <meshStandardMaterial color="#a8865a" roughness={0.85} />
+              )}
+              <Edges color={p.material === 'acrylic' ? '#7dd3fc' : edge} />
             </mesh>
           ))}
           {geometry.drivers.map((dr, i) => (

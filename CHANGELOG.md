@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Acrylic top window (branch feat/cargo-bay-acrylic; draft, not merged)
+- Enclosure tab: optional acrylic window routed into the top panel. Sheet length/width/thickness and ledge are inputs; the engine places a rabbet pocket over the air chamber (clear of side walls, inner baffle and slot-port channel), turns the sheet 90° when only that fits, cuts the viewing opening inside the ledge and spaces screw holes on the ledge midline.
+- Cut list splits Top / bottom into "Top (acrylic window)" and "Bottom"; the SVG draws the pocket (dashed), opening and holes; the R12 DXF puts the pocket on `POCKET_<depth>MM`, the opening on `CUT` and holes as `DRILL` circles. Same export gate and PLANNING ONLY stamp; never labelled CNC-ready.
+- Warnings: WINDOW_TOO_LARGE / WINDOW_LIP_TOO_WIDE / WINDOW_PANEL_TOO_THIN (critical, block export), WINDOW_PROUD (sheet thicker than the pocket can be).
+- Planning defaults (0.5 mm fit gap, ≤100 mm screw spacing, Ø4.4 mm holes, ≥6.35 mm wood under the pocket) are labelled in the UI. Box volume ignores the window. The sheet is not in the board count or BOM yet.
+- 3D preview splits the top around the opening and shows a clear pane. Project schema adds `enclosure.acrylicWindow` (default off); older builds load unchanged.
+- Fixes found while reviewing the owner-supplied `cutSheetGenerator.ts` draft: its lip offset `(pocket + view)/4` put the screw holes inside the viewing opening; covered by a regression test.
+
 ## Unreleased — Browser CI (proposed)
 - Adds Python Playwright regression workflow, strict legacy result parsing, isolated guest/signed-out builds and desktop/tablet/mobile theme captures. No browser results claimed until Actions finishes.
 

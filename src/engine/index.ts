@@ -3,6 +3,7 @@ export * from './units';
 export * from './electrical';
 export * from './impedance';
 export * from './enclosure';
+export * from './window';
 export * from './compatibility';
 export * from './geometry';
 export * from './fabrication';

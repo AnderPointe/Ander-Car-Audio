@@ -5,7 +5,7 @@ import { applySubwoofer } from '@/catalog/apply';
 import { componentById } from '@/catalog/catalog';
 import { CatalogBadge, CatalogSelect } from '../ui/catalog';
 import { Fabrication } from './Fabrication';
-import { formatLength, ft3ToL, lToFt3, type CoilCount } from '@/engine';
+import { WINDOW_PLANNING_DEFAULTS, formatLength, ft3ToL, lToFt3, type CoilCount } from '@/engine';
 import { useBuildStore } from '@/store/useBuildStore';
 import { LengthField, NumberField, Section, Segmented } from '../ui/fields';
 import { Warnings } from '../ui/Warnings';
@@ -159,6 +159,8 @@ export function EnclosureSection() {
             </dl>
           )}
         </Section>
+
+        <AcrylicWindowSection />
       </div>
     </div>
     <Fabrication />
@@ -168,4 +170,53 @@ export function EnclosureSection() {
 
 function round(n: number) {
   return Math.round(n * 1000) / 1000;
+}
+
+function AcrylicWindowSection() {
+  const { enclosure } = useStudio();
+  const project = useBuildStore((s) => s.project);
+  const update = useBuildStore((s) => s.update);
+  const unit = project.display.unit;
+  const w = project.enclosure.acrylicWindow;
+  const setW = (fn: (x: typeof w) => typeof w) => update((p) => ({ ...p, enclosure: { ...p.enclosure, acrylicWindow: fn(p.enclosure.acrylicWindow) } }));
+  const res = enclosure.result?.window ?? null;
+  const D = WINDOW_PLANNING_DEFAULTS;
+  return (
+    <Section title="Acrylic top window">
+      <label className="flex items-center gap-2 text-sm">
+        <input id="ctl-window-enabled" type="checkbox" className="accent-[#087d79]" checked={w.enabled} onChange={(e) => setW((x) => ({ ...x, enabled: e.target.checked }))} />
+        Rout a window into the top panel
+      </label>
+      {w.enabled && (
+        <>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <LengthField id="ctl-window-length" label="Sheet length" valueMm={w.sheetMm.length} unit={unit} onChange={(v) => v && setW((x) => ({ ...x, sheetMm: { ...x.sheetMm, length: v } }))} />
+            <LengthField id="ctl-window-width" label="Sheet width" valueMm={w.sheetMm.width} unit={unit} onChange={(v) => v && setW((x) => ({ ...x, sheetMm: { ...x.sheetMm, width: v } }))} />
+            <LengthField id="ctl-window-thickness" label="Thickness (measured)" valueMm={w.sheetMm.thickness} unit={unit} onChange={(v) => v && setW((x) => ({ ...x, sheetMm: { ...x.sheetMm, thickness: v } }))} />
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            <LengthField id="ctl-window-lip" label="Ledge per side" valueMm={w.lipMm} unit={unit} onChange={(v) => v && setW((x) => ({ ...x, lipMm: v }))} />
+          </div>
+          {res ? (
+            <dl id="window-result" className="mt-3 grid grid-cols-2 gap-y-1 text-xs">
+              <dt className="text-neutral-500">Pocket</dt>
+              <dd className="num text-right">{formatLength(res.pocket.w, unit)} × {formatLength(res.pocket.h, unit)}, {formatLength(res.pocket.depthMm, unit, 3)} deep</dd>
+              <dt className="text-neutral-500">Viewing opening</dt>
+              <dd className="num text-right">{formatLength(res.opening.w, unit)} × {formatLength(res.opening.h, unit)}</dd>
+              <dt className="text-neutral-500">Screw holes</dt>
+              <dd className="num text-right">{res.holes.length} × Ø{formatLength(res.holeDiaMm, unit, 3)}</dd>
+              <dt className="text-neutral-500">Sheet sits</dt>
+              <dd className="num text-right">{res.proudMm > 0 ? `${formatLength(res.proudMm, unit, 3)} proud` : 'flush'}{res.rotated ? ' · turned 90°' : ''}</dd>
+            </dl>
+          ) : (
+            <p className="mt-3 text-xs text-orange">No window fits with these sizes. See the enclosure notes.</p>
+          )}
+          <p className="mt-3 text-[11px] text-neutral-500">
+            Planning defaults, not material data: {formatLength(D.fitGapMm, unit, 3)} fit gap per side, screws every {formatLength(D.screwSpacingMm, unit)} or closer,
+            Ø{formatLength(D.holeDiaMm, unit, 3)} holes, at least {formatLength(D.minRemainingMm, unit, 3)} of wood under the pocket. Box volume ignores the window. Check hole edge distance with your acrylic supplier.
+          </p>
+        </>
+      )}
+    </Section>
+  );
 }

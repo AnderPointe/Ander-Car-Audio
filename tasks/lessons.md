@@ -45,3 +45,6 @@
 - **Planning preferences are not safety overrides.** Keep diagnostics separate from critical engine warnings and export gates.
 
 - Browser scripts that print FAIL can still exit zero; parse their pass/fail and console summaries and require all suites. Guest and signed-out auth builds must be isolated; never use hosted keys in browser CI. A software renderer does not prove hardware FPS.
+
+- **Check an offset formula against a drawing before trusting it.** The draft placed ledge screws at (pocket + view)/4 from the pocket edge — about 300 mm in for a 24" sheet, inside the opening. The ledge midline is (pocket − view)/4. A test that asserts every hole is on the sheet but outside the opening catches the whole class.
+- **Search the repo before porting a feature file.** The supplied bay view, vehicle list, build table and cut-sheet generator each duplicated an existing system; only the window pocket was new.

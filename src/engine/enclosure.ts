@@ -15,6 +15,7 @@
  */
 import type { Dims, EngineWarning } from './types';
 import { DEFAULT_MDF_MM, MM3_PER_L, lToFt3, mmToIn } from './units';
+import { designWindow, type AcrylicWindowSpec, type WindowResult } from './window';
 
 /** Speed of sound, m/s (~20 °C). */
 export const SPEED_OF_SOUND_M_S = 343;
@@ -56,13 +57,22 @@ export interface EnclosureInput {
   subs: SubInBox;
   port: PortSpec;
   bracingL?: number;
+  /** Optional acrylic window routed into the top panel. Absent or disabled = plain top. */
+  acrylicWindow?: AcrylicWindowSpec;
 }
+
+/** Machining on a cut piece, in the piece's own frame (origin at its top-left, mm). */
+export type PanelFeature =
+  | { kind: 'pocket'; x: number; y: number; w: number; h: number; depthMm: number }
+  | { kind: 'through'; x: number; y: number; w: number; h: number }
+  | { kind: 'hole'; x: number; y: number; diaMm: number };
 
 export interface CutPiece {
   name: string;
   qty: number;
   widthMm: number;
   heightMm: number;
+  features?: PanelFeature[];
 }
 
 export interface PortResult {
@@ -87,6 +97,8 @@ export interface EnclosureResult {
   port: PortResult | null;
   cutList: CutPiece[];
   sheetAreaM2: number;
+  /** Acrylic top window, when enabled and buildable. */
+  window: WindowResult | null;
   warnings: EngineWarning[];
 }
 
@@ -238,10 +250,38 @@ export function designEnclosure(input: EnclosureInput): EnclosureResult {
   const { width: W, height: H, depth: D } = input.externalMm;
   // A slot port's mouth is left open: the baffle stops at the divider.
   const slotCut = port?.type === 'slot' ? (port.slotWidthMm ?? 0) + t : 0;
+  // Acrylic top window: the pocket must sit over the air chamber, clear of
+  // the side walls, the inner baffle and the slot-port channel.
+  let window: WindowResult | null = null;
+  if (input.acrylicWindow?.enabled) {
+    const sideCut = port?.type === 'slot' ? (port.slotWidthMm ?? 0) + t : 0;
+    const front = baffleThicknessMm - t; // inner baffle under the top panel's front edge
+    const res = designWindow(input.acrylicWindow, {
+      widthMm: W,
+      depthMm: D - 2 * t,
+      materialMm: t,
+      chamber: { x: t, y: front, w: W - 2 * t - sideCut, h: D - 2 * t - front },
+    });
+    window = res.window;
+    warnings.push(...res.warnings);
+  }
+  const topFeatures: PanelFeature[] | undefined = window
+    ? [
+        { kind: 'pocket', ...window.pocket },
+        { kind: 'through', ...window.opening },
+        ...window.holes.map((h) => ({ kind: 'hole' as const, x: h.x, y: h.y, diaMm: window!.holeDiaMm })),
+      ]
+    : undefined;
+
   const cutList: CutPiece[] = [
     { name: 'Front baffle', qty: 1, widthMm: r1(W - slotCut), heightMm: r1(H) },
     { name: 'Back', qty: 1, widthMm: r1(W), heightMm: r1(H) },
-    { name: 'Top / bottom', qty: 2, widthMm: r1(W), heightMm: r1(D - 2 * t) },
+    ...(topFeatures
+      ? [
+          { name: 'Top (acrylic window)', qty: 1, widthMm: r1(W), heightMm: r1(D - 2 * t), features: topFeatures },
+          { name: 'Bottom', qty: 1, widthMm: r1(W), heightMm: r1(D - 2 * t) },
+        ]
+      : [{ name: 'Top / bottom', qty: 2, widthMm: r1(W), heightMm: r1(D - 2 * t) }]),
     { name: 'Sides', qty: 2, widthMm: r1(D - 2 * t), heightMm: r1(H - 2 * t) },
   ];
   if (doubleBaffle) {
@@ -261,6 +301,7 @@ export function designEnclosure(input: EnclosureInput): EnclosureResult {
     port,
     cutList,
     sheetAreaM2,
+    window,
     warnings,
   };
 }

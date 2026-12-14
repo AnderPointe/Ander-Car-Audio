@@ -92,3 +92,12 @@
 - [x] Add native seeded dealership lab and 12 regression tests.
 - [ ] Verify hosted CI and browser lab; reconcile actual Garage Career project before integration.
 - [ ] Preserve engineering/career state separation; no merge until release gates and owner approval.
+
+## Acrylic top window (branch feat/cargo-bay-acrylic)
+- [x] Review owner-supplied cargo-bay / cut-sheet / catalog / e2e drafts against AGENTS.md (bay view, vehicle shells, battery sensor, catalog and cloud builds already exist; not duplicated)
+- [x] Engine: pocket, opening, ledge screw holes, chamber bounds, orientation, proud/too-large warnings (12 unit tests)
+- [x] SVG / DXF features behind the existing export gate; 3D pane; Enclosure tab form; schema default off
+- [x] Python browser check `acrylic_window_checks.py` (17) added to the guest CI list
+- [ ] Acrylic sheet as a BOM line through `buildBom` (price null until sourced)
+- [ ] Rounded pocket corners (bit radius) in DXF once the router bit is a project input
+- [ ] Owner: decide whether the Stetsom / Marts / Yinlong parts from the draft become catalog products; needs manufacturer or measured sizes first

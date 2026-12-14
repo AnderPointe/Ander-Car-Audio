@@ -15,6 +15,8 @@ export interface Panel {
   name: string;
   size: Vec3;
   position: Vec3;
+  /** Drawn as clear acrylic instead of wood. */
+  material?: 'acrylic';
 }
 
 export interface DriverMarker {
@@ -41,7 +43,7 @@ export function enclosureGeometry(input: EnclosureInput, result: EnclosureResult
     // Outer baffle stops short of the slot mouth on +X.
     { name: 'Front baffle', size: [W - slotCut, H, t], position: [-slotCut / 2, H / 2, D / 2 - t / 2] },
     { name: 'Back', size: [W, H, t], position: [0, H / 2, -D / 2 + t / 2] },
-    { name: 'Top', size: [W, t, D - 2 * t], position: [0, H - t / 2, 0] },
+    ...topPanels(W, H, D, t, result),
     { name: 'Bottom', size: [W, t, D - 2 * t], position: [0, t / 2, 0] },
     { name: 'Side L', size: [t, H - 2 * t, D - 2 * t], position: [-W / 2 + t / 2, H / 2, 0] },
     { name: 'Side R', size: [t, H - 2 * t, D - 2 * t], position: [W / 2 - t / 2, H / 2, 0] },
@@ -76,4 +78,33 @@ export function enclosureGeometry(input: EnclosureInput, result: EnclosureResult
   }));
 
   return { panels, drivers, bounds: [W, H, D] };
+}
+
+/**
+ * Top panel, split into four strips around the acrylic window opening, plus
+ * the acrylic pane resting in the pocket. Top-panel local y runs from the
+ * front (+Z) edge rearward, so scene z = (D − 2t)/2 − y.
+ */
+function topPanels(W: number, H: number, D: number, t: number, result: EnclosureResult): Panel[] {
+  const PD = D - 2 * t;
+  const win = result.window;
+  if (!win) return [{ name: 'Top', size: [W, t, PD], position: [0, H - t / 2, 0] }];
+  const o = win.opening;
+  const sx = (x: number, w: number) => -W / 2 + x + w / 2;
+  const sz = (y: number, h: number) => PD / 2 - y - h / 2;
+  const strips: Panel[] = [
+    { name: 'Top (front strip)', size: [W, t, o.y], position: [0, H - t / 2, sz(0, o.y)] },
+    { name: 'Top (rear strip)', size: [W, t, PD - o.y - o.h], position: [0, H - t / 2, sz(o.y + o.h, PD - o.y - o.h)] },
+    { name: 'Top (left strip)', size: [o.x, t, o.h], position: [sx(0, o.x), H - t / 2, sz(o.y, o.h)] },
+    { name: 'Top (right strip)', size: [W - o.x - o.w, t, o.h], position: [sx(o.x + o.w, W - o.x - o.w), H - t / 2, sz(o.y, o.h)] },
+  ].filter((p) => p.size.every((v) => v > 0.01)) as Panel[];
+  const s = win.sheet;
+  const paneBottom = H - win.pocket.depthMm;
+  strips.push({
+    name: 'Acrylic window',
+    size: [s.w, s.thicknessMm, s.h],
+    position: [sx(s.x, s.w), paneBottom + s.thicknessMm / 2, sz(s.y, s.h)],
+    material: 'acrylic',
+  });
+  return strips;
 }

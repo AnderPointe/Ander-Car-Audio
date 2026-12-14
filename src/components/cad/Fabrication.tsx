@@ -67,6 +67,11 @@ export function Fabrication() {
           <dt className="text-neutral-500">Board area</dt><dd className="num text-right">{(result.sheetAreaM2 * 10.7639).toFixed(1)} ft²</dd>
           <dt className="text-neutral-500">4×8 sheets (+20% waste)</dt><dd className="num text-right">{Math.ceil((result.sheetAreaM2 * 10.7639 * 1.2) / 32)}</dd>
         </dl>
+        {result.window && (
+          <p id="fab-window-note" className="mt-3 text-xs text-muted">
+            Top panel: pocket {formatLength(result.window.pocket.w, unit)} × {formatLength(result.window.pocket.h, unit)}, {formatLength(result.window.pocket.depthMm, unit, 3)} deep; opening cut through {formatLength(result.window.opening.w, unit)} × {formatLength(result.window.opening.h, unit)}; {result.window.holes.length} screw holes. The acrylic sheet is bought separately and isn&apos;t in the board count.
+          </p>
+        )}
         <p className="mt-3 text-[11px] text-neutral-500">Net sizes, butt joints, no kerf or tool compensation. Apply compensation once, in CAM. Not CNC-validated.</p>
       </Section>
       <Section title="Sheet layout preview">

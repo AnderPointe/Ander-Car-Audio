@@ -115,6 +115,18 @@ export function defaultRack(): z.infer<typeof RackSchema> {
   };
 }
 
+export const AcrylicWindowSchema = z.object({
+  enabled: z.boolean(),
+  sheetMm: z.object({ length: pos.max(2000), width: pos.max(2000), thickness: pos.max(50) }),
+  /** Ledge the sheet rests on, per side. */
+  lipMm: pos.max(150),
+});
+
+/** Off by default; the sheet size is a starting value for the form, not a recommendation. */
+export function defaultAcrylicWindow(): z.infer<typeof AcrylicWindowSchema> {
+  return { enabled: false, sheetMm: { length: 609.6, width: 304.8, thickness: 6.35 }, lipMm: 19.05 };
+}
+
 const DimsSchema = z.object({ width: pos.max(5_000), height: pos.max(5_000), depth: pos.max(5_000) });
 
 export const PortSchema = z.discriminatedUnion('type', [
@@ -151,6 +163,8 @@ export const ProjectSchema = z.object({
     }),
     port: PortSchema,
     bracingL: nonneg.max(50),
+    /** Acrylic top window (rabbet pocket + viewing opening). Older builds load with it off. */
+    acrylicWindow: AcrylicWindowSchema.default(defaultAcrylicWindow),
   }),
   sub: z.object({
     coils: z.union([z.literal(1), z.literal(2), z.literal(4)]),

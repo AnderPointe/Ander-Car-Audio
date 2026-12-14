@@ -1,4 +1,4 @@
-import { defaultRack, type Project } from './schema';
+import { defaultAcrylicWindow, defaultRack, type Project } from './schema';
 import { DEFAULT_BRAND_PREFERENCES, DEFAULT_ENGINEERING_TARGETS } from '@/catalog/brandTypes';
 
 /**
@@ -26,6 +26,7 @@ export function defaultProject(): Project {
       subs: { count: 2, displacementL: 4.25, mountDepthMm: 165, cutoutDiaMm: 282 },
       port: { type: 'slot', widthMm: 76.2, tuningHz: 33 },
       bracingL: 0,
+      acrylicWindow: defaultAcrylicWindow(),
     },
     sub: { coils: 2, ohmsPerCoil: 2, rmsWatts: 1500, wiringKey: 'series|parallel', componentId: null },
     electrical: {
