@@ -45,7 +45,9 @@
 - **Planning preferences are not safety overrides.** Keep diagnostics separate from critical engine warnings and export gates.
 
 - Browser scripts that print FAIL can still exit zero; parse their pass/fail and console summaries and require all suites. Guest and signed-out auth builds must be isolated; never use hosted keys in browser CI. A software renderer does not prove hardware FPS.
-- **Workbook IDs are not keys until proven unique.** `EXT-PRO-01..03` name both a fuse holder and an EQ. Key on (sheet, id, category) and report the collision instead of letting an upsert merge two products.
-- **A brief can conflict with the repo.** The asset brief says +Z front; the repo is forward −Z everywhere. Follow the repo, record the deviation, make it a one-line switch.
-- **Long thin things vanish in a framed thumbnail.** A 600 mm straight cable at 3 mm diameter rendered as nothing; loop sample runs so both terminations sit in frame.
-- **Three fixed-width columns are not a mobile layout.** The phone check found a 0 px viewer; flex items with `flex-1` collapse in a column without a definite height — give the viewer a real height and `shrink-0`.
+- **Pixel baselines belong to one renderer.** Baselines made with the sandbox Chrome drift by about 1.3% on CI's Chromium from text rasterization alone. Record the renderer next to the baselines, and replace them only from CI-rendered images after owner review.
+- **A new nav item can be a layout regression.** Sprint 3C.3's added link wrapped the tablet header and moved every card. The visual check caught it; the merge went ahead anyway because browser CI was not yet required.
+- **An intended error is still an error to a strict runner.** Filter the specific deliberate request by URL rather than loosening the console policy.
+- **Fixed clocks matter for pixels.** The Last Saved date changed every day and added drift on top of the renderer difference. Freeze Date in visual tests, never in the app.
+- **`overflow-x: auto` rows need focus management.** Chrome does not scroll a partly visible focused link into view, so keyboard users never saw Manufacturers. Scroll on focus with `inline: 'nearest'`, and test with Tab rather than only by clicking.
+- **Headless touch:** `Input.synthesizeScrollGesture` does nothing in headless Chrome, while `Input.dispatchTouchEvent` start/move/end really scrolls. Use that for touch tests.

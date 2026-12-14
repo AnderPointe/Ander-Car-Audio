@@ -1,5 +1,5 @@
 from playwright.sync_api import sync_playwright
-from browser_support import launch_chromium, OUT
+from browser_support import launch_chromium, OUT, ExpectedErrors
 U='http://localhost:3123'
 issues=[]; results=[]
 def ok(name, cond, extra=''):
@@ -8,7 +8,11 @@ with sync_playwright() as p:
     b=launch_chromium(p, args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     ctx=b.new_context(viewport={'width':1440,'height':950}, accept_downloads=True)
     pg=ctx.new_page()
-    pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:160]}') if m.type=='error' or (m.type=='warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text) else None)
+    # The unknown-build check below requests one exact URL on purpose and asserts its 404. Only that
+    # URL's "Failed to load resource" is allowed, once, after its 404 response is observed.
+    expected = ExpectedErrors(); UNKNOWN = U + '/studio/someone-else/vehicle'
+    expected.attach(pg, issues.append)
+    pg.on('console', lambda m: issues.append(f'{m.type}: {m.text[:160]}') if m.type=='warning' and 'GL Driver' not in m.text and 'THREE.Clock' not in m.text else None)
     pg.on('pageerror', lambda e: issues.append('pageerror: '+str(e)[:200]))
     pg.goto(U+'/', wait_until='networkidle')
     ok('root redirects to vehicle', pg.url.endswith('/studio/local/vehicle'), pg.url)
@@ -59,7 +63,18 @@ with sync_playwright() as p:
     # Scheduled module + 404 + collapse + reload persistence
     pg.goto(U+'/studio/local/pairer', wait_until='networkidle')
     ok('scheduled module page', pg.get_by_text('Scheduled · Sprint 4').is_visible())
-    r=pg.goto(U+'/studio/someone-else/vehicle'); ok('unknown build id → 404', r.status==404, str(r.status))
+    expected.expect(UNKNOWN, 404)
+    r=pg.goto(UNKNOWN); ok('unknown build id → 404', r.status==404, str(r.status))
+    # Negative control: the allowance must not cover anything else. A missing static resource and an
+    # unrelated 404 page on a separate page must both still be reported as console errors.
+    probe_issues=[]; probe=ctx.new_page()
+    probe_expected=ExpectedErrors(); probe_expected.expect(UNKNOWN, 404); probe_expected.attach(probe, probe_issues.append)
+    probe.goto(U+'/studio/local/vehicle', wait_until='networkidle')
+    probe.evaluate("() => new Promise(r => { const s = document.createElement('script'); s.src = '/_next/static/ci-missing-resource.js'; s.onerror = r; document.head.appendChild(s); })")
+    probe.goto(U+'/studio/another-unknown/vehicle'); probe.wait_for_timeout(300)
+    ok('unrelated missing resources still fail (404 allowance is exact-URL only)',
+       sum('Failed to load resource' in i for i in probe_issues) >= 2, str(len(probe_issues)))
+    probe.close()
     pg.goto(U+'/studio/local/vehicle', wait_until='networkidle')
     pg.get_by_role('button', name='Collapse navigation').click(); pg.wait_for_timeout(200)
     w=pg.locator('aside').bounding_box()['width']; ok('collapsed nav 64px', round(w)==64, str(w))

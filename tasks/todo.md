@@ -101,8 +101,13 @@
 - [ ] Validate browser-regression workflow, at least 178 legacy checks plus manufacturer/responsive checks, review screenshots and retain existing baselines.
 - [ ] Owner enables browser-regression required check after validation; complete manufacturer, signed-in and hardware acceptance.
 
-## Dealership simulation import (isolated prototype)
-- [x] Pin and import upstream MIT source snapshot with original file hashes.
-- [x] Add native seeded dealership lab and 12 regression tests.
-- [ ] Verify hosted CI and browser lab; reconcile actual Garage Career project before integration.
-- [ ] Preserve engineering/career state separation; no merge until release gates and owner approval.
+## Browser CI acceptance (fix/browser-ci-acceptance, draft PR)
+- [x] Diagnose run 48914164886: sprint2a's intended 404 counted as an error; dashboard visual diffs (tablet = real header regression; light/dark/mobile = renderer)
+- [x] Fix the header regression and the sprint2a console filter; harden run_ci.py (25 runner tests)
+- [x] Exact-URL 404 allowance (+7 tests, negative control); deterministic visual environment; review-image hashes in report.json
+- [x] Mobile/tablet nav reachability: keyboard focus scrolls into view, focus ring, 22 checks (touch/wheel/keyboard/tap, both themes)
+- [ ] Owner: review the CI `visual-review/` images (baseline/current/diff) and authorize replacing the dashboard baselines with CI-rendered ones (mobile also changes on purpose: header is 2 rows instead of 4)
+- [ ] Owner: add `browser-regression` to ruleset 29294875 only after it passes on staging
+- [ ] Diagnose the intermittent sprint3a/3b `page.screenshot` 30 s timeout on CI software rendering (run 48987696476 attempt 1; passed on rerun)
+- [ ] Upgrade GitHub Actions off Node 20 runtimes. Versions not verified from this session; pin reviewed SHAs.
+- [ ] Hardware FPS (fps_probe.py on a GPU), signed-in cloud sync and cross-account RLS acceptance remain separate gates

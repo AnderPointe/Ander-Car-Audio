@@ -136,7 +136,7 @@ export function Dashboard() {
         <Link href={`/studio/${buildId}/dashboard`} className="mr-2 font-semibold tracking-tight">
           Ander<span style={{ color: 'var(--dash-orange)' }}>Audio</span>
         </Link>
-        <nav aria-label="Studio sections" className="flex flex-wrap gap-1">
+        <nav aria-label="Studio sections" onFocus={(e) => (e.target as HTMLElement).scrollIntoView?.({ block: 'nearest', inline: 'nearest' })} className={`flex gap-1 ${wide ? 'flex-wrap' : 'order-last -mx-[0.25em] w-full flex-nowrap overflow-x-auto whitespace-nowrap px-[0.25em] [scrollbar-width:none]'}`}>
           <span className="dash-pill" aria-current="page">Dashboard</span>
           {nav.map((s) => (
             <Link key={s.id} href={`/studio/${buildId}/${s.id}`} className="rounded-full px-3 py-1 text-[0.85em] opacity-70 hover:opacity-100">{s.label}</Link>
